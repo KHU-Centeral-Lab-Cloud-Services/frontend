@@ -1,15 +1,53 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import './globalicons.css';
+import localFont from 'next/font/local';
+import ToastProvider from "@/components/common/toast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const yekanBakh = localFont({
+  src: [
+    {
+      path: '../public/fonts/yekan-bakh/YekanBakh-Hairline.ttf',
+      weight: '100',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/yekan-bakh/YekanBakh-Thin.ttf',
+      weight: '200',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/yekan-bakh/YekanBakh-Light.ttf',
+      weight: '300',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/yekan-bakh/YekanBakh-Regular.ttf',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/yekan-bakh/YekanBakh-Medium.ttf',
+      weight: '500',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/yekan-bakh/YekanBakh-Bold.ttf',
+      weight: '600',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/yekan-bakh/YekanBakh-Heavy.ttf',
+      weight: '700',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/yekan-bakh/YekanBakh-Fat.ttf',
+      weight: '900',
+      style: 'normal',
+    },
+  ],
+  variable: '--font-yekanbakh',
 });
 
 export const metadata: Metadata = {
@@ -24,10 +62,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${yekanBakh.variable} font-yekanbakh`}>
+        <ToastProvider>
+          {children}
+        </ToastProvider>
       </body>
     </html>
   );
