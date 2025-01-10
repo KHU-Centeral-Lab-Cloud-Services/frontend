@@ -12,7 +12,7 @@ import * as yup from 'yup';
 
 import Loading from './loading';
 import { cn } from '@/lib/utils';
-import { Button } from './button';
+import { Button, ButtonProps } from './button';
 import { InputProps } from './input';
 
 interface FormProps<T extends FieldValues> {
@@ -62,20 +62,32 @@ function Form({
   const defaultClassNames = 'space-y-4';
   const classNames = cn(defaultClassNames, className);
 
+  const defaultSubmitButtonClassNames = "w-full font-light";
+  const submitButtonClassNames = cn(defaultSubmitButtonClassNames, customSubmitButton ? customSubmitButton?.props?.className : "")
+  const defaultSubmitButtonProps = {
+    className: submitButtonClassNames,
+    variant: "default",
+    type: "submit",
+    size: "icon",
+    disabled: !isValid || isSubmitting || customSubmitButton?.props?.disabled,
+    children: isSubmitting ? <Loading /> : customSubmitButton ?
+      customSubmitButton?.props?.children?.map((v, i) => React.cloneElement(v, { key: `fcb-${v.i}-${Math.random().toString()}` }))
+      : submitText
+  }
+
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onSubmit)} className={classNames}>
+        {customSubmitButton?.children}
         {children}
-        {!customSubmitButton && (
-          <Button
-            variant="default"
-            type="submit"
-            className="w-full"
-            disabled={!isValid || isSubmitting}
-          >
-            {isSubmitting ? <Loading /> : submitText}
-          </Button>
-        )}
+        {customSubmitButton ?
+          React.cloneElement(customSubmitButton, { ...customSubmitButton.props, ...defaultSubmitButtonProps })
+          :
+          (
+            <Button
+              {...defaultSubmitButtonProps as ButtonProps}
+            />
+          )}
       </form>
     </FormProvider>
   );

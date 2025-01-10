@@ -1,19 +1,22 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { cn } from '@/lib/utils';
 import RichTextEditor, { RichTextEditorProps } from './inputs/richtext';
 import { FileInput, FileInputProps } from './inputs/file';
 import DatePickerInput, { DatePickerInputProps } from './inputs/date';
 import { AnySchema } from 'yup';
+import { Icon } from './icon';
 
 export interface InputPropsBase {
   name: string;
-  label?: string;
+  label: string;
+  icon?: string;
   validation?: AnySchema;
   errormessage?: string;
   noErrorMessage?: boolean;
+  disabled?: boolean;
   onChange?: (...props: unknown[]) => void;
 }
 
@@ -41,51 +44,58 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     name,
     className,
     label,
+    icon,
     noErrorMessage,
     errormessage,
+    disabled = false,
     ...rest
   } = props;
+  const [computedType, setComputedType] = useState(type);
+  const [computedIcon, setComputedIcon] = useState(icon);
+
   const {
     register,
     formState: { errors },
   } = useFormContext(); // Get form context
 
   const defaultClassNames =
-    'w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-right';
-  const classNames = cn(defaultClassNames, className);
+    'w-full px-3 pt-3.5 pb-2 border border-foreground rounded-[.85rem] focus:outline-none focus:ring-2 focus:ring-secondary text-right text-sm';
+  const classNames = `${disabled ? "cursor-not-allowed" : ""} ${cn(defaultClassNames, className)}`;
+
+  const computedProps = {
+    className: classNames, readOnly: disabled, ...rest
+  }
 
   let inputJSX;
-  switch (type) {
+  switch (computedType) {
     case 'datepicker': {
       inputJSX = (
         <DatePickerInput
-          className={classNames}
-          {...(props as DatePickerInputProps)}
+          {...(computedProps as DatePickerInputProps)}
         />
       );
       break;
     }
     case 'file': {
       inputJSX = (
-        <FileInput className={classNames} {...(props as FileInputProps)} />
+        <FileInput {...(computedProps as FileInputProps)} />
       );
       break;
     }
     case 'richtext': {
       inputJSX = (
         <RichTextEditor
-          className={classNames}
-          {...(props as RichTextEditorProps)}
+          {...(computedProps as RichTextEditorProps)}
         />
       );
       break;
     }
     case 'select': {
-      const selectProps = rest as SelectInputProps;
+      const selectProps = { name, icon, label, ...computedProps } as SelectInputProps;
 
       const options = selectProps.options;
       inputJSX = (
-        <select {...register(name)} className={classNames} {...selectProps}>
+        <select {...selectProps} {...register(name)} >
           {options?.map((option, index) => (
             <option key={option.value + index} value={option.value}>
               {option.label}
@@ -100,21 +110,50 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     default:
       inputJSX = (
         <input
-          className={classNames}
+          {...(computedProps as DefaultInputProps)}
           {...register(name)}
-          {...(props as DefaultInputProps)}
+          type={computedType}
         />
       );
   }
 
+  const handleOnIconMouseDownHandler = () => {
+    if (type === "password" && icon) {
+      setComputedIcon("show");
+      setComputedType("text");
+    }
+  }
+
+  const handleOnIconMouseUpHandler = () => {
+    setComputedIcon(icon);
+    setComputedType(type);
+  }
+
   return (
     <div className="w-full">
-      {label && <label className="block mb-1">{label}</label>}
+      <div className='w-full min-h-fit relative'>
+        <label
+          className="bg-background px-1.5 absolute right-4 -translate-y-1/3 block mb-1 text-xs text-gray-400"
 
-      {inputJSX}
+        >
+          {label}
+        </label>
 
-      {!noErrorMessage && (
-        <div className="text-red-600 pt-1">
+        {inputJSX}
+
+        {
+          computedIcon && <Icon
+            className='bg-background px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl'
+            onMouseDown={handleOnIconMouseDownHandler}
+            onMouseUp={handleOnIconMouseUpHandler}
+          >
+            {computedIcon}
+          </Icon>
+        }
+      </div>
+
+      {(!disabled && !noErrorMessage) && (
+        <div className="text-destructive pt-1.5 text-sm font-normal">
           {errormessage ||
             (errors[name] instanceof Array && errors[name][0].message) ||
             (errors[name] && <p>{errors[name].message as string}</p>)}

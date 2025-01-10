@@ -11,7 +11,8 @@ export const HEADER_STATIC_LINKS: { name: string; href: string }[] = [
   { name: "بلاگ", href: ROUTES.BLOG },
 ];
 
-export const HEADER_SIGNIN_BUTTON: string = "ثبت نام / ورود";
+export const HEADER_SIGNIN_BUTTON = "ثبت نام / ورود";
+export const HEADER_DASHBOARD_BUTTON = "ورود به داشبورد";
 export const HOME_HEADER = "چرا ماشین مجازی آزمایشگاه مرکزی؟";
 export const HOME_DESCRIPTION =
   "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.";
@@ -67,10 +68,66 @@ export const HOME_FOOTER_LINKS: { text: string; href: string }[] = [
 ];
 export const HOME_FOOTER_EMAIL = "Support@khu.server.ir";
 
-export const ERROR_MESSAGES: { [key in string]: string } = {
+export const SIGNIN_FORM = {
+  SUBMIT_BUTTON: "ورود",
+  EMAIL_LABEL: "ایمیل",
+  PASSWORD_LABEL: "رمز عبور",
+  CAPTCHA_LABEL: "کد امنیتی",
+  SWITCH_SIGN_UP_TEXT: "ثبت نام نکرده اید؟ ",
+  SWITCH_SIGNUP_LINK_TEXT: "ثبت نام",
+  FORGOT_PASSWORD_LINK_TEXT: "فراموشی رمز عبور",
+};
+
+export const SIGNUP_FORM = {
+  SUBMIT_SEND_OTP_BUTTON: "ارسال کد یکبار مصرف",
+  SUBMIT_SIGNUP_BUTTON: "تایید",
+  EMAIL_LABEL: "ایمیل",
+  CAPTCHA_LABEL: "کد امنیتی",
+  OTP_LABEL: "کد ارسال شده",
+  SWITCH_SIGN_IN_TEXT: "ثبت نام کرده اید؟ ",
+  SWITCH_SIGNIN_LINK_TEXT: "ورود",
+};
+
+export const SIGNUP_COMPLETE_FORM = {
+  PASSWORD: "رمز عبور",
+  CONFIRM_PASSWORD: "تکرار رمز عبور",
+};
+
+export const USER_PROFILE_FORM = {
+  FIRST_NAME: "نام",
+  LAST_NAME: "نام خانوادگی",
+  PHONE_NUMBER: "شماره همراه",
+  NATIONAL_ID: "کد ملی",
+};
+
+export const USER_DASHBOARD = {
+  ROOT_LINK_TEXT: "داشبورد",
+  PROFILE_LINK_TEXT: "پروفایل",
+  MY_VPS: "سرورهای فعال",
+  LOGOUT: "خروج",
+};
+
+export const ERROR_MESSAGES = {
   EMAIL_REQUIRED: "وارد کردن ایمیل اجباری است",
   EMAIL_INVALID: "ایمیل وارد شده اشتباه است",
-  PASSWORD_MIN_LENGTH: "حداقل طول رمز 8 کاراکتر است",
+  PASSWORD_MIN_LENGTH: "حداقل طول رمز عبور 8 کاراکتر است",
   PASSWORD_REQUIRED: "وارد کردن رمز اجباری است",
-  PASSWORD_REPEAT_INVALID: "تکرار رمز اشتباه است"
+  PASSWORD_REPEAT_INVALID: "تکرار رمز اشتباه است",
+  CAPTCHA_REQUIRED: "وارد کردن کد امنیتی اجباری است",
+  FIRST_NAME_SHORT: "نام وارد شده کوتاه است",
+  LAST_NAME_SHORT: "نام خانوادگی وارد شده کوتاه است",
+  PHONE_NUMBER_REQUIRED: "وارد کردن شماره همراه اجباری است",
+  PHONE_NUMBER_INVALID: "شماره همراه اشتباه می باشد",
+  NATIONAL_ID_REQUIRED: "وارد کردن کد ملی اجباری است",
+  NATIONAL_ID_INVALID: "کد ملی اشتباه می باشد",
+};
+
+export const TOAST_MESSAGES = {
+  SUCCESSFUL_REQUEST_DEFAULT_MESSAGE: "درخواست با موفقیت انجام شد",
+  FAILED_REQUEST_DEFAULT_MESSAGE: "درخواست با مشکل مواجه شد",
+  LOGGED_IN_SUCCESS: "با موفقیت وارد شدید",
+};
+
+export const API_MESSAGES = {
+  LOGOUT: "با موفقیت خارج شدید",
 };

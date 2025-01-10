@@ -1,5 +1,9 @@
 export const ROUTES = {
   HOME: "/",
+  AUTH: {
+    SIGNIN: "/auth/signin",
+    SIGNUP: "/auth/signup",
+  },
   SERVICES: {
     BASE: "/services",
     VPS: "/services/vps",
@@ -8,9 +12,34 @@ export const ROUTES = {
   ABOUT: "/about",
   BLOG: "/blog",
   VPS: { PRICE: "/vps/price", BUY: "/vps/buy" },
+  USER_DASHBOARD: {
+    ROOT: "/user/dashboard",
+    PROFILE: "/user/dashboard/profile",
+    MY_VPS: "/user/dashboard/vps",
+    BUY: "/user/dashboard/buy",
+  },
+  ADMIN_DASHBOARD: {
+    ROOT: "/admin/dashboard",
+  },
 };
 
 export const AUTH_CONFIG = {
   PASSWORD: { MIN_LENGTH: 8 },
-  OTP: { LENGTH: 5 },
+  OTP: { LENGTH: 6 },
+};
+
+export const API_URLS = {
+  AUTH: {
+    LOGIN: "/auth/login",
+    SIGNUP: "/auth/login",
+    VERIFY: "/auth/verify",
+    NEXT_SIGNIN: "api/auth/signin",
+    NEXT_VERIFY_OTP: "api/auth/verify",
+    NEXT_LOGOUT: "api/auth/logout",
+  },
+  USER: {
+    GET_INFO: "/user",
+    SIGNUP_COMPLETE: "/user/complete-signUp",
+    UPDATE_PROFILE: "/user/update",
+  },
 };
