@@ -24,11 +24,11 @@ export function middleware(request: NextRequest) {
 
     // Admin dashboard
     if (request.nextUrl.pathname.startsWith("/admin")) {
-      console.log("decoded token ", decoded);
-      if (!Object.hasOwn(decoded, "role") || decoded.role !== "admin") {
-        // Replace with your role-checking logic
-        return NextResponse.json({}, { status: 403 });
-      }
+      // console.log("decoded token ", decoded);
+      // if (!Object.hasOwn(decoded, "role") || decoded.role !== "admin") {
+      //   // Replace with your role-checking logic
+      //   return NextResponse.json({}, { status: 403 });
+      // }
     }
 
     // Auth pages
