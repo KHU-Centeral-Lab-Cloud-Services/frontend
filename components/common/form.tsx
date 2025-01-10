@@ -1,6 +1,6 @@
 'use client';
 
-import React, { ReactNode, useEffect, useMemo } from 'react';
+import React, { ReactElement, ReactNode, useEffect, useMemo } from 'react';
 import {
   useForm,
   FormProvider,
@@ -18,10 +18,10 @@ import { InputProps } from './input';
 interface FormProps<T extends FieldValues> {
   onSubmit: SubmitHandler<T>;
   submitText?: string;
-  triggerOnMount?: any;
-  customSubmitButton?: any;
+  triggerOnMount?: unknown;
+  customSubmitButton?: ReactElement<ButtonProps> & { children?: Element[] };
   children: ReactNode;
-  defaultValues?: any;
+  defaultValues?: FieldValues;
   className?: string;
 }
 
@@ -55,7 +55,6 @@ function Form({
   } = methods;
 
   useEffect(() => {
-    console.log(defaultValues);
     if (triggerOnMount) trigger();
   }, [trigger]);
 
@@ -63,25 +62,24 @@ function Form({
   const classNames = cn(defaultClassNames, className);
 
   const defaultSubmitButtonClassNames = "w-full font-light";
-  const submitButtonClassNames = cn(defaultSubmitButtonClassNames, customSubmitButton ? customSubmitButton?.props?.className : "")
+  const submitButtonClassNames = cn(defaultSubmitButtonClassNames, customSubmitButton ? customSubmitButton.props.className : "")
   const defaultSubmitButtonProps = {
     className: submitButtonClassNames,
     variant: "default",
     type: "submit",
     size: "icon",
-    disabled: !isValid || isSubmitting || customSubmitButton?.props?.disabled,
+    disabled: !isValid || isSubmitting || customSubmitButton?.props.disabled,
     children: isSubmitting ? <Loading /> : customSubmitButton ?
-      customSubmitButton?.props?.children?.map((v, i) => React.cloneElement(v, { key: `fcb-${v.i}-${Math.random().toString()}` }))
+      (customSubmitButton.props.children instanceof Array ? customSubmitButton.props.children.map((v) => React.cloneElement(v, { key: `fcb-${v.i}-${Math.random().toString()}` })) : customSubmitButton.props.children)
       : submitText
   }
 
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onSubmit)} className={classNames}>
-        {customSubmitButton?.children}
         {children}
         {customSubmitButton ?
-          React.cloneElement(customSubmitButton, { ...customSubmitButton.props, ...defaultSubmitButtonProps })
+          React.cloneElement(customSubmitButton, { ...customSubmitButton.props, ...defaultSubmitButtonProps as ButtonProps })
           :
           (
             <Button

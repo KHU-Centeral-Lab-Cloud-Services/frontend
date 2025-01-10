@@ -1,5 +1,8 @@
-import { Plan } from "@/models/plan"
+import { Plan } from "@/types/plan"
 import { Button } from "../common/button"
+import Link from "next/link"
+import { ROUTES } from "@/constants/config"
+import { PLANS } from "@/constants/ui"
 
 type PlansProps = {
     plans: Plan[]
@@ -12,28 +15,30 @@ export default function Plans({ plans }: PlansProps) {
                 <table className="w-full text-center">
                     <thead>
                         <tr className="text-lg">
-                            <th className="px-4 py-2">نام سرویس</th>
-                            <th className="px-4">رم</th>
-                            <th className="px-4">سی پی یو</th>
-                            <th className="px-4">هارد</th>
-                            <th className="px-4">تعداد روز اشتراک</th>
-                            <th className="px-4">قیمت (تومان)</th>
+                            <th className="px-4 py-2">{PLANS.TITLE}</th>
+                            <th className="px-4">{PLANS.RAM.TEXT}</th>
+                            <th className="px-4">{PLANS.CPU.TEXT}</th>
+                            <th className="px-4">{PLANS.STORAGE.TEXT}</th>
+                            <th className="px-4">{PLANS.DURATION.TEXT}</th>
+                            <th className="px-4">{PLANS.PRICE}</th>
                             <th className="px-4"></th>
                         </tr>
                     </thead>
                     <tbody>
-                        {plans.map((plan, index) => (
-                            <tr className="font-medium" key={index}>
-                                <td className="px-4 py-6">{plan.name}</td>
-                                <td>{plan.ram}</td>
-                                <td>{plan.core}</td>
-                                <td>{plan.disk}</td>
-                                <td>{plan.duration}</td>
+                        {plans.map((plan) => (
+                            <tr className="font-medium" key={plan.id}>
+                                <td className="px-4 py-6">{plan.title}</td>
+                                <td>{PLANS.RAM.UNIT} {plan.ram}</td>
+                                <td>{PLANS.CPU.UNIT} {plan.cpuCore} </td>
+                                <td>{PLANS.STORAGE.UNIT} {plan.storage}</td>
+                                <td>{plan.duration} {PLANS.DURATION.UNIT}</td>
                                 <td>{plan.price}</td>
                                 <td>
-                                    <Button className="py-1 px-8" variant="outline">
-                                        پرداخت
-                                    </Button>
+                                    <Link href={ROUTES.USER_DASHBOARD.BUY_FINAL + plan.id}>
+                                        <Button className="py-1 px-8" variant="outline">
+                                            پرداخت
+                                        </Button>
+                                    </Link>
                                 </td>
                             </tr>
                         ))}

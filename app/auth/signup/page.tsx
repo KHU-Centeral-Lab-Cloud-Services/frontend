@@ -88,12 +88,11 @@ export default function SignUpPage() {
                 <div className='space-y-10'>
                     <Form onSubmit={!isOtpSent ? handleSentOtpSubmit : () => { }}
                         customSubmitButton={
-                            (
-                                <Button type='submit' size="icon" className='w-full flex flex-row justify-center items-center gap-4 font-light' disabled={isOtpSent}>
-                                    <span>{SIGNUP_FORM.SUBMIT_SEND_OTP_BUTTON}</span>
-                                    <Icon className='text-xl pb-0.5' solid>envelope</Icon>
-                                </Button>
-                            )}
+                            <Button type='submit' size="icon" className='w-full flex flex-row justify-center items-center gap-4 font-light' disabled={isOtpSent}>
+                                <span>{SIGNUP_FORM.SUBMIT_SEND_OTP_BUTTON}</span>
+                                <Icon className='text-xl pb-0.5' solid>envelope</Icon>
+                            </Button>
+                        }
                     >
                         <Input name='email' type='text' label={SIGNUP_FORM.EMAIL_LABEL} icon="globe" validation={passwordValidator} disabled={isOtpSent} />
                         <div className='flex flex-row gap-4'>

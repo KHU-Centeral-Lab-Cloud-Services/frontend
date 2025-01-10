@@ -104,7 +104,27 @@ export const USER_DASHBOARD = {
   ROOT_LINK_TEXT: "داشبورد",
   PROFILE_LINK_TEXT: "پروفایل",
   MY_VPS: "سرورهای فعال",
+  BUY: "خرید سرور",
   LOGOUT: "خروج",
+};
+
+export const PLANS = {
+  TITLE: "نام سرویس",
+  RAM: { TEXT: "رم", UNIT: "GB" },
+  CPU: { TEXT: "سی پی یو", UNIT: "" },
+  STORAGE: { TEXT: "هارد", UNIT: "GB" },
+  DURATION: { TEXT: "تعداد روز اشتراک", UNIT: "روز" },
+  PRICE: "قیمت (تومان)",
+};
+
+export const CURRENCY_TEXT = "تومان";
+
+export const CHECKOUT_FORM = {
+  PRICE_TEXT: "مبلغ قابل پرداخت",
+  PAY_BUTTON: "پرداخت",
+  DISCOUNT_LABEL: "کد تخفیف",
+  DISCOUNT_PLACEHOLDER: "کد تخفیف خود را وارد کنید",
+  DISCOUNT_SUBMIT: "ثبت",
 };
 
 export const ERROR_MESSAGES = {
@@ -126,6 +146,7 @@ export const TOAST_MESSAGES = {
   SUCCESSFUL_REQUEST_DEFAULT_MESSAGE: "درخواست با موفقیت انجام شد",
   FAILED_REQUEST_DEFAULT_MESSAGE: "درخواست با مشکل مواجه شد",
   LOGGED_IN_SUCCESS: "با موفقیت وارد شدید",
+  PROFILE_NOT_COMPLETED: "لطفا پروفایل خود را تکمیل کنید",
 };
 
 export const API_MESSAGES = {

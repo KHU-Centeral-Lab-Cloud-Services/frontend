@@ -1,9 +1,9 @@
 "use client"
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Form from '@/components/common/form';
 import { Input } from '@/components/common/input';
-import { USER_PROFILE_FORM } from '@/constants/ui';
+import { TOAST_MESSAGES, USER_PROFILE_FORM } from '@/constants/ui';
 import { firstNameValidator, lastNameValidator, nationalIdValidator, phoneNumberValidator } from '@/lib/validation';
 import { FieldValues } from 'react-hook-form';
 import { sendApiRequest } from '@/lib/requestHelper';
@@ -16,6 +16,10 @@ export default function ProfilePage() {
     const { showToast } = useToast();
     const router = useRouter();
     const { user } = useAuth();
+
+    useEffect(() => {
+        if (!user?.nationalId) showToast(TOAST_MESSAGES.PROFILE_NOT_COMPLETED, "warning");
+    }, [])
 
     const handleSubmit = async (data: FieldValues) => {
         sendApiRequest({
@@ -30,7 +34,7 @@ export default function ProfilePage() {
 
     return (
         <div className='w-full h-full flex'>
-            <Form onSubmit={handleSubmit} defaultValues={user} className='w-1/2 space-y-12 p-12'>
+            <Form onSubmit={handleSubmit} defaultValues={user as FieldValues} className='w-1/2 space-y-12 p-12'>
                 <Input
                     type="text"
                     id="firstName"

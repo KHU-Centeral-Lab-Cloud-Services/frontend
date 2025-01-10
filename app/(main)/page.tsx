@@ -6,8 +6,17 @@ import BuyVpsRoadmapImage from "@/public/images/buy-vps-roadmap.png";
 import Image from "next/image";
 import Link from "next/link";
 import Plans from "@/components/ui/Plans";
+import { API_URLS } from "@/constants/config";
+import { sendApiRequest } from "@/lib/requestHelper";
+import { Plan } from "@/types/plan";
 
-export default function HomePage() {
+export default async function HomePage() {
+    let plans;
+
+    await sendApiRequest<null, Plan[]>({
+        url: API_URLS.SERVICE.GET_ALL
+    }, () => { }, ({ responseData }) => plans = responseData);
+
     return (
         <div className="w-full space-y-12">
             {/* Heading */}
@@ -66,44 +75,7 @@ export default function HomePage() {
             <div className="">
                 <h3 className="text-2xl font-bold mt-16 px-12">{HOME_BUY_VPS_PLANS}</h3>
                 <Plans
-                    plans={[
-                        {
-                            name: "پلن 1",
-                            ram: "4GB",
-                            core: 2,
-                            disk: "100GB",
-                            duration: "15 روز",
-                            price: "120,000"
-                        }, {
-                            name: "پلن 2",
-                            ram: "4GB",
-                            core: 3,
-                            disk: "100GB",
-                            duration: "15 روز",
-                            price: "120,000"
-                        }, {
-                            name: "پلن 3",
-                            ram: "4GB",
-                            core: 4,
-                            disk: "100GB",
-                            duration: "15 روز",
-                            price: "720,000"
-                        }, {
-                            name: "پلن 4",
-                            ram: "8GB",
-                            core: 4,
-                            disk: "1000GB",
-                            duration: "15 روز",
-                            price: "920,000"
-                        }, {
-                            name: "پلن 5",
-                            ram: "16GB",
-                            core: 4,
-                            disk: "1000GB",
-                            duration: "15 روز",
-                            price: "1,120,000"
-                        },
-                    ]}
+                    plans={plans || []}
                 />
             </div>
 

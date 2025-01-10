@@ -1,8 +1,9 @@
 export interface Plan {
-  name: string;
+  id: number;
+  title: string;
   ram: string;
-  core: number;
-  disk: string;
+  cpuCore: number;
+  storage: string;
   duration: string;
   price: string;
 }

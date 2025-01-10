@@ -17,6 +17,7 @@ export const ROUTES = {
     PROFILE: "/user/dashboard/profile",
     MY_VPS: "/user/dashboard/vps",
     BUY: "/user/dashboard/buy",
+    BUY_FINAL: "/user/dashboard/buy/",
   },
   ADMIN_DASHBOARD: {
     ROOT: "/admin/dashboard",
@@ -41,5 +42,9 @@ export const API_URLS = {
     GET_INFO: "/user",
     SIGNUP_COMPLETE: "/user/complete-signUp",
     UPDATE_PROFILE: "/user/update",
+  },
+  SERVICE: {
+    GET_ALL: "/service",
+    GET_ONE_BASE: "/service/",
   },
 };
