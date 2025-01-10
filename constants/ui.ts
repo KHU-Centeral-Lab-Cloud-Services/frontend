@@ -108,6 +108,13 @@ export const USER_DASHBOARD = {
   LOGOUT: "خروج",
 };
 
+export const ADMIN_DASHBOARD = {
+  ROOT_LINK_TEXT: "داشبورد",
+  ALL_VPS: "سرورها",
+  CREATE_VPS: "اضافه کردن سرور",
+  LOGOUT: "خروج",
+};
+
 export const PLANS = {
   TITLE: "نام سرویس",
   RAM: { TEXT: "رم", UNIT: "GB" },
@@ -151,4 +158,10 @@ export const TOAST_MESSAGES = {
 
 export const API_MESSAGES = {
   LOGOUT: "با موفقیت خارج شدید",
+};
+
+export const SERVER_CONFIGURATIONS = {
+  RAM: [1, 2, 4, 8, 12, 16, 32, 64],
+  CPU: [1, 2, 4, 6, 8],
+  STORAGE: [50, 100, 150, 200, 300, 500, 1000],
 };

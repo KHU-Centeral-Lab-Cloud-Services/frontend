@@ -35,7 +35,7 @@ interface SelectInputProps
   extends InputPropsBase,
   Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'onChange' | 'name'> {
   name: string;
-  options: { label: string; value: string }[];
+  options: { label: string; value: string | number | readonly string[] | undefined }[];
 }
 
 export const Input: React.FC<InputProps> = (props: InputProps) => {
@@ -97,7 +97,7 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
       inputJSX = (
         <select {...selectProps} {...register(name)} >
           {options?.map((option, index) => (
-            <option key={option.value + index} value={option.value}>
+            <option key={option.label + index} value={option.value}>
               {option.label}
             </option>
           ))}

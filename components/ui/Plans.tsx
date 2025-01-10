@@ -28,11 +28,11 @@ export default function Plans({ plans }: PlansProps) {
                         {plans.map((plan) => (
                             <tr className="font-medium" key={plan.id}>
                                 <td className="px-4 py-6">{plan.title}</td>
-                                <td>{PLANS.RAM.UNIT} {plan.ram}</td>
-                                <td>{PLANS.CPU.UNIT} {plan.cpuCore} </td>
-                                <td>{PLANS.STORAGE.UNIT} {plan.storage}</td>
-                                <td>{plan.duration} {PLANS.DURATION.UNIT}</td>
-                                <td>{plan.price}</td>
+                                <td><PlanConfig value={plan.ram} unit={PLANS.RAM.UNIT} /></td>
+                                <td><PlanConfig value={plan.cpuCore} unit={PLANS.CPU.UNIT} /></td>
+                                <td><PlanConfig value={plan.storage} unit={PLANS.STORAGE.UNIT} /></td>
+                                <td><PlanConfig value={plan.duration} unit={PLANS.DURATION.UNIT} rtl /></td>
+                                <td>{plan.price.toLocaleString('fa-IR')}</td>
                                 <td>
                                     <Link href={ROUTES.USER_DASHBOARD.BUY_FINAL + plan.id}>
                                         <Button className="py-1 px-8" variant="outline">
@@ -47,4 +47,8 @@ export default function Plans({ plans }: PlansProps) {
             </div>
         </div>
     )
+}
+
+function PlanConfig({ value, unit, rtl }: { value: string | number, unit: string, rtl?: unknown }) {
+    return (<p className={`flex ${rtl ? "flex-row" : "flex-row-reverse"} gap-1 justify-center`}><span>{value}</span><span>{unit}</span></p>)
 }

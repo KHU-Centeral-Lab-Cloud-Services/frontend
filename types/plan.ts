@@ -5,5 +5,5 @@ export interface Plan {
   cpuCore: number;
   storage: string;
   duration: string;
-  price: string;
+  price: number;
 }

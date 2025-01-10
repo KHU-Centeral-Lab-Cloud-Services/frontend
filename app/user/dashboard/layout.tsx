@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export default function MainLayout({
+export default function UserDashboardLayout({
     children,
 }: {
     children: React.ReactNode;

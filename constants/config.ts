@@ -21,6 +21,9 @@ export const ROUTES = {
   },
   ADMIN_DASHBOARD: {
     ROOT: "/admin/dashboard",
+    ALL_VPS: "/admin/dashboard/vps",
+    CREATE_VPS: "/admin/dashboard/vps/create",
+    EDIT_VPS_BASE: "/admin/dashboard/vps/edit/",
   },
 };
 
@@ -46,5 +49,14 @@ export const API_URLS = {
   SERVICE: {
     GET_ALL: "/service",
     GET_ONE_BASE: "/service/",
+  },
+  ADMIN: {
+    VPS: {
+      CREATE: "/admin/service",
+      GET_ALL: "/admin/service",
+      GET_ONE_BASE: "/admin/service/",
+      EDIT_BASE: "/admin/service/",
+      DELETE_BASE: "/admin/service/",
+    },
   },
 };
