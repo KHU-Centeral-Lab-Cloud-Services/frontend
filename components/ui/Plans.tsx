@@ -34,7 +34,7 @@ export default function Plans({ plans }: PlansProps) {
                                 <td><PlanConfig value={plan.duration} unit={PLANS.DURATION.UNIT} rtl /></td>
                                 <td>{plan.price.toLocaleString('fa-IR')}</td>
                                 <td>
-                                    <Link href={ROUTES.USER_DASHBOARD.BUY_FINAL + plan.id}>
+                                    <Link href={ROUTES.USER_DASHBOARD.BUY_CHOSEN_PLAN_PREFIX + plan.id}>
                                         <Button className="py-1 px-8" variant="outline">
                                             پرداخت
                                         </Button>

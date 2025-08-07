@@ -13,11 +13,12 @@ export const ROUTES = {
   BLOG: "/blog",
   VPS: { PRICE: "/vps/price", BUY: "/vps/buy" },
   USER_DASHBOARD: {
-    ROOT: "/user/dashboard",
+    ROOT: "/user/dashboard/vps",
     PROFILE: "/user/dashboard/profile",
     MY_VPS: "/user/dashboard/vps",
     BUY: "/user/dashboard/buy",
-    BUY_FINAL: "/user/dashboard/buy/",
+    BUY_CHOSEN_PLAN_PREFIX: "/user/dashboard/buy/",
+    BUY_TRACK_PAYMENT: "/user/dashboard/buy/track-payment",
   },
   ADMIN_DASHBOARD: {
     ROOT: "/admin/dashboard",
