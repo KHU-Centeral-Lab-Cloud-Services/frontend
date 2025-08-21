@@ -1,14 +1,14 @@
 "use client"
 
-import { CHECKOUT_FORM, CURRENCY_TEXT } from "@/constants/ui"
+import { CHECKOUT_FORM, CURRENCY_TEXT, ERROR_MESSAGES } from "@/constants/ui"
 import { Button } from "../common/button"
 import { Input } from "../common/input"
 import Form from "../common/form"
-import { FieldValues } from "react-hook-form"
 import { useModal } from "../common/modal"
 import { useRouter } from "next/navigation"
 import { ROUTES } from "@/constants/config"
 import { Icon } from "../common/icon"
+import * as yup from "yup"
 
 interface CheckoutProps {
     price: number
@@ -27,7 +27,7 @@ export default function Checkout({ price }: CheckoutProps) {
     });
 
 
-    const handleDiscountSubmit = async (_data: FieldValues) => {
+    const handleDiscountSubmit = async () => {
         // sendApiRequest({
         //     url: API_URLS.USER.UPDATE_PROFILE,
         //     method: "PUT",
@@ -65,9 +65,17 @@ export default function Checkout({ price }: CheckoutProps) {
                 <Form onSubmit={handleDiscountSubmit}
                     className="flex flex-row justify-center items-center gap-2 relative w-full"
                     customSubmitButton={
-                        (<Button type="submit" className="w-auto m-0 px-4 py-2 absolute left-1 bottom-0 -translate-y-[30%] rounded-[.85rem]"><p>{CHECKOUT_FORM.DISCOUNT_SUBMIT}</p></Button>)
+                        (<Button type="submit" className="w-auto m-0 px-4 py-2 absolute left-1 bottom-1 rounded-[.85rem]"><p>{CHECKOUT_FORM.DISCOUNT_SUBMIT}</p></Button>)
                     }>
-                    <Input name='discount' label="" placeholder={CHECKOUT_FORM.DISCOUNT_PLACEHOLDER} />
+                    <Input
+                        name='trackingCode'
+                        label=""
+                        placeholder={CHECKOUT_FORM.DISCOUNT_PLACEHOLDER}
+                        validation={yup
+                            .string()
+                            .required(ERROR_MESSAGES.FIELD_CANT_BE_EMPTY)}
+                        noErrorMessage
+                    />
                 </Form>
             </div>
             <div className="py-8">

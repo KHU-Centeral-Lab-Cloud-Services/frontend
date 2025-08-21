@@ -1,3 +1,5 @@
+export const isDev: boolean = process.env.NODE_ENV === "development";
+
 export const ROUTES = {
   HOME: "/",
   AUTH: {
@@ -13,7 +15,7 @@ export const ROUTES = {
   BLOG: "/blog",
   VPS: { PRICE: "/vps/price", BUY: "/vps/buy" },
   USER_DASHBOARD: {
-    ROOT: "/user/dashboard/vps",
+    ROOT: "/user/dashboard/buy",
     PROFILE: "/user/dashboard/profile",
     MY_VPS: "/user/dashboard/vps",
     BUY: "/user/dashboard/buy",

@@ -64,3 +64,73 @@ export async function sendApiRequest<TRequest, TResponse>(
     message,
   });
 }
+
+/**
+ * Sends an API request using the provided Axios configuration and handles the response.
+ *
+ * @template TRequest - The type of the request data.
+ * @template TResponse - The type of the response data.
+ * @param {AxiosRequestConfig<TRequest>} config - The Axios request configuration.
+ * @param {(params: { data: unknown; message: string }) => void} failedCallback - The callback function to be executed if the request fails.
+ * @param {(params: { responseData: TResponse; message: string }) => void} successfulCallback - The callback function to be executed if the request is successful.
+ * @returns {Promise<void>} A promise that resolves when the request is completed.
+ */
+export async function sendApiRequestV2<TRequest, TResponse>(
+  config: AxiosRequestConfig<TRequest>,
+  authorized = false
+): Promise<
+  Awaited<
+    | {
+        status: false;
+        data: ApiSuccessfulResponse<TResponse> | undefined;
+        message: string;
+      }
+    | {
+        status: true;
+        data: TResponse;
+        message: string;
+      }
+  >
+> {
+  let response;
+  try {
+    const token = await getToken();
+
+    response = await axiosClient.request<
+      AxiosRequestConfig,
+      AxiosResponse<ApiSuccessfulResponse<TResponse>>
+    >({
+      data: config.data as TRequest,
+      headers: {
+        ...config.headers,
+        Authorization: authorized ? `Bearer ${token}` : "",
+      },
+      ...config,
+    });
+  } catch (err: unknown) {
+    const axiosError = err as AxiosError<ApiErrorResponse>;
+    const message =
+      axiosError.response?.data.message instanceof Array
+        ? axiosError.response?.data.message[0]
+        : axiosError.response?.data.message ||
+          axiosError.response?.data.error ||
+          TOAST_MESSAGES.FAILED_REQUEST_DEFAULT_MESSAGE;
+    console.log("axios request message ", message);
+
+    return {
+      status: false,
+      data: response?.data,
+      message,
+    };
+  }
+
+  console.log("successful request with data ", response?.data);
+  const message =
+    response.data.message || TOAST_MESSAGES.SUCCESSFUL_REQUEST_DEFAULT_MESSAGE;
+
+  return {
+    status: true,
+    data: response.data?.data as TResponse,
+    message,
+  };
+}

@@ -146,6 +146,15 @@ export const CHECKOUT_FORM = {
   CANCEL_BUTTON: "لغو",
 };
 
+export const TRACK_PAYMENT_FORM = {
+  PRICE_TEXT: "مبلغ پرداخت شده",
+  TRACKING_CODE_LABEL: "کد رهگیری",
+  TRACKING_CODE_PLACEHOLDER: "کد رهگیری را وارد نمایید",
+  TRACKING_CODE_SUBMIT: "تایید",
+  TRACKING_CODE_SUBMIT_WARNING:
+    "پس از وارد کردن کد رهگیری درخواست شما نهایی شده و برای کارشناسان برای تایید نهایی ارسال میشود. از صحیح بودن کد رهگیری خود اطمینان حاصل فرمایید.",
+};
+
 export const ERROR_MESSAGES = {
   EMAIL_REQUIRED: "وارد کردن ایمیل اجباری است",
   EMAIL_INVALID: "ایمیل وارد شده اشتباه است",
@@ -159,11 +168,13 @@ export const ERROR_MESSAGES = {
   PHONE_NUMBER_INVALID: "شماره همراه اشتباه می باشد",
   NATIONAL_ID_REQUIRED: "وارد کردن کد ملی اجباری است",
   NATIONAL_ID_INVALID: "کد ملی اشتباه می باشد",
+  FIELD_CANT_BE_EMPTY: "مقدار وارد شده نمیتواند خالی باشد",
 };
 
 export const TOAST_MESSAGES = {
   SUCCESSFUL_REQUEST_DEFAULT_MESSAGE: "درخواست با موفقیت انجام شد",
   FAILED_REQUEST_DEFAULT_MESSAGE: "درخواست با مشکل مواجه شد",
+  FAILED_REQUEST_USER_RETRY: "لطفا دوباره تلاش کنید",
   LOGGED_IN_SUCCESS: "با موفقیت وارد شدید",
   PROFILE_NOT_COMPLETED: "لطفا پروفایل خود را تکمیل کنید",
 };

@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { jwtDecode } from "jwt-decode";
-import { ROUTES } from "./constants/config";
-
-const isDev = true;
+import { isDev, ROUTES } from "./constants/config";
 
 export function middleware(request: NextRequest) {
   const token = request.cookies.get("authToken")?.value;
