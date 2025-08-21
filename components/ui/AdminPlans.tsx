@@ -38,6 +38,7 @@ export default function AdminPlans({ plans }: PlansProps) {
                             <th className="px-4 py-2">{PLANS.TITLE}</th>
                             <th className="px-4">{PLANS.RAM.TEXT}</th>
                             <th className="px-4">{PLANS.CPU.TEXT}</th>
+                            <th className="px-4">{PLANS.GPU.TEXT}</th>
                             <th className="px-4">{PLANS.STORAGE.TEXT}</th>
                             <th className="px-4">{PLANS.DURATION.TEXT}</th>
                             <th className="px-4">{PLANS.PRICE}</th>
@@ -50,6 +51,7 @@ export default function AdminPlans({ plans }: PlansProps) {
                                 <td className="px-4 py-6">{plan.title}</td>
                                 <td><PlanConfig value={plan.ram} unit={PLANS.RAM.UNIT} /></td>
                                 <td><PlanConfig value={plan.cpuCore} unit={PLANS.CPU.UNIT} /></td>
+                                <td><PlanConfig value={plan.graphic ? "دارد" : "ندارد"} unit={PLANS.GPU.UNIT} /></td>
                                 <td><PlanConfig value={plan.storage} unit={PLANS.STORAGE.UNIT} /></td>
                                 <td><PlanConfig value={plan.duration} unit={PLANS.DURATION.UNIT} rtl /></td>
                                 <td>{plan.price.toLocaleString('fa-IR')}</td>

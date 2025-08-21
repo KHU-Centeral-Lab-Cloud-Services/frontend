@@ -61,7 +61,7 @@ function Form({
   const defaultClassNames = 'space-y-4';
   const classNames = cn(defaultClassNames, className);
 
-  const defaultSubmitButtonClassNames = "w-full font-light";
+  const defaultSubmitButtonClassNames = "w-full text-lg font-medium";
   const submitButtonClassNames = cn(defaultSubmitButtonClassNames, customSubmitButton ? customSubmitButton.props.className : "")
   const defaultSubmitButtonProps = {
     className: submitButtonClassNames,

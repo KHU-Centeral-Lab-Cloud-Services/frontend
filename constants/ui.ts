@@ -71,26 +71,34 @@ export const HOME_FOOTER_EMAIL = "Support@khu.server.ir";
 export const AUTH_BACK_BUTTON = "بازگشت";
 
 export const SIGNIN_FORM = {
+  TITLE: "خوش آمدید!",
+  DESCRIPTION: "لطفا اطلاعات خود را وارد کنید",
   SUBMIT_BUTTON: "ورود",
   EMAIL_LABEL: "ایمیل",
   PASSWORD_LABEL: "رمز عبور",
   CAPTCHA_LABEL: "کد امنیتی",
-  SWITCH_SIGN_UP_TEXT: "ثبت نام نکرده اید؟ ",
-  SWITCH_SIGNUP_LINK_TEXT: "ثبت نام",
+  SWITCH_SIGN_UP_TEXT: "حساب کاربری ندارید؟",
+  SWITCH_SIGNUP_LINK_TEXT: "ساخت حساب کاربری",
   FORGOT_PASSWORD_LINK_TEXT: "فراموشی رمز عبور",
+  REMEMBER_ME_TEXT: "مرا به خاطر بسپر",
 };
 
 export const SIGNUP_FORM = {
+  TITLE: "ساخت حساب کاربری",
+  DESCRIPTION: "",
   SUBMIT_SEND_OTP_BUTTON: "ارسال کد یکبار مصرف",
   SUBMIT_SIGNUP_BUTTON: "تایید",
   EMAIL_LABEL: "ایمیل",
   CAPTCHA_LABEL: "کد امنیتی",
   OTP_LABEL: "کد ارسال شده",
-  SWITCH_SIGN_IN_TEXT: "ثبت نام کرده اید؟ ",
-  SWITCH_SIGNIN_LINK_TEXT: "ورود",
+  SWITCH_SIGN_IN_TEXT: "حساب کاربری دارید؟",
+  SWITCH_SIGNIN_LINK_TEXT: "ورود به حساب کاربری",
 };
 
 export const SIGNUP_COMPLETE_FORM = {
+  TITLE: "همین حالا شروع کن!",
+  DESCRIPTION: "اطلاعات اولیه را پر کنید تا به حساب خود وارد شوید.",
+  FULLNAME: "نام و نام خانوادگی",
   PASSWORD: "رمز عبور",
   CONFIRM_PASSWORD: "تکرار رمز عبور",
 };
@@ -123,6 +131,7 @@ export const PLANS = {
   TITLE: "نام سرویس",
   RAM: { TEXT: "رم", UNIT: "GB" },
   CPU: { TEXT: "سی پی یو", UNIT: "" },
+  GPU: { TEXT: "جی پی یو", UNIT: "" },
   STORAGE: { TEXT: "هارد", UNIT: "GB" },
   DURATION: { TEXT: "تعداد روز اشتراک", UNIT: "روز" },
   PRICE: "قیمت (تومان)",

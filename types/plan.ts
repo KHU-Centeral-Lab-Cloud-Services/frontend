@@ -6,6 +6,7 @@ export interface Plan {
   storage: string;
   duration: string;
   price: PlanPrice;
+  graphic: boolean;
 }
 
 export type PlanPrice = number;

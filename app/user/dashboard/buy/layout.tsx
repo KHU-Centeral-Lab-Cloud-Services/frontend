@@ -1,5 +1,5 @@
 import { API_URLS, ROUTES } from "@/constants/config";
-import { sendApiRequest } from "@/lib/requestHelper";
+import { sendApiRequestV2 } from "@/lib/requestHelper";
 import { GetUserInfoResponse } from "@/types/api/user";
 import { User } from "@/types/user";
 import Image from "next/image";
@@ -15,15 +15,17 @@ export default async function UserLayout({
 
     let data;
 
-    await sendApiRequest<null, GetUserInfoResponse>({
+    const response = await sendApiRequestV2<null, GetUserInfoResponse>({
         url: API_URLS.USER.GET_INFO,
-    }, () => { },
-        ({ responseData }) => {
-            data = responseData;
-        }, true
+    }, true
     );
 
-    if (!data) redirect(ROUTES.USER_DASHBOARD.ROOT);
+    if (response.status) {
+        data = response.data;
+    }
+
+    console.log("user layout page and data is ", data);
+    if (!data) redirect(ROUTES.USER_DASHBOARD.MY_VPS);
 
     const user = new User(data);
 

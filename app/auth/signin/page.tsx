@@ -1,15 +1,13 @@
 "use client"
 
-import Image from "next/image";
 import { Button } from "@/components/common/button";
 import Form from "@/components/common/form";
 import { Input } from "@/components/common/input";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { SIGNIN_FORM, TOAST_MESSAGES } from "@/constants/ui";
-import { captchaValidator, emailValidator, passwordValidator } from "@/lib/validation";
+import { emailValidator, passwordValidator } from "@/lib/validation";
 import { useRouter } from "next/navigation";
 import { FieldValues } from "react-hook-form";
-import CaptchaSampleIcon from "@/public/images/captcha-sample.png";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { sendApiRequest } from "@/lib/requestHelper";
 import { PasswordSignInRequest, SignInResponse } from "@/types/api/auth";
@@ -38,27 +36,32 @@ export default function SignInPage() {
     }
 
     return (
-        <div>
-            <Form className='space-y-8' onSubmit={handleSignInSubmit} submitText={SIGNIN_FORM.SUBMIT_BUTTON}>
-                <Input name='email' type='email' label={SIGNIN_FORM.EMAIL_LABEL} icon="globe" validation={emailValidator} />
-                <Input name='password' type='password' label={SIGNIN_FORM.PASSWORD_LABEL} icon="hide" validation={passwordValidator} />
-                <div className='flex flex-row gap-4'>
+        <div className="flex flex-col space-y-2 px-4 pt-4">
+            <div className="flex flex-col justify-center items-center gap-4 mb-2">
+                <h2 className="text-4xl font-bold">{SIGNIN_FORM.TITLE}</h2>
+                <h3 className="text-gray-500">{SIGNIN_FORM.DESCRIPTION}</h3>
+            </div>
+            <Form className='space-y-6' onSubmit={handleSignInSubmit} submitText={SIGNIN_FORM.SUBMIT_BUTTON}>
+                <Input name='email' type='email' label={SIGNIN_FORM.EMAIL_LABEL} icon="globe" validation={emailValidator} noErrorMessage />
+                <Input name='password' type='password' label={SIGNIN_FORM.PASSWORD_LABEL} icon="hide" validation={passwordValidator} noErrorMessage />
+                {/* <div className='flex flex-row gap-4'>
                     <Input className='basis-2/5' name="captcha" type="text" label={SIGNIN_FORM.CAPTCHA_LABEL} validation={captchaValidator} />
                     <Image src={CaptchaSampleIcon} alt="captcha-image" />
+                </div> */}
+                <div className="w-full flex justify-between items-center">
+                    <Button className='m-0 -translate-y-1' type='button' variant="link">{SIGNIN_FORM.FORGOT_PASSWORD_LINK_TEXT}</Button>
+                    <div className="px-2 flex flex-row gap-2"><Input name="remember" label="" type="checkbox"></Input><span className="text-nowrap">{SIGNIN_FORM.REMEMBER_ME_TEXT}</span></div>
                 </div>
             </Form>
-            <div className='flex flex-row justify-between items-center'>
+            <div className='w-full flex flex-row justify-center items-center pt-8'>
                 <div className='flex flex-row justify-start items-center gap-1'>
                     <p>{SIGNIN_FORM.SWITCH_SIGN_UP_TEXT}</p>
                     <Button className='m-0 p-0' type='button' variant="link" onClick={handleSetSignUp}>
                         {SIGNIN_FORM.SWITCH_SIGNUP_LINK_TEXT}
                     </Button>
                 </div>
-                <div>
-                    <Button className='m-0 px-2' type='button' variant="link">{SIGNIN_FORM.FORGOT_PASSWORD_LINK_TEXT}</Button>
-                </div>
+
             </div>
         </div>
-
     )
 }
