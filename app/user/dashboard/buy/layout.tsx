@@ -5,7 +5,10 @@ import { User } from "@/types/user";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import UserNotVerifiedImage from "@/public/images/dashboard-user-not-validated.png";
-import { USER_DASHBOARD } from "@/constants/ui";
+import { TOAST_MESSAGES, USER_DASHBOARD } from "@/constants/ui";
+import { Plan } from "@/types/plan";
+import { ToastFromServer } from "@/components/common/toast";
+import { Button } from "@/components/common/button";
 
 export default async function UserLayout({
     children,
@@ -13,32 +16,59 @@ export default async function UserLayout({
     children: React.ReactNode;
 }) {
 
-    let data;
+    let userData, plansData;
 
-    const response = await sendApiRequestV2<null, GetUserInfoResponse>({
+    const userResponse = await sendApiRequestV2<null, GetUserInfoResponse>({
         url: API_URLS.USER.GET_INFO,
     }, true
     );
 
-    if (response.status) {
-        data = response.data;
+    if (userResponse.status) {
+        userData = userResponse.data;
+    } else {
+        return (
+            <ToastFromServer args={[TOAST_MESSAGES.FAILED_REQUEST_USER_RETRY, "error"]} />
+        )
     }
 
-    console.log("user layout page and data is ", data);
-    if (!data) redirect(ROUTES.USER_DASHBOARD.MY_VPS);
+    console.log("user layout page and data is ", userData);
+    if (!userData) redirect(ROUTES.USER_DASHBOARD.MY_VPS);
 
-    const user = new User(data);
+    const user = new User(userData);
+
+    if (!user.hasFilledServerReqForm || !user.isVerified) {
+        redirect(ROUTES.USER_DASHBOARD.REQUEST);
+    }
+
+    const response = await sendApiRequestV2<null, Plan[]>({
+        url: API_URLS.SERVICE.GET_ALL
+    }, true)
+
+    console.log("buy page response ", response);
+
+
+    if (response.status) {
+        plansData = response.data;
+        console.log("status true and plansData is ", plansData);
+    } else {
+        return (
+            <ToastFromServer args={[TOAST_MESSAGES.FAILED_REQUEST_USER_RETRY, "error"]} />
+        )
+    }
 
     return (
-        <>{user.isVerified ? children : <NotVerified />}</>
+        <>{plansData.length ? children : <NoServerAvailable />}</>
     )
 }
 
-const NotVerified = () => {
+
+
+const NoServerAvailable = () => {
     return (
         <div className="flex flex-col items-center justify-between h-full w-full">
-            <p>{USER_DASHBOARD.BUY_REQUEST_NOT_VERIFIED}</p>
+            <p>{USER_DASHBOARD.BUY_NO_SERVER_AVAILABLE}</p>
             <Image src={UserNotVerifiedImage} alt="user-not-verified"></Image>
+            <Button>{USER_DASHBOARD.BUY_NO_SERVER_AVAILABLE_BUTTON}</Button>
         </div>
     )
 }

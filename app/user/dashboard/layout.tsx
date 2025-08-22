@@ -41,7 +41,7 @@ export default function UserDashboardLayout({
             <div className="mt-16 lg:mt-0"></div>
             <aside
                 className={`${isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
-                    } fixed top-0 right-0 z-40 w-64 bg-gray-100 shadow-md p-4 lg:static lg:translate-x-0 lg:w-1/5 lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
+                    } fixed top-0 right-0 z-40 w-64 bg-backgroundDashboard shadow-md p-4 lg:static lg:translate-x-0 lg:w-1/5 lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
             >
                 <div className="flex flex-col gap-4 p-4 text-center mb-4">
                     <span className="text-bold">{`${user?.firstName || ""} ${user?.lastName || ""}`}</span>
@@ -98,7 +98,7 @@ export default function UserDashboardLayout({
                 </nav>
             </aside>
             {/* بخش اصلی صفحه */}
-            <main className="flex-grow bg-gray-100 p-6 lg:max-w-[80%] rounded-lg shadow-md overflow-auto">
+            <main className="flex-grow bg-backgroundDashboard p-6 lg:max-w-[80%] rounded-lg shadow-md overflow-auto">
                 {' '}
                 {/* فاصله محتوا از هدر */}
                 {children}

@@ -18,6 +18,7 @@ export const ROUTES = {
     ROOT: "/user/dashboard/buy",
     PROFILE: "/user/dashboard/profile",
     MY_VPS: "/user/dashboard/vps",
+    REQUEST: "/user/dashboard/request",
     BUY: "/user/dashboard/buy",
     BUY_CHOSEN_PLAN_PREFIX: "/user/dashboard/buy/",
     BUY_TRACK_PAYMENT: "/user/dashboard/buy/track-payment",
@@ -47,6 +48,7 @@ export const API_URLS = {
   USER: {
     GET_INFO: "/user",
     SIGNUP_COMPLETE: "/user/complete-signUp",
+    SERVER_FORM_REQ: "/user/update",
     UPDATE_PROFILE: "/user/update",
   },
   SERVICE: {

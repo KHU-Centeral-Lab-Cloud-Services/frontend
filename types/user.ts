@@ -9,9 +9,10 @@ export class User {
   type: "user" | "admin";
   phoneNumber: string;
   nationalId: string;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: string;
+  verifiedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: Date;
 
   constructor(data: GetUserInfoResponse) {
     this.id = data.id;
@@ -22,13 +23,18 @@ export class User {
     this.type = data.type;
     this.phoneNumber = data.phoneNumber;
     this.nationalId = data.nationalId;
-    this.createdAt = data.createdAt;
-    this.updatedAt = data.updatedAt;
-    this.deletedAt = data.deletedAt;
+    this.verifiedAt = data.verifiedAt ? new Date(data.verifiedAt) : null;
+    this.createdAt = new Date(data.createdAt);
+    this.updatedAt = new Date(data.updatedAt);
+    this.deletedAt = new Date(data.deletedAt);
   }
 
   get isVerified(): boolean {
-    return true;
+    return this.verifiedAt != null;
+  }
+
+  get hasFilledServerReqForm(): boolean {
+    return this.nationalId != null;
   }
 
   get isAdmin(): boolean {

@@ -103,6 +103,23 @@ export const SIGNUP_COMPLETE_FORM = {
   CONFIRM_PASSWORD: "تکرار رمز عبور",
 };
 
+export const SERVER_REQ_FORM = {
+  TITLE: "فرم درخواست سرور",
+  DESCRIPTION:
+    "کاربرانی که با ایمیلی غیر از ایمیل دانشگاهی ثبت نام کرده اند فرآیند بررسی هویتشان تا حداقل 1 روز کاری خواهد برد.",
+  FIRST_NAME: "نام",
+  LAST_NAME: "نام خانوادگی",
+  EMAIL_LABEL: "ایمیل",
+  PHONE_NUMBER_LABEL: "شماره همراه",
+  NATIONAL_ID_LABEL: "کد ملی",
+  UNI_ID_LABEL: "شماره دانشجویی / استادی",
+  SUMIBT_BUTTON: "ادامه",
+  NOT_VERIFIED_MODAL_TITLE: "درخواست سرور",
+  NOT_VERIFIED_MODAL_DESCRIPTION: `به علت درخواست سرور با ایمیل غیر دانشگاهی، اطلاعات هویتی شما  24 الی 72 ساعت توسط کارشناسان بررسی و تایید میشود. تایید درخواست شما از طریق ایمیل اطلاع رسانی خواهد شد.
+ از صبر و شکیبایی شما ممنونیم.`,
+  NOT_VERIFIED_MODAL_BUTTON: "فهمیدم",
+};
+
 export const USER_PROFILE_FORM = {
   FIRST_NAME: "نام",
   LAST_NAME: "نام خانوادگی",
@@ -116,6 +133,9 @@ export const USER_DASHBOARD = {
   MY_VPS: "سرورهای فعال",
   BUY: "خرید سرور",
   LOGOUT: "خروج",
+  BUY_NO_SERVER_AVAILABLE_BUTTON: "بهم اطلاع بده",
+  BUY_NO_SERVER_AVAILABLE:
+    "در حال حاضر سرور فعالی برای اجاره موجود نیست. برای دریافت اطلاعیه موجودی میتوانید دکمه ی بهم اطلاع بده را فشار دهید.",
   BUY_REQUEST_NOT_VERIFIED:
     "کاربرانی که با ایمیلی غیر از ایمیل دانشگاهی ثبت نام کرده اند فرآیند بررسی هویتشان تا حداقل 1 روز کاری خواهد برد.",
 };
@@ -177,6 +197,8 @@ export const ERROR_MESSAGES = {
   PHONE_NUMBER_INVALID: "شماره همراه اشتباه می باشد",
   NATIONAL_ID_REQUIRED: "وارد کردن کد ملی اجباری است",
   NATIONAL_ID_INVALID: "کد ملی اشتباه می باشد",
+  UNI_ID_REQUIRED: "وارد کردن شماره دانشجویی / استادی اجباری است",
+  UNI_ID_INVALID: "شماره دانشجویی / استادی اشتباه می باشد",
   FIELD_CANT_BE_EMPTY: "مقدار وارد شده نمیتواند خالی باشد",
 };
 

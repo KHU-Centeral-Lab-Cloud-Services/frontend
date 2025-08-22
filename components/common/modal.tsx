@@ -129,7 +129,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
         {/* Content */}
         <div
           className={cn(
-            'relative z-10 w-full max-w-md transform transition-all duration-200',
+            'relative z-10 w-full transform transition-all duration-200',
             isClosing ? 'scale-95 opacity-0' : 'scale-100 opacity-100',
             contentClassName
           )}
