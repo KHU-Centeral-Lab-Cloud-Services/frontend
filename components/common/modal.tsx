@@ -108,7 +108,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
       <div
         ref={ref}
         className={cn(
-          'flex items-center justify-center',
+          'bg-transparent flex items-center justify-center',
           relativeToParent
             ? 'absolute inset-0'
             : 'fixed inset-0 z-50',

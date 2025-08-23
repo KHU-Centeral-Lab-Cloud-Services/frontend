@@ -31,7 +31,7 @@ export default async function UserDashboardCheckoutPage({
         <div className="w-full h-full flex flex-col justify-between items-end">
             <div className="w-full h-full flex flex-1 flex-row justify-center items-center gap-8">
                 <div className="basis-1/2 h-5/6 p-8 bg-white rounded shadow-lg"><PlanDetail plan={data} /></div>
-                <div className="basis-1/2 h-5/6 p-8 bg-white rounded shadow-lg"><Checkout price={Number((data as Plan).price)} /></div>
+                <div className="basis-1/2 h-5/6 p-8 bg-white rounded shadow-lg"><Checkout price={Number((data as Plan).price)} plan={data} /></div>
             </div>
             <div>
                 <Link href={ROUTES.USER_DASHBOARD.BUY}><Button variant="outline" className="bg-transparent">{CHECKOUT_FORM.BACK_BUTTON}</Button></Link>

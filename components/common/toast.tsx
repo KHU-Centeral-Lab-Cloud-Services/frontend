@@ -104,7 +104,7 @@ export function ToastFromServer(props: ToastFromServerProps) {
     if (message) {
       showToast(message, severity);
     }
-  }, [showToast]);
+  }, []);
 
   return <></>;
 }

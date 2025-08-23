@@ -159,6 +159,13 @@ export const PLANS = {
 
 export const CURRENCY_TEXT = "تومان";
 
+export const BUY_PAGE = {
+  TITLE: "لیست پلن ها",
+  DESCRIPTION:
+    "توجه داشته باشید که با انتخاب پلن و پرداخت هزینه قابلیت تغییر سرویس تا زمان اتمام اشتراک مقدور نمیباشد!",
+  BACK_BUTTON_TEXT: "قبلی",
+};
+
 export const CHECKOUT_FORM = {
   PRICE_TEXT: "مبلغ قابل پرداخت",
   PAY_BUTTON: "پرداخت",

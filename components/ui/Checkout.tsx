@@ -9,12 +9,14 @@ import { useRouter } from "next/navigation"
 import { ROUTES } from "@/constants/config"
 import { Icon } from "../common/icon"
 import * as yup from "yup"
+import { Plan } from "@/types/plan"
 
 interface CheckoutProps {
-    price: number
+    plan: Plan;
+    price: number;
 }
 
-export default function Checkout({ price }: CheckoutProps) {
+export default function Checkout({ plan, price }: CheckoutProps) {
 
     const router = useRouter();
 
@@ -48,7 +50,10 @@ export default function Checkout({ price }: CheckoutProps) {
     }
 
     const handlePaySubmit = () => {
-        router.push(ROUTES.USER_DASHBOARD.BUY_TRACK_PAYMENT);
+        if (plan?.id) {
+            document.cookie = `selectedPlanId=${plan.id.toString()}; path=/; max-age=3600`;
+            router.push(ROUTES.USER_DASHBOARD.BUY_TRACK_PAYMENT);
+        }
     }
 
     return (

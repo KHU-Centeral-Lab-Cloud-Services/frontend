@@ -8,25 +8,27 @@ import { TOAST_MESSAGES } from "@/constants/ui";
 import { sendApiRequestV2 } from "@/lib/requestHelper";
 import { UserTrackPayment } from "@/types/api/user"
 import { Plan } from "@/types/plan";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default async function UserDashboardTrackPaymentPage() {
 
     let data: UserTrackPayment | null = null;
 
+    const cookieStore = cookies();
+    const chosenPlanId = (await cookieStore).get("selectedPlanId")?.value;
+
     //ToDo: request the correct API to get the track payment data
-    const response = await sendApiRequestV2<null, Plan[]>({
-        url: API_URLS.SERVICE.GET_ALL,
+    const response = await sendApiRequestV2<null, Plan>({
+        url: API_URLS.SERVICE.GET_ONE_BASE + chosenPlanId,
     }, true);
 
     if (response.status) {
-        const responseData = response.data;
-        const randomPlanIndex = Math.floor(Math.random() * responseData.length);
-        const randomPlanChosen = responseData[randomPlanIndex];
+        const chosenPlan = response.data;
 
         data = {
-            finalPrice: randomPlanChosen.price,
-            plan: randomPlanChosen
+            finalPrice: chosenPlan.price,
+            plan: chosenPlan
         }
     } else {
         return (
