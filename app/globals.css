@@ -40,3 +40,7 @@ body {
 * {
   background-color: inherit;
 }
+
+button *:hover {
+  background-color: inherit;
+}

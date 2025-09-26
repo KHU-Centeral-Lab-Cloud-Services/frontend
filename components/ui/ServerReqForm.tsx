@@ -48,7 +48,7 @@ export const ServerReqForm = (props: ServerReqFormProps) => {
             ({ responseData, message }) => {
                 showToast(message);
                 user = new User(responseData);
-                if (user.isVerified && user.hasFilledServerReqForm) router.push(ROUTES.USER_DASHBOARD.BUY);
+                router.push(ROUTES.USER_DASHBOARD.BUY);
             },
             true
         )

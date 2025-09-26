@@ -1,4 +1,4 @@
-export const isDev: boolean = process.env.NODE_ENV === "development";
+export const isDev: boolean = false && process.env.NODE_ENV === "development";
 
 export const ROUTES = {
   HOME: "/",
@@ -54,6 +54,11 @@ export const API_URLS = {
   SERVICE: {
     GET_ALL: "/service",
     GET_ONE_BASE: "/service/",
+  },
+  PURCHASE: {
+    CREATE_PURCHASE: "/purchase",
+    GET_ALL_PURCHASES: "/purchase",
+    GET_SINGLE_PURCHASE_BASE_URL: "/purchase",
   },
   ADMIN: {
     VPS: {

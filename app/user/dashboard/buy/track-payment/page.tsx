@@ -43,7 +43,7 @@ export default async function UserDashboardTrackPaymentPage() {
         <div className="w-full h-full flex flex-col justify-between items-end p-12">
             <div className="w-full h-full flex flex-1 flex-row justify-center items-center gap-8">
                 <div className="basis-1/2 h-5/6 p-8 bg-white rounded shadow-lg"><PlanDetail plan={data.plan} /></div>
-                <div className="basis-1/2 h-5/6 bg-transparent"><TrackPayment price={data.finalPrice} /></div>
+                <div className="basis-1/2 h-5/6 bg-transparent"><TrackPayment price={data.finalPrice} planId={data.plan.id} /></div>
             </div>
         </div>
     )

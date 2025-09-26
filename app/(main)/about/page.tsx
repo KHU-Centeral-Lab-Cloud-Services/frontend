@@ -9,12 +9,14 @@ export default function AboutUsPage() {
                 <h2 className="font-semibold text-primary text-3xl">{ABOUT_US.HEADER}</h2>
             </div>
             <div className="inline-flex flex-row justify-center gap-8 text-right bg-background shadow rounded p-4">
-                <div className="basis-1/3">
-                    <p className="basis-auto">
-                        {ABOUT_US.TEXT}
+                <div className="basis-1/2 h-full">
+                    <p className="pt-8 h-full basis-auto flex flex-col gap-4 text-pretty font-medium text-lg">
+                        {ABOUT_US.TEXT.split("\n").map((v, i) => (<span key={`about_us_${i}`}>{v}</span>))}
                     </p>
                 </div>
-                <Image className="" src={AboutUsImage} height={500} alt="about-us-image"></Image>
+                <div className="basis-1/3">
+                    <Image src={AboutUsImage} layout="fit" alt="about-us-image"></Image>
+                </div>
             </div>
         </div>
     )

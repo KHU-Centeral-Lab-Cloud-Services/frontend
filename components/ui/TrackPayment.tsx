@@ -1,22 +1,35 @@
 "use client"
 
-import { CURRENCY_TEXT, ERROR_MESSAGES, TRACK_PAYMENT_FORM } from "@/constants/ui"
+import { CURRENCY_TEXT, ERROR_MESSAGES, TOAST_MESSAGES, TRACK_PAYMENT_FORM } from "@/constants/ui"
 import { Button } from "../common/button"
 import { Input } from "../common/input"
 import Form from "../common/form"
 import { FieldValues } from "react-hook-form"
 import { useToast } from "../common/toast"
 import * as yup from "yup";
+import { sendApiRequestV2 } from "@/lib/requestHelper"
+import { API_URLS, ROUTES } from "@/constants/config"
+import { useRouter } from "next/navigation"
+import { Plan } from "@/types/plan"
 
 interface TrackPaymentProps {
+    planId: Plan["id"];
     price: number
 }
 
-export default function TrackPayment({ price }: TrackPaymentProps) {
-
+export default function TrackPayment({ price, planId }: TrackPaymentProps) {
+    const router = useRouter();
     const { showToast } = useToast();
 
-    const handlePaymentTrackingCodeSubmit = (data: FieldValues) => {
+    const handlePaymentTrackingCodeSubmit = async (data: FieldValues) => {
+        data["serviceId"] = planId;
+
+        const response = await sendApiRequestV2({ url: API_URLS.PURCHASE.CREATE_PURCHASE, method: "POST", data }, true);
+        if (response.status) {
+            router.push(ROUTES.USER_DASHBOARD.MY_VPS);
+        } else {
+            showToast(TOAST_MESSAGES.FAILED_REQUEST_USER_RETRY);
+        }
 
     }
 
