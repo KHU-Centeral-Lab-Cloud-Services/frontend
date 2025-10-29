@@ -23,7 +23,7 @@ const buttonVariants = cva(
         secondary:
           'bg-background text-primary shadow-sm hover:bg-background/90 transition',
         ghost: 'text-black hover:bg-gray-200 transition',
-        link: 'text-primary underline-offset-4 hover:underline',
+        link: 'text-primary underline-offset-4 underline',
       },
       size: {
         default: 'h-8 px-6 py-2',

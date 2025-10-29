@@ -5,5 +5,8 @@ export interface Plan {
   cpuCore: number;
   storage: string;
   duration: string;
-  price: number;
+  price: PlanPrice;
+  graphic: boolean;
 }
+
+export type PlanPrice = number;

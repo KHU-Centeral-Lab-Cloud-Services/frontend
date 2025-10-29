@@ -20,6 +20,8 @@ export default function PlanForm({ plan }: PlanFormProps) {
     const router = useRouter();
 
     const onSubmit = (data: FieldValues) => {
+        data["graphic"] = data["graphic"] == "true";
+
         if (plan) {
             sendApiRequest({ url: API_URLS.ADMIN.VPS.EDIT_BASE + data.id, method: "PUT", data },
                 ({ message }) => showToast(message),
@@ -60,6 +62,7 @@ export default function PlanForm({ plan }: PlanFormProps) {
 
             <Input type="number" name="price" label={PLANS.PRICE} validation={yup.number().min(1).required()} />
 
+            <Input type="select" name="graphic" label={PLANS.GPU.TEXT} options={[{ label: "دارد", value: "true" }, { label: "ندارد", value: "false" }]} validation={yup.boolean().required()}></Input>
         </Form>
     )
 }

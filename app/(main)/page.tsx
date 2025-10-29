@@ -6,7 +6,7 @@ import BuyVpsRoadmapImage from "@/public/images/buy-vps-roadmap.png";
 import Image from "next/image";
 import Link from "next/link";
 import Plans from "@/components/ui/Plans";
-import { API_URLS } from "@/constants/config";
+import { API_URLS, ROUTES } from "@/constants/config";
 import { sendApiRequest } from "@/lib/requestHelper";
 import { Plan } from "@/types/plan";
 
@@ -25,10 +25,12 @@ export default async function HomePage() {
                     <h2 className="font-semibold text-primary text-3xl">{HOME_HEADER}</h2>
                     <p>{HOME_DESCRIPTION}</p>
                     <div className="w-full flex-1 flex flex-row justify-end items-end gap-4">
-                        <Button variant="outline">{HOME_PRICE_LIST}</Button>
-                        <Button className="flex px-12 gap-2" variant="default">
-                            <span>{HOME_BUY_BUTTON}</span><Icon className="text-lg">cart-download</Icon>
-                        </Button>
+                        <Link href={"#vps_list"}><Button variant="outline">{HOME_PRICE_LIST}</Button></Link>
+                        <Link href={ROUTES.USER_DASHBOARD.BUY}>
+                            <Button className="flex px-12 gap-2" variant="default">
+                                <span>{HOME_BUY_BUTTON}</span><Icon className="text-lg">cart-download</Icon>
+                            </Button>
+                        </Link>
                     </div>
                 </div>
                 <div className="basis-7/12">
@@ -72,7 +74,7 @@ export default async function HomePage() {
             </div>
 
             {/* Plans */}
-            <div className="">
+            <div className="" id="vps_list">
                 <h3 className="text-2xl font-bold mt-16 px-12">{HOME_BUY_VPS_PLANS}</h3>
                 <Plans
                     plans={plans || []}

@@ -58,9 +58,11 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     formState: { errors },
   } = useFormContext(); // Get form context
 
+  const backgroundColorToUse = "bg-inherit";
+
   const defaultClassNames =
-    'w-full px-3 pt-3.5 pb-2 border border-foreground rounded-[.85rem] focus:outline-none focus:ring-2 focus:ring-secondary text-right text-sm';
-  const classNames = `${disabled ? "cursor-not-allowed" : ""} ${cn(defaultClassNames, className)}`;
+    'bg-inherit w-full px-3 pt-3.5 pb-2 border border-foreground rounded-[.85rem] focus:outline-none focus:ring-2 focus:ring-secondary text-right text-sm';
+  const classNames = `${disabled ? "cursor-not-allowed" : ""} ${cn(backgroundColorToUse, defaultClassNames, className)}`;
 
   const computedProps = {
     className: classNames, readOnly: disabled, ...rest
@@ -129,11 +131,13 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     setComputedType(type);
   }
 
+  const shouldShowErrorMessage = !disabled && !noErrorMessage;
+
   return (
-    <div className="w-full">
-      <div className='w-full min-h-fit relative'>
+    <div className={`${backgroundColorToUse} w-full ${shouldShowErrorMessage ? "mb-3" : ""}`}>
+      <div className={`${backgroundColorToUse} w-full min-h-fit relative`}>
         <label
-          className="bg-background px-1.5 absolute right-4 -translate-y-1/3 block mb-1 text-xs text-gray-400"
+          className={`${backgroundColorToUse} px-1.5 absolute right-4 -translate-y-1/3 block mb-1 text-xs text-gray-400`}
 
         >
           {label}
@@ -143,7 +147,7 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
 
         {
           computedIcon && <Icon
-            className='bg-background px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl'
+            className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl`}
             onMouseDown={handleOnIconMouseDownHandler}
             onMouseUp={handleOnIconMouseUpHandler}
           >
@@ -152,8 +156,8 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
         }
       </div>
 
-      {(!disabled && !noErrorMessage) && (
-        <div className="text-destructive pt-1.5 text-sm font-normal">
+      {(shouldShowErrorMessage) && (
+        <div className="absolute text-destructive pt-1.5 text-sm font-normal">
           {errormessage ||
             (errors[name] instanceof Array && errors[name][0].message) ||
             (errors[name] && <p>{errors[name].message as string}</p>)}

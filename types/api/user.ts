@@ -1,3 +1,5 @@
+import { Plan, PlanPrice } from "../plan";
+
 export interface GetUserInfoResponse {
   id: number;
   firstName: string;
@@ -7,6 +9,7 @@ export interface GetUserInfoResponse {
   type: "user" | "admin";
   phoneNumber: string;
   nationalId: string;
+  verifiedAt: string;
   createdAt: string;
   updatedAt: string;
   deletedAt: string;
@@ -17,4 +20,10 @@ export interface UpdateUserProfileRequest {
   lastName: string;
   phoneNumber: string;
   nationalId: string;
+  uniId: string;
+}
+
+export interface UserTrackPayment {
+  finalPrice: PlanPrice;
+  plan: Plan;
 }

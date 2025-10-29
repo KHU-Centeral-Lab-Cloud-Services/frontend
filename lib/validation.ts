@@ -68,3 +68,8 @@ export const nationalIdValidator = yup
     );
   })
   .required(ERROR_MESSAGES.NATIONAL_ID_REQUIRED);
+
+export const uniIdValidation = yup
+  .string()
+  .min(9, ERROR_MESSAGES.UNI_ID_INVALID)
+  .required(ERROR_MESSAGES.UNI_ID_REQUIRED);

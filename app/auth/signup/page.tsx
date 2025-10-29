@@ -12,8 +12,7 @@ import { sendApiRequest } from "@/lib/requestHelper";
 import { OtpSignInRequest, SendOtpRequest, SendOtpResponse, SignInResponse } from "@/types/api/auth";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { Button } from "@/components/common/button";
-import { Icon } from "@/components/common/icon";
-import { captchaValidator, otpValidator, passwordRepeatValidator, passwordValidator } from "@/lib/validation";
+import { captchaValidator, firstNameValidator, otpValidator, passwordRepeatValidator, passwordValidator } from "@/lib/validation";
 import CaptchaSampleIcon from "@/public/images/captcha-sample.png";
 import { useRouter } from "next/navigation";
 import { UpdateUserProfileRequest } from "@/types/api/user";
@@ -32,7 +31,7 @@ export default function SignUpPage() {
         router.push(ROUTES.AUTH.SIGNIN);
     }
 
-    const handleSentOtpSubmit = async (data: FieldValues) => {
+    const handleSentOtpSubmit: (data: FieldValues) => Promise<void> = async (data: FieldValues) => {
         await sendApiRequest<SendOtpRequest, SendOtpResponse>({ url: API_URLS.AUTH.LOGIN, method: "post", data: data as SendOtpRequest },
             ({ message }) => showToast(message, 'error'),
             ({ responseData, message }) => {
@@ -80,44 +79,57 @@ export default function SignUpPage() {
 
 
     return (
-        <div>{token ? (<Form onSubmit={signUpCompleteSubmit}>
-            <Input type="password" name="password" label={SIGNUP_COMPLETE_FORM.PASSWORD} validation={passwordValidator} />
-            <Input type="password" name="confirmPassword" label={SIGNUP_COMPLETE_FORM.CONFIRM_PASSWORD} validation={passwordRepeatValidator} />
-        </Form>) : (
-            <>
-                <div className='space-y-10'>
-                    <Form onSubmit={!isOtpSent ? handleSentOtpSubmit : () => { }}
-                        customSubmitButton={
-                            <Button type='submit' size="icon" className='w-full flex flex-row justify-center items-center gap-4 font-light' disabled={isOtpSent}>
-                                <span>{SIGNUP_FORM.SUBMIT_SEND_OTP_BUTTON}</span>
-                                <Icon className='text-xl pb-0.5' solid>envelope</Icon>
-                            </Button>
-                        }
-                    >
-                        <Input name='email' type='text' label={SIGNUP_FORM.EMAIL_LABEL} icon="globe" validation={passwordValidator} disabled={isOtpSent} />
-                        <div className='flex flex-row gap-4'>
-                            <Input className='basis-2/5' name="captcha" type="text" label={SIGNIN_FORM.CAPTCHA_LABEL} validation={captchaValidator} disabled={isOtpSent} />
-                            <Image src={CaptchaSampleIcon} alt="captcha-image" />
-                        </div>
-
-                    </Form >
-                    <Form onSubmit={isOtpSent ? handleSignUpSubmit : () => { }} className='space-y-6'>
-                        <Input
-                            name='code'
-                            type='text'
-                            label={SIGNUP_FORM.OTP_LABEL}
-                            disabled={!isOtpSent}
-                            validation={otpValidator}
-                        />
+        <div className="space-y-2 px-4 pt-4 h-full">
+            {token ? (
+                <div className="flex flex-col space-y-8 h-full">
+                    <div className="flex flex-col justify-center items-center gap-4">
+                        <h2 className="text-4xl font-bold">{SIGNUP_COMPLETE_FORM.TITLE}</h2>
+                        <h3 className="text-gray-500">{SIGNUP_COMPLETE_FORM.DESCRIPTION}</h3>
+                    </div>
+                    <Form className="space-y-0 h-full flex flex-col justify-between" onSubmit={signUpCompleteSubmit}>
+                        <Input type="text" name="fullname" label={SIGNUP_COMPLETE_FORM.FULLNAME} validation={firstNameValidator} icon="user" />
+                        <Input type="password" name="password" label={SIGNUP_COMPLETE_FORM.PASSWORD} validation={passwordValidator} icon="hide" />
+                        <Input type="password" name="confirmPassword" label={SIGNUP_COMPLETE_FORM.CONFIRM_PASSWORD} validation={passwordRepeatValidator} icon="hide" />
                     </Form>
-                </div>
-                <div className='flex flex-row justify-start items-center gap-1'>
-                    <p>{SIGNUP_FORM.SWITCH_SIGN_IN_TEXT}</p>
-                    <Button className='m-0 p-0' type='button' variant="link" onClick={handleSetSignIn}>
-                        {SIGNUP_FORM.SWITCH_SIGNIN_LINK_TEXT}
-                    </Button>
-                </div>
-            </>)}
+                </div>) : (
+                <>
+                    <div className='space-y-4'>
+                        <div className="flex flex-col justify-center items-center gap-4">
+                            <h2 className="text-4xl font-bold">{SIGNUP_FORM.TITLE}</h2>
+                            <h3 className="text-gray-500">{SIGNUP_FORM.DESCRIPTION}</h3>
+                        </div>
+                        <Form onSubmit={!isOtpSent ? handleSentOtpSubmit : () => { }}
+                            customSubmitButton={
+                                <Button type='submit' size="icon" className='w-full flex flex-row justify-center items-center gap-4 font-light' disabled={isOtpSent}>
+                                    <span>{SIGNUP_FORM.SUBMIT_SEND_OTP_BUTTON}</span>
+                                </Button>
+                            }
+                        >
+                            <Input name='email' type='text' label={SIGNUP_FORM.EMAIL_LABEL} icon="user" validation={passwordValidator} disabled={isOtpSent} noErrorMessage />
+                            <div className='flex flex-row gap-4'>
+                                <Input className='basis-2/5' name="captcha" type="text" label={SIGNIN_FORM.CAPTCHA_LABEL} validation={captchaValidator} disabled={isOtpSent} noErrorMessage />
+                                <Image src={CaptchaSampleIcon} alt="captcha-image" />
+                            </div>
+
+                        </Form >
+                        <Form onSubmit={isOtpSent ? handleSignUpSubmit : () => { }} className='space-y-6'>
+                            <Input
+                                name='code'
+                                type='text'
+                                label={SIGNUP_FORM.OTP_LABEL}
+                                disabled={!isOtpSent}
+                                validation={otpValidator}
+                                noErrorMessage
+                            />
+                        </Form>
+                    </div>
+                    <div className='pt-2 flex flex-row justify-center items-center gap-1'>
+                        <p>{SIGNUP_FORM.SWITCH_SIGN_IN_TEXT}</p>
+                        <Button className='m-0 p-0' type='button' variant="link" onClick={handleSetSignIn}>
+                            {SIGNUP_FORM.SWITCH_SIGNIN_LINK_TEXT}
+                        </Button>
+                    </div>
+                </>)}
         </div>
     )
 

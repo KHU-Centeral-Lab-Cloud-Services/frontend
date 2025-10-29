@@ -68,29 +68,56 @@ export const HOME_FOOTER_LINKS: { text: string; href: string }[] = [
 ];
 export const HOME_FOOTER_EMAIL = "Support@khu.server.ir";
 
+export const AUTH_BACK_BUTTON = "بازگشت";
+
 export const SIGNIN_FORM = {
+  TITLE: "خوش آمدید!",
+  DESCRIPTION: "لطفا اطلاعات خود را وارد کنید",
   SUBMIT_BUTTON: "ورود",
   EMAIL_LABEL: "ایمیل",
   PASSWORD_LABEL: "رمز عبور",
   CAPTCHA_LABEL: "کد امنیتی",
-  SWITCH_SIGN_UP_TEXT: "ثبت نام نکرده اید؟ ",
-  SWITCH_SIGNUP_LINK_TEXT: "ثبت نام",
+  SWITCH_SIGN_UP_TEXT: "حساب کاربری ندارید؟",
+  SWITCH_SIGNUP_LINK_TEXT: "ساخت حساب کاربری",
   FORGOT_PASSWORD_LINK_TEXT: "فراموشی رمز عبور",
+  REMEMBER_ME_TEXT: "مرا به خاطر بسپر",
 };
 
 export const SIGNUP_FORM = {
+  TITLE: "ساخت حساب کاربری",
+  DESCRIPTION: "",
   SUBMIT_SEND_OTP_BUTTON: "ارسال کد یکبار مصرف",
   SUBMIT_SIGNUP_BUTTON: "تایید",
   EMAIL_LABEL: "ایمیل",
   CAPTCHA_LABEL: "کد امنیتی",
   OTP_LABEL: "کد ارسال شده",
-  SWITCH_SIGN_IN_TEXT: "ثبت نام کرده اید؟ ",
-  SWITCH_SIGNIN_LINK_TEXT: "ورود",
+  SWITCH_SIGN_IN_TEXT: "حساب کاربری دارید؟",
+  SWITCH_SIGNIN_LINK_TEXT: "ورود به حساب کاربری",
 };
 
 export const SIGNUP_COMPLETE_FORM = {
+  TITLE: "همین حالا شروع کن!",
+  DESCRIPTION: "اطلاعات اولیه را پر کنید تا به حساب خود وارد شوید.",
+  FULLNAME: "نام و نام خانوادگی",
   PASSWORD: "رمز عبور",
   CONFIRM_PASSWORD: "تکرار رمز عبور",
+};
+
+export const SERVER_REQ_FORM = {
+  TITLE: "فرم درخواست سرور",
+  DESCRIPTION:
+    "کاربرانی که با ایمیلی غیر از ایمیل دانشگاهی ثبت نام کرده اند فرآیند بررسی هویتشان تا حداقل 1 روز کاری خواهد برد.",
+  FIRST_NAME: "نام",
+  LAST_NAME: "نام خانوادگی",
+  EMAIL_LABEL: "ایمیل",
+  PHONE_NUMBER_LABEL: "شماره همراه",
+  NATIONAL_ID_LABEL: "کد ملی",
+  UNI_ID_LABEL: "شماره دانشجویی / استادی",
+  SUMIBT_BUTTON: "ادامه",
+  NOT_VERIFIED_MODAL_TITLE: "درخواست سرور",
+  NOT_VERIFIED_MODAL_DESCRIPTION: `به علت درخواست سرور با ایمیل غیر دانشگاهی، اطلاعات هویتی شما  24 الی 72 ساعت توسط کارشناسان بررسی و تایید میشود. تایید درخواست شما از طریق ایمیل اطلاع رسانی خواهد شد.
+ از صبر و شکیبایی شما ممنونیم.`,
+  NOT_VERIFIED_MODAL_BUTTON: "فهمیدم",
 };
 
 export const USER_PROFILE_FORM = {
@@ -106,6 +133,11 @@ export const USER_DASHBOARD = {
   MY_VPS: "سرورهای فعال",
   BUY: "خرید سرور",
   LOGOUT: "خروج",
+  BUY_NO_SERVER_AVAILABLE_BUTTON: "بهم اطلاع بده",
+  BUY_NO_SERVER_AVAILABLE:
+    "در حال حاضر سرور فعالی برای اجاره موجود نیست. برای دریافت اطلاعیه موجودی میتوانید دکمه ی بهم اطلاع بده را فشار دهید.",
+  BUY_REQUEST_NOT_VERIFIED:
+    "کاربرانی که با ایمیلی غیر از ایمیل دانشگاهی ثبت نام کرده اند فرآیند بررسی هویتشان تا حداقل 1 روز کاری خواهد برد.",
 };
 
 export const ADMIN_DASHBOARD = {
@@ -119,6 +151,7 @@ export const PLANS = {
   TITLE: "نام سرویس",
   RAM: { TEXT: "رم", UNIT: "GB" },
   CPU: { TEXT: "سی پی یو", UNIT: "" },
+  GPU: { TEXT: "جی پی یو", UNIT: "" },
   STORAGE: { TEXT: "هارد", UNIT: "GB" },
   DURATION: { TEXT: "تعداد روز اشتراک", UNIT: "روز" },
   PRICE: "قیمت (تومان)",
@@ -126,12 +159,36 @@ export const PLANS = {
 
 export const CURRENCY_TEXT = "تومان";
 
+export const BUY_PAGE = {
+  TITLE: "لیست پلن ها",
+  DESCRIPTION:
+    "توجه داشته باشید که با انتخاب پلن و پرداخت هزینه قابلیت تغییر سرویس تا زمان اتمام اشتراک مقدور نمیباشد!",
+  BACK_BUTTON_TEXT: "قبلی",
+};
+
 export const CHECKOUT_FORM = {
   PRICE_TEXT: "مبلغ قابل پرداخت",
   PAY_BUTTON: "پرداخت",
   DISCOUNT_LABEL: "کد تخفیف",
   DISCOUNT_PLACEHOLDER: "کد تخفیف خود را وارد کنید",
-  DISCOUNT_SUBMIT: "ثبت",
+  DISCOUNT_SUBMIT: "تایید",
+  PAYMENT_FINAL_NO_CASHBACK_ALERT:
+    "توجه داشته باشید که با انتخاب پلن و پرداخت هزینه قابلیت تغییر سرویس تا زمان اتمام اشتراک مقدور نمیباشد!",
+  PAYMENT_FULFILLED_DESCRIPTION:
+    "پس از پرداخت مبلغ پلن انتخابی خود، به پرتال خود بازگشته و سپس، کد رهگیری خود را وارد نمایید.",
+  PAYMENT_ALERT:
+    "توجه داشته باشید که با انتخاب پلن و پرداخت هزینه قابلیت تغییر سرویس تا زمان اتمام اشتراک مقدور نمیباشد!",
+  BACK_BUTTON: "قبلی",
+  CANCEL_BUTTON: "لغو",
+};
+
+export const TRACK_PAYMENT_FORM = {
+  PRICE_TEXT: "مبلغ پرداخت شده",
+  TRACKING_CODE_LABEL: "کد رهگیری",
+  TRACKING_CODE_PLACEHOLDER: "کد رهگیری را وارد نمایید",
+  TRACKING_CODE_SUBMIT: "تایید",
+  TRACKING_CODE_SUBMIT_WARNING:
+    "پس از وارد کردن کد رهگیری درخواست شما نهایی شده و برای کارشناسان برای تایید نهایی ارسال میشود. از صحیح بودن کد رهگیری خود اطمینان حاصل فرمایید.",
 };
 
 export const ERROR_MESSAGES = {
@@ -147,11 +204,15 @@ export const ERROR_MESSAGES = {
   PHONE_NUMBER_INVALID: "شماره همراه اشتباه می باشد",
   NATIONAL_ID_REQUIRED: "وارد کردن کد ملی اجباری است",
   NATIONAL_ID_INVALID: "کد ملی اشتباه می باشد",
+  UNI_ID_REQUIRED: "وارد کردن شماره دانشجویی / استادی اجباری است",
+  UNI_ID_INVALID: "شماره دانشجویی / استادی اشتباه می باشد",
+  FIELD_CANT_BE_EMPTY: "مقدار وارد شده نمیتواند خالی باشد",
 };
 
 export const TOAST_MESSAGES = {
   SUCCESSFUL_REQUEST_DEFAULT_MESSAGE: "درخواست با موفقیت انجام شد",
   FAILED_REQUEST_DEFAULT_MESSAGE: "درخواست با مشکل مواجه شد",
+  FAILED_REQUEST_USER_RETRY: "لطفا دوباره تلاش کنید",
   LOGGED_IN_SUCCESS: "با موفقیت وارد شدید",
   PROFILE_NOT_COMPLETED: "لطفا پروفایل خود را تکمیل کنید",
 };
@@ -164,4 +225,26 @@ export const SERVER_CONFIGURATIONS = {
   RAM: [1, 2, 4, 8, 12, 16, 32, 64],
   CPU: [1, 2, 4, 6, 8],
   STORAGE: [50, 100, 150, 200, 300, 500, 1000],
+};
+
+export const ABOUT_US = {
+  HEADER: "درباره ما",
+  TEXT: `ما یک تیم پویا از دانشجویان و متخصصان فناوری اطلاعات دانشگاه خوارزمی هستیم که با هدف تسهیل و بهینه‌سازی فرآیند تخصیص سرورهای مورد نیاز کاربران دانشگاه، این پلتفرم را طراحی کرده‌ایم.
+در این پلتفرم، تلاش کرده‌ایم فرآیند درخواست، تخصیص و مدیریت سرورها را کاملاً خودکار، سریع و شفاف ارائه دهیم تا اعضای هیئت علمی، دانشجویان و پژوهشگران بدون دغدغه‌های فنی بتوانند بر پروژه‌ها و تحقیقات خود تمرکز کنند.
+ماموریت ما، ارائه یک راه‌حل کارآمد و مدرن است که نیازهای روزافزون جامعه دانشگاهی را در زمینه دسترسی به منابع محاسباتی پاسخ دهد. این سامانه با تکیه بر تکنولوژی‌های روز دنیا، امنیت بالا و سادگی در استفاده، به گونه‌ای طراحی شده که هر کاربر به آسانی بتواند منابع مناسب خود را دریافت و مدیریت کند.
+چرا ما؟
+سرعت و کارایی: فرآیند درخواست و تخصیص سرورها در کمترین زمان ممکن انجام می‌شود.
+
+شفافیت: کاربران می‌توانند وضعیت درخواست‌ها و منابع خود را به‌صورت لحظه‌ای مشاهده کنند.
+امنیت: امنیت اطلاعات کاربران و سرورها در بالاترین سطح تضمین شده است.
+پشتیبانی حرفه‌ای: تیم پشتیبانی ما همواره آماده پاسخ‌گویی به سوالات و نیازهای کاربران است.
+با این پلتفرم، گامی در راستای بهبود زیرساخت‌های فناوری دانشگاه خوارزمی برداشته‌ایم و به دنبال توسعه بیشتر برای ارائه خدماتی فراتر از انتظار شما هستیم.`,
+};
+
+/* Data Tables Columns Dictionary */
+export const MY_VPS_PAGE_DATA_TABLE_COLUMNS = {
+  id: "پلن",
+  price: "مبلغ (تومان)",
+  deadline: "تاریخ اتمام اشتراک",
+  status: "وضعیت سرور",
 };

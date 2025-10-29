@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useState, useContext, ReactNode } from 'react';
+import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
 
@@ -11,6 +11,8 @@ interface ToastContextType {
     severity?: 'success' | 'error' | 'warning' | 'info'
   ) => void;
 }
+
+type ShowToastParams = Parameters<ToastContextType['showToast']>;
 
 // Define the initial context value
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
@@ -69,21 +71,40 @@ export default function ToastProvider({ children }: ToastProviderProps) {
       {children}
       <Snackbar
         open={toast.open}
-        autoHideDuration={300000}
+        autoHideDuration={3000}
         onClose={handleClose}
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-        sx={{ display: 'flex', gap: '0.2 rem' }}
-        className="font-iransans rounded-full"
+        ContentProps={{ className: 'font-yekanbakh rounded-full' }}
+        className="font-yekanbakh rounded-full"
+        sx={{ display: 'flex', gap: '0.2rem' }}
       >
         <Alert
           onClose={handleClose}
           severity={toast.severity}
           sx={{ width: '100%', display: 'flex', gap: '0.5rem' }}
-          className="font-iransans"
+          className="font-yekanbakh"
         >
           {toast.message}
         </Alert>
       </Snackbar>
     </ToastContext.Provider>
   );
+}
+
+type ToastFromServerProps = {
+  args: ShowToastParams;
+};
+
+export function ToastFromServer(props: ToastFromServerProps) {
+  const { showToast } = useToast();
+
+  const [message, severity] = props.args;
+
+  useEffect(() => {
+    if (message) {
+      showToast(message, severity);
+    }
+  }, []);
+
+  return <></>;
 }

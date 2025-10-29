@@ -21,6 +21,10 @@ export default function PlanDetail({ plan }: PlanDetailProps) {
                 <p className="text-primary text-lg font-semibold"><span>{plan.cpuCore}</span> <span>{PLANS.CPU.UNIT}</span></p>
             </div>
             <div className="w-full flex flex-row justify-between items-center">
+                <span className="text-2xl font-semibold">{PLANS.GPU.TEXT} {PLANS.GPU.UNIT}</span>
+                <p className="text-primary text-lg font-semibold"><span>{plan.graphic ? "دارد" : "ندارد"}</span> <span>{PLANS.GPU.UNIT}</span></p>
+            </div>
+            <div className="w-full flex flex-row justify-between items-center">
                 <span className="text-2xl font-semibold">{PLANS.STORAGE.TEXT} {PLANS.STORAGE.UNIT}</span>
                 <p className="text-primary text-lg font-semibold"><span>{plan.storage}</span> <span>{PLANS.STORAGE.UNIT}</span></p>
             </div>
