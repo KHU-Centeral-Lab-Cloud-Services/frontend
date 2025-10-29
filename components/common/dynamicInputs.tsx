@@ -1,6 +1,7 @@
 import { useFieldArray, useFormContext } from 'react-hook-form';
-import { Input, InputProps } from '@/components/ui/common/input';
-import { Button } from '@/components/ui/common/button';
+import { Input, InputProps } from '@/components/common/input';
+import { Button } from '@/components/common/button';
+import {JSX} from "react";
 
 interface DynamicInputProps {
   name: string;
@@ -12,7 +13,14 @@ interface DynamicInputProps {
   defaultValue?: any;
 }
 
-const DynamicInputs: React.FC<DynamicInputProps> = ({
+const DynamicInputs: ({name, inputs, addButtonText, removeButtonText, label, required}: {
+  name: any;
+  inputs: any;
+  addButtonText?: any;
+  removeButtonText?: any;
+  label: any;
+  required?: any
+}) => JSX.Element = ({
   name,
   inputs,
   addButtonText = '+',
