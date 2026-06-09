@@ -41,7 +41,7 @@ export default function UserDashboardLayout({
             <div className="mt-16 lg:mt-0"></div>
             <aside
                 className={`${isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
-                    } fixed top-0 right-0 z-40 w-64 bg-backgroundDashboard shadow-md p-4 lg:static lg:translate-x-0 lg:w-1/5 lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
+                    } fixed top-0 right-0 z-40 w-64 bg-backgroundDashboard shadow-md p-4 lg:static lg:translate-x-0 lg:w-1/5 lg:sticky lg:top-0 transition-transform duration-300 rounded-lg flex flex-col h-screen`}
             >
                 <div className="flex flex-col gap-4 p-4 text-center mb-4">
                     <span className="text-bold">{`${user?.firstName || ""} ${user?.lastName || ""}`}</span>
@@ -84,18 +84,17 @@ export default function UserDashboardLayout({
                             <span>{USER_DASHBOARD.PROFILE_LINK_TEXT}</span>
                         </Button>
                     </Link> */}
-
-                    <div className="flex-1">
-                        <Button
-                            variant="ghost"
-                            className="w-full justify-start text-base text-black text-right font-normal flex items-center gap-4 px-2 py-6 rounded-lg hover:bg-gray-200 transition"
-                            onClick={logoutClickHandler}
-                        >
-                            <Icon>log-out</Icon>
-                            {USER_DASHBOARD.LOGOUT}
-                        </Button>
-                    </div>
                 </nav>
+                <div className="mt-auto">
+                    <Button
+                        variant="ghost"
+                        className="w-full justify-start text-base text-red-600 text-right font-normal flex items-center gap-4 px-2 py-6 rounded-lg hover:bg-red-50 transition"
+                        onClick={logoutClickHandler}
+                    >
+                        <Icon>log-out</Icon>
+                        {USER_DASHBOARD.LOGOUT}
+                    </Button>
+                </div>
             </aside>
             {/* بخش اصلی صفحه */}
             <main className="flex-grow bg-backgroundDashboard p-6 lg:max-w-[80%] rounded-lg shadow-md overflow-auto">
