@@ -54,7 +54,7 @@ export default function UserDashboardLayout({
                             className="w-full justify-start text-base text-black text-right font-normal flex items-center gap-4 px-2 py-6 rounded-lg hover:bg-gray-200 transition"
                         >
                             <Icon>home-alt</Icon>
-                            <span>{USER_DASHBOARD.ROOT_LINK_TEXT}</span>
+                            <span>{USER_DASHBOARD.BUY}</span>
                         </Button>
                     </Link>
                     {/* <Link href={ROUTES.USER_DASHBOARD.BUY}>
