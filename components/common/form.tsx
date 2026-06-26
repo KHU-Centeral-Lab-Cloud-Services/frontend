@@ -25,6 +25,16 @@ interface FormProps<T extends FieldValues> {
   className?: string;
 }
 
+interface ChildProps {
+  name?: string;
+  validation?: yup.AnySchema;
+  inputs?: InputProps[];
+  required?: boolean;
+  children?: ReactNode;
+  className?: string;
+  disabled?: boolean;
+}
+
 function Form({
   onSubmit,
   submitText = 'تایید',
@@ -34,12 +44,10 @@ function Form({
   defaultValues,
   className,
 }: FormProps<FieldValues>) {
-  // Collect validation schemas from each Input child
   const validationSchema = useMemo(() => {
     return extractValidationSchemaFromFields(children);
-  }, []);
+  }, [children]);
 
-  // Create Yup schema dynamically
   const schema = yup.object().shape(validationSchema);
 
   const methods = useForm<FieldValues>({
@@ -56,13 +64,13 @@ function Form({
 
   useEffect(() => {
     if (triggerOnMount) trigger();
-  }, [trigger]);
+  }, [trigger, triggerOnMount]);
 
   const defaultClassNames = 'space-y-4 bg-inherit';
   const classNames = cn(defaultClassNames, className);
 
   const defaultSubmitButtonClassNames = "w-full text-lg font-medium";
-  const submitButtonClassNames = cn(defaultSubmitButtonClassNames, customSubmitButton ? customSubmitButton.props.className : "")
+  const submitButtonClassNames = cn(defaultSubmitButtonClassNames, customSubmitButton ? customSubmitButton.props.className : "");
   const defaultSubmitButtonProps = {
     className: submitButtonClassNames,
     variant: "default",
@@ -72,7 +80,7 @@ function Form({
     children: isSubmitting ? <Loading /> : customSubmitButton ?
       (customSubmitButton.props.children instanceof Array ? customSubmitButton.props.children.map((v) => React.cloneElement(v, { key: `fcb-${v.i}-${Math.random().toString()}` })) : customSubmitButton.props.children)
       : submitText
-  }
+  };
 
   return (
     <FormProvider {...methods}>
@@ -99,20 +107,20 @@ const extractValidationSchemaFromFields = (
   const traverse = (nodes: ReactNode) => {
     React.Children.forEach(nodes, (child) => {
       if (React.isValidElement(child)) {
-        // If the child is an `Input` with validation
-        if (child.props.name && child.props.validation) {
-          schema[child.props.name] = child.props.validation; // Add validation to schema
-        } else if (child.props.inputs) {
+        const props = child.props as ChildProps;
+
+        if (props.name && props.validation) {
+          schema[props.name] = props.validation;
+        } else if (props.inputs) {
           const validationForDynamicFields = getDynamicInputsValidation(
-            child.props.inputs,
-            child.props.required
+            props.inputs,
+            props.required ?? false
           );
-          schema[child.props.name] = validationForDynamicFields;
+          schema[props.name!] = validationForDynamicFields;
         }
 
-        // If the child has nested children, traverse them
-        if (child.props.children) {
-          traverse(child.props.children);
+        if (props.children) {
+          traverse(props.children);
         }
       }
     });

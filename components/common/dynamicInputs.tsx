@@ -1,7 +1,7 @@
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import { Input, InputProps } from '@/components/common/input';
 import { Button } from '@/components/common/button';
-import {JSX} from "react";
+import { JSX } from "react";
 
 interface DynamicInputProps {
   name: string;
@@ -10,28 +10,21 @@ interface DynamicInputProps {
   addButtonText?: string;
   removeButtonText?: string;
   required?: boolean;
-  defaultValue?: any;
+  defaultValue?: unknown;
 }
 
-const DynamicInputs: ({name, inputs, addButtonText, removeButtonText, label, required}: {
-  name: any;
-  inputs: any;
-  addButtonText?: any;
-  removeButtonText?: any;
-  label: any;
-  required?: any
-}) => JSX.Element = ({
+const DynamicInputs = ({
   name,
   inputs,
   addButtonText = '+',
   removeButtonText = '-',
   label,
   required = false,
-}) => {
+}: DynamicInputProps): JSX.Element => {
   const {
     control,
     formState: { errors },
-  } = useFormContext(); // Access form context
+  } = useFormContext();
   const { fields, append, remove } = useFieldArray({
     control,
     name,
@@ -48,15 +41,14 @@ const DynamicInputs: ({name, inputs, addButtonText, removeButtonText, label, req
           key={field.id + index}
           className="w-full flex flex-row gap-4 items-start"
         >
-          {inputs.map((input) => (
+          {inputs.map((input: InputProps) => (
             <Input
-              errormessage={errors?.[name]?.[index]?.[input.name]?.message}
+              errormessage={(errors?.[name] as Record<number, Record<string, { message?: string }>>)?.[index]?.[input.name]?.message}
               {...input}
               key={`${field.id}${name}.${index}.${input.name}input`}
               name={`${name}.${index}.${input.name}`}
             />
           ))}
-          {/* Remove Button */}
           <Button
             className="text-lg"
             variant="destructiveOutline"
@@ -69,7 +61,6 @@ const DynamicInputs: ({name, inputs, addButtonText, removeButtonText, label, req
         </div>
       ))}
 
-      {/* Add New Pair */}
       <div className="w-full flex justify-start items-center">
         <Button
           className="w-1/3 text-2xl"
@@ -81,7 +72,7 @@ const DynamicInputs: ({name, inputs, addButtonText, removeButtonText, label, req
         </Button>
       </div>
       {errors[name] && (
-        <p className="text-red-600 pt-1">{errors[name].message as string}</p>
+        <p className="text-red-600 pt-1">{errors[name]?.message as string}</p>
       )}
     </div>
   ) : (
