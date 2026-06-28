@@ -4,7 +4,7 @@ import { Button } from '../common/button';
 import { Icon } from '../common/icon';
 import { HEADER_DASHBOARD_BUTTON, HEADER_SIGNIN_BUTTON, } from '@/constants/ui';
 import { ROUTES } from '@/constants/config';
-import { AuthProvider, useAuth } from '@/lib/auth/AuthContext';
+import { AuthProvider, useAuth } from '@/src/lib/auth/AuthContext';
 import Link from 'next/link';
 
 export default function AuthButton() {

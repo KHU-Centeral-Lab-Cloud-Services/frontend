@@ -5,11 +5,11 @@ import Form from "@/components/common/form";
 import { Input } from "@/components/common/input";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { SIGNIN_FORM, TOAST_MESSAGES } from "@/constants/ui";
-import { emailValidator, passwordValidator } from "@/lib/validation";
+import { emailValidator, passwordValidator } from "@/src/lib/validation";
 import { useRouter } from "next/navigation";
 import { FieldValues } from "react-hook-form";
-import { useAuth } from "@/lib/auth/AuthContext";
-import { sendApiRequest } from "@/lib/requestHelper";
+import { useAuth } from "@/src/lib/auth/AuthContext";
+import { sendApiRequest } from "@/src/lib/requestHelper";
 import { PasswordSignInRequest, SignInResponse } from "@/types/api/auth";
 import { useToast } from "@/components/common/toast";
 

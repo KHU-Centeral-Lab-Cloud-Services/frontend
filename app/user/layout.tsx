@@ -1,4 +1,4 @@
-import { AuthProvider } from "@/lib/auth/AuthContext";
+import { AuthProvider } from "@/src/lib/auth/AuthContext";
 
 export default function UserLayout({
     children,

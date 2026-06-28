@@ -1,6 +1,6 @@
 import AdminPlans from "@/components/ui/AdminPlans";
 import { API_URLS } from "@/constants/config";
-import { sendApiRequest } from "@/lib/requestHelper";
+import { sendApiRequest } from "@/src/lib/requestHelper";
 import { Plan } from "@/types/plan";
 
 export default async function AdminAllVpsPage() {

@@ -2,7 +2,7 @@ import DataTable from "@/components/common/datatable";
 import { ToastFromServer } from "@/components/common/toast";
 import { API_URLS } from "@/constants/config";
 import { CURRENCY_TEXT, MY_VPS_PAGE_DATA_TABLE_COLUMNS, TOAST_MESSAGES } from "@/constants/ui";
-import { sendApiRequestV2 } from "@/lib/requestHelper"
+import { sendApiRequestV2 } from "@/src/lib/requestHelper"
 import { GetPurchaseInfoResponse } from "@/types/api/purchase";
 import { Purchase, PurchaseStatus } from "@/types/purchase";
 

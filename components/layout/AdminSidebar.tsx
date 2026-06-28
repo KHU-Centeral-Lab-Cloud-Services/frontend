@@ -4,7 +4,7 @@ import { Button } from "@/components/common/button";
 import { Icon } from "@/components/common/icon";
 import { ROUTES } from "@/constants/config";
 import { ADMIN_DASHBOARD } from "@/constants/ui";
-import { useAuth } from "@/lib/auth/AuthContext";
+import { useAuth } from "@/src/lib/auth/AuthContext";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -19,15 +19,14 @@ export default function AdminSidebar({ isSidebarOpen }: { isSidebarOpen: boolean
 
     return (
         <aside
-            className={`${
-                isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
-            } fixed top-0 right-0 z-40 w-64 bg-backgroundDashboard shadow-md h-full flex flex-col p-4 lg:static lg:translate-x-0 lg:w-1/5 lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
+            className={`${isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
+                } fixed top-0 right-0 z-40 w-64 bg-backgroundDashboard shadow-md h-full flex flex-col p-4 lg:static lg:translate-x-0 lg:w-1/5 lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
         >
             <div className="flex flex-col gap-4 p-4 text-center mb-4 border-b pb-6">
                 <span className="font-bold">{`${user?.firstName || ""} ${user?.lastName || ""}`}</span>
                 <span className="text-sm text-gray-500">{user?.email}</span>
             </div>
-            
+
             <nav className="space-y-2 flex-1">
                 <Link href={ROUTES.ADMIN_DASHBOARD.ROOT}>
                     <Button variant="ghost" className="w-full justify-start text-base text-black text-right font-normal flex items-center gap-4 px-4 py-6 rounded-lg hover:bg-gray-200 transition">

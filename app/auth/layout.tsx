@@ -1,6 +1,6 @@
 import { Icon } from "@/components/common/icon";
 import { AUTH_BACK_BUTTON } from "@/constants/ui";
-import { AuthProvider } from "@/lib/auth/AuthContext";
+import { AuthProvider } from "@/src/lib/auth/AuthContext";
 import Link from "next/link";
 
 export default function AuthLayout({

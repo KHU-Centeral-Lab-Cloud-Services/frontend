@@ -11,7 +11,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 
 import Loading from './loading';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/lib/utils';
 import { Button, ButtonProps } from './button';
 import { InputProps } from './input';
 

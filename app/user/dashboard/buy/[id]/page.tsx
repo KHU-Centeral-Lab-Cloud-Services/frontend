@@ -5,7 +5,7 @@ import Checkout from "@/components/ui/Checkout";
 import PlanDetail from "@/components/ui/PlanDetail";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { CHECKOUT_FORM } from "@/constants/ui";
-import { sendApiRequest } from "@/lib/requestHelper"
+import { sendApiRequest } from "@/src/lib/requestHelper"
 import { Plan } from "@/types/plan";
 import Link from "next/link";
 import { redirect } from "next/navigation";

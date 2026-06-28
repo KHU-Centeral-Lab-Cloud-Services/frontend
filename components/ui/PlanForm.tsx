@@ -6,7 +6,7 @@ import Form from "../common/form";
 import { Input } from "../common/input";
 import * as yup from "yup";
 import { PLANS, SERVER_CONFIGURATIONS } from "@/constants/ui";
-import { sendApiRequest } from "@/lib/requestHelper";
+import { sendApiRequest } from "@/src/lib/requestHelper";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { useToast } from "../common/toast";
 import { useRouter } from "next/navigation";

@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Plans from "@/components/ui/Plans";
 import { API_URLS, ROUTES } from "@/constants/config";
-import { sendApiRequest } from "@/lib/requestHelper";
+import { sendApiRequest } from "@/src/lib/requestHelper";
 import { Plan } from "@/types/plan";
 
 export default async function HomePage() {

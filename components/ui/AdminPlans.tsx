@@ -5,7 +5,7 @@ import { Button } from "../common/button"
 import Link from "next/link"
 import { API_URLS, ROUTES } from "@/constants/config"
 import { PLANS } from "@/constants/ui"
-import { sendApiRequest } from "@/lib/requestHelper"
+import { sendApiRequest } from "@/src/lib/requestHelper"
 import { useRouter } from "next/navigation"
 import { useToast } from "../common/toast"
 

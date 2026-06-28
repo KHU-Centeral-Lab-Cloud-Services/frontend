@@ -4,13 +4,13 @@ import React, { useEffect } from 'react';
 import Form from '@/components/common/form';
 import { Input } from '@/components/common/input';
 import { TOAST_MESSAGES, USER_PROFILE_FORM } from '@/constants/ui';
-import { firstNameValidator, lastNameValidator, nationalIdValidator, phoneNumberValidator } from '@/lib/validation';
+import { firstNameValidator, lastNameValidator, nationalIdValidator, phoneNumberValidator } from '@/src/lib/validation';
 import { FieldValues } from 'react-hook-form';
-import { sendApiRequest } from '@/lib/requestHelper';
+import { sendApiRequest } from '@/src/lib/requestHelper';
 import { API_URLS, ROUTES } from '@/constants/config';
 import { useToast } from '@/components/common/toast';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/lib/auth/AuthContext';
+import { useAuth } from '@/src/lib/auth/AuthContext';
 
 export default function ProfilePage() {
     const { showToast } = useToast();

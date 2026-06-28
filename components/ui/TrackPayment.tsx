@@ -7,7 +7,7 @@ import Form from "../common/form"
 import { FieldValues } from "react-hook-form"
 import { useToast } from "../common/toast"
 import * as yup from "yup";
-import { sendApiRequestV2 } from "@/lib/requestHelper"
+import { sendApiRequestV2 } from "@/src/lib/requestHelper"
 import { API_URLS, ROUTES } from "@/constants/config"
 import { useRouter } from "next/navigation"
 import { Plan } from "@/types/plan"

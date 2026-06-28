@@ -1,6 +1,6 @@
 import PlanForm from "@/components/ui/PlanForm";
 import { API_URLS } from "@/constants/config";
-import { sendApiRequest } from "@/lib/requestHelper";
+import { sendApiRequest } from "@/src/lib/requestHelper";
 import { Plan } from "@/types/plan";
 import { notFound } from "next/navigation";
 
