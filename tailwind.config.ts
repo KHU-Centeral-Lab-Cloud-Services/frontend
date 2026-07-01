@@ -12,11 +12,22 @@ export default {
         yekanbakh: ["var(--font-yekanbakh)"],
       },
       borderRadius: {
-        DEFAULT: "var(--radius)", // Default border radius (e.g., 8px)
+        DEFAULT: "var(--radius)",
+        pill: "var(--radius-pill)",
+        card: "var(--radius-card)",
       },
       boxShadow: {
-        DEFAULT:
-          "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+        DEFAULT: "var(--shadow-e2)",
+        e2: "var(--shadow-e2)",
+        e5: "var(--shadow-e5)",
+        e7: "var(--shadow-e7)",
+      },
+      fontSize: {
+        headline3: ["3rem", { lineHeight: "4.5rem", fontWeight: "600" }],
+        title2: ["1.5rem", { lineHeight: "2.5rem", fontWeight: "600" }],
+        title3: ["1.125rem", { lineHeight: "2rem", fontWeight: "600" }],
+        body1: ["1rem", { lineHeight: "1.75rem", fontWeight: "400" }],
+        body2: ["0.875rem", { lineHeight: "1.5rem", fontWeight: "400" }],
       },
       colors: {
         backgroundDashboard: "rgba(var(--background-dashboard))",
@@ -29,6 +40,29 @@ export default {
         secondary: {
           DEFAULT: "rgba(var(--secondary))",
           foreground: "rgba(var(--secondary-foreground))",
+        },
+        sky: {
+          "01": "rgba(var(--sky-01))",
+          "02": "rgba(var(--sky-02))",
+          "08": "rgba(var(--sky-08))",
+          "10": "rgba(var(--sky-10))",
+          "11": "rgba(var(--sky-11))",
+        },
+        ocean: {
+          "08": "rgba(var(--ocean-08))",
+          "10": "rgba(var(--ocean-10))",
+        },
+        leaf: {
+          "02": "rgba(var(--leaf-02))",
+          "06": "rgba(var(--leaf-06))",
+          "09": "rgba(var(--leaf-09))",
+          "11": "rgba(var(--leaf-11))",
+        },
+        storm: {
+          "10": "rgba(var(--storm-10))",
+        },
+        fire: {
+          "05": "rgba(var(--fire-05))",
         },
         neutral: {
           DEFAULT: "rgba(var(--neutral))",

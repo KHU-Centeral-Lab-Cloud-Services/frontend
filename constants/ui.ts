@@ -1,64 +1,155 @@
 import { ROUTES } from "./config";
 
 export const HEADER_STATIC_LINKS: { name: string; href: string }[] = [
-  {
-    name: "خرید ماشین مجازی",
-    href: ROUTES.VPS.BUY,
-  },
+  { name: "لیست خدمات", href: ROUTES.SERVICES.BASE },
   { name: "لیست قیمت ها", href: ROUTES.VPS.PRICE },
-  { name: "خدمات ما", href: ROUTES.SERVICES.BASE },
   { name: "درباره ما", href: ROUTES.ABOUT },
-  { name: "بلاگ", href: ROUTES.BLOG },
+  { name: "بلاگ ها", href: ROUTES.BLOG },
 ];
 
 export const HEADER_SIGNIN_BUTTON = "ثبت نام / ورود";
 export const HEADER_DASHBOARD_BUTTON = "ورود به داشبورد";
-export const HOME_HEADER = "چرا ماشین مجازی آزمایشگاه مرکزی؟";
-export const HOME_DESCRIPTION =
-  "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.";
-export const HOME_BUY_BUTTON = "خرید";
-export const HOME_PRICE_LIST = "لیست قیمت ها";
-export const HOME_POINTS: { text: string; icon: string }[] = [
-  {
-    text: "ثبت سفارش در کمتر از 10 دقیقه",
-    icon: "timer",
-  },
-  {
-    text: "اختصاص سرور در کمتر از 1 ساعت",
-    icon: "check-circle",
-  },
-  { text: "پرداخت آنلاین / کسر از گرنت", icon: "wallet" },
+
+export const HOME_HERO_TITLE = "خدمات خوارزمی برای شما";
+export const HOME_HERO_SUBTITLE = "خروجی دقیق برای اهداف شما";
+export const HOME_HERO_CTA = "لیست خدمات";
+
+export const HOME_FEATURES: { text: string; icon: "basket" | "check" | "money" }[] = [
+  { text: "ثبت خدمت در کمتر از 10 دقیقه", icon: "basket" },
+  { text: "اختصاص خدمات در کمتر از 1 ساعت", icon: "check" },
+  { text: "پرداخت آنلاین / کسر از گرنت", icon: "money" },
 ];
 
 export const HOME_SERVICES_TITLE = "خدمات ما";
 export const HOME_SERVICES: {
   title: string;
   description: string;
-  icon: string;
+  image: string;
   href: string;
+  theme: "sky" | "leaf" | "ocean" | "fire";
 }[] = [
   {
     title: "سرور مجازی",
-    description:
-      "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.",
-    icon: "server",
+    description: "ثبت خدمات آزمایشگاهی سریع",
+    image: "/images/landing/service-vps.png",
     href: ROUTES.SERVICES.VPS,
+    theme: "leaf",
   },
   {
-    title: "پشتیبانی آنلاین",
-    description:
-      "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.",
-    icon: "support",
-    href: ROUTES.SERVICES.SUPPORT,
+    title: "آزمایش زیست",
+    description: "ثبت خدمات آزمایشگاهی سریع",
+    image: "/images/landing/service-biology.png",
+    href: ROUTES.SERVICES.BASE,
+    theme: "ocean",
+  },
+  {
+    title: "آزمایش فیزیک",
+    description: "ثبت خدمات آزمایشگاهی سریع",
+    image: "/images/landing/service-physics.png",
+    href: ROUTES.SERVICES.BASE,
+    theme: "sky",
+  },
+  {
+    title: "آزمایش شیمی",
+    description: "ثبت خدمات آزمایشگاهی سریع",
+    image: "/images/landing/service-chemistry.png",
+    href: ROUTES.SERVICES.BASE,
+    theme: "fire",
   },
 ];
+export const HOME_SERVICES_CTA = "ثبت درخواست";
 export const HOME_SERVICES_MORE_INFO = "اطلاعات بیشتر";
+
+export const HOME_STEPS_TITLE = "مراحل درخواست خدمات آزمایشگاهی";
+export const HOME_STEPS: {
+  step: string;
+  title: string;
+  icon: "form" | "send" | "done" | "archive";
+}[] = [
+  { step: "مرحله اول", title: "تکمیل فرم درخواست", icon: "form" },
+  { step: "مرحله دوم", title: "ثبت درخواست", icon: "send" },
+  { step: "مرحله سوم", title: "تایید توسط مسئول", icon: "done" },
+  { step: "مرحله چهارم", title: "دریافت نتایج", icon: "archive" },
+];
+
+export const HOME_REVIEWS_TITLE = "نظرات شما";
+export const HOME_REVIEWS: {
+  quote: string;
+  author: string;
+  rating: number;
+}[] = [
+  {
+    quote: "پشتیبانی عالی. بدون قطع و وصلی. پیشنهاد میکنم بهتون!",
+    author: "آرش نظری",
+    rating: 5,
+  },
+  {
+    quote: "پشتیبانی عالی. بدون قطع و وصلی. پیشنهاد میکنم بهتون!",
+    author: "آرش نظری",
+    rating: 5,
+  },
+  {
+    quote: "پشتیبانی عالی. بدون قطع و وصلی. پیشنهاد میکنم بهتون!",
+    author: "آرش نظری",
+    rating: 5,
+  },
+];
+
+export const HOME_BLOGS_TITLE = "جدیدترین بلاگ های ما!";
+export const HOME_BLOGS: {
+  title: string;
+  excerpt: string;
+  date: string;
+  href: string;
+  image: string;
+}[] = [
+  {
+    title: "اهمیت اجاره سرور مجازی دانشگاه مرکزی؟",
+    excerpt: "در این سری بلاگ به اهمیت اجاره سرور های مجازی پرداخته میشود...",
+    date: "17 شهریور",
+    href: ROUTES.BLOG,
+    image: "/images/landing/blog-thumb.png",
+  },
+  {
+    title: "اهمیت اجاره سرور مجازی دانشگاه مرکزی؟",
+    excerpt: "در این سری بلاگ به اهمیت اجاره سرور های مجازی پرداخته میشود...",
+    date: "17 شهریور",
+    href: ROUTES.BLOG,
+    image: "/images/landing/blog-thumb.png",
+  },
+  {
+    title: "اهمیت اجاره سرور مجازی دانشگاه مرکزی؟",
+    excerpt: "در این سری بلاگ به اهمیت اجاره سرور های مجازی پرداخته میشود...",
+    date: "17 شهریور",
+    href: ROUTES.BLOG,
+    image: "/images/landing/blog-thumb.png",
+  },
+  {
+    title: "اهمیت اجاره سرور مجازی دانشگاه مرکزی؟",
+    excerpt: "در این سری بلاگ به اهمیت اجاره سرور های مجازی پرداخته میشود...",
+    date: "17 شهریور",
+    href: ROUTES.BLOG,
+    image: "/images/landing/blog-thumb.png",
+  },
+];
+
+/** @deprecated use HOME_HERO_* */
+export const HOME_HEADER = HOME_HERO_TITLE;
+/** @deprecated use HOME_HERO_SUBTITLE */
+export const HOME_DESCRIPTION = HOME_HERO_SUBTITLE;
+export const HOME_BUY_BUTTON = "خرید";
+export const HOME_PRICE_LIST = "لیست قیمت ها";
+/** @deprecated use HOME_FEATURES */
+export const HOME_POINTS: { text: string; icon: string }[] = HOME_FEATURES.map((f) => ({
+  text: f.text,
+  icon: f.icon === "basket" ? "timer" : f.icon === "check" ? "check-circle" : "wallet",
+}));
 export const HOME_BUY_VPS_TITLE = "مراحل خرید سرور مجازی";
 export const HOME_BUY_VPS_PLANS = "اشتراک ها و هزینه ها";
 export const HOME_FOOTER_RIGHTS =
   "کلیه حقوق این سایت متعلق به دانشگاه خوارزمی میباشد.";
 export const HOME_FOOTER_ADDRESS =
-  "آدرس : تهران ، پونک ، ایران زمین شمالی ، اعلایی یک";
+  "آدرس : تهران ، پونک ، ایران زمین شمالی ، اعلایی چهار";
 export const HOME_FOOTER_TEL = "شماره پشتیبانی : 09378805665";
 export const HOME_FOOTER_LINKS_TITLE = "دسترسی های سایت";
 export const HOME_FOOTER_LINKS: { text: string; href: string }[] = [

@@ -1,36 +1,55 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "../common/icon";
-import { Button } from "../common/button";
-import { HOME_FOOTER_ADDRESS, HOME_FOOTER_EMAIL, HOME_FOOTER_LINKS, HOME_FOOTER_LINKS_TITLE, HOME_FOOTER_RIGHTS, HOME_FOOTER_TEL } from "@/constants/ui";
-import IconImage from "@/public/images/icon.png"
-import LogoSamandehiImage from "@/public/images/logo-samandehi.png"
+import {
+  HOME_FOOTER_ADDRESS,
+  HOME_FOOTER_EMAIL,
+  HOME_FOOTER_LINKS,
+  HOME_FOOTER_LINKS_TITLE,
+  HOME_FOOTER_RIGHTS,
+  HOME_FOOTER_TEL,
+} from "@/constants/ui";
+import { MapIcon, PhoneIcon } from "@/components/common/icons";
+import logo from "@/public/images/landing/logo.png";
+import enamad from "@/public/images/landing/enamad.png";
 
 export default function Footer() {
-    return (
-        <div className="w-full flex flex-col justify-center items-center gap-8 bg-secondary text-secondary-foreground rounded rounded-b-none py-8 px-16 font-semibold">
-            <div className="flex-1 w-full flex flex-row justify-between border-b-[1px] border-b-secondary-foreground pb-4">
-                <div className="flex flex-col gap-6">
-                    <Image src={IconImage} alt="icon" />
-                    <div className="flex flex-row gap-2"><Icon>home</Icon><p>{HOME_FOOTER_ADDRESS}</p></div>
-                    <div className="flex flex-row gap-2"><Icon>phone</Icon><p>{HOME_FOOTER_TEL}</p></div>
-                </div>
-                <div className="flex flex-col justify-start item-center gap-2">
-                    <h5 className="py-2">{HOME_FOOTER_LINKS_TITLE}</h5>
-                    {HOME_FOOTER_LINKS.map(v => (
-                        <div key={`footer-link-${v.href}`}>
-                            <Link href={v.href}><Button className="p-0 m-0 font-semibold underline" variant="link">{v.text}</Button></Link>
-                        </div>
-                    ))}
-                </div>
-                <div className="flex flex-col justify-between">
-                    <Image src={LogoSamandehiImage} alt="logo-samandehi" />
-                    <p>{HOME_FOOTER_EMAIL}</p>
-                </div>
+  return (
+    <footer className="w-full bg-secondary text-foreground rounded-t-[20px] py-8 px-4 sm:px-8 lg:px-16 mt-12">
+      <div className="max-w-[1160px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-6 border-b border-foreground/20">
+          <div className="flex flex-col gap-4 order-3 md:order-1">
+            <Image src={enamad} alt="نماد اعتماد الکترونیکی" width={120} height={120} className="w-auto h-24 object-contain" />
+            <p className="text-title3 font-bold">{HOME_FOOTER_EMAIL}</p>
+          </div>
+
+          <div className="flex flex-col gap-3 order-2">
+            <h5 className="text-title3 font-bold py-2">{HOME_FOOTER_LINKS_TITLE}</h5>
+            {HOME_FOOTER_LINKS.map((v) => (
+              <Link
+                key={`footer-link-${v.href}`}
+                href={v.href}
+                className="text-primary text-title3 font-bold underline underline-offset-4 hover:text-sky-08 transition-colors"
+              >
+                {v.text}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-4 order-1 md:order-3">
+            <Image src={logo} alt="دانشگاه خوارزمی" height={80} width={59} className="h-20 w-auto self-end" />
+            <div className="flex items-center gap-2.5 justify-end">
+              <p className="text-title3 font-bold text-right">{HOME_FOOTER_ADDRESS}</p>
+              <MapIcon className="text-foreground shrink-0" />
             </div>
-            <div className="flex justify-center">
-                <p>{HOME_FOOTER_RIGHTS}</p>
+            <div className="flex items-center gap-2.5 justify-end">
+              <p className="text-title3 font-bold text-right">{HOME_FOOTER_TEL}</p>
+              <PhoneIcon className="text-foreground shrink-0" />
             </div>
+          </div>
         </div>
-    )
+
+        <p className="text-title3 font-bold text-center pt-6">{HOME_FOOTER_RIGHTS}</p>
+      </div>
+    </footer>
+  );
 }
