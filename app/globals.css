@@ -7,8 +7,8 @@
 }
 
 :root {
-  --background-dashboard: 243, 244, 246;
-  --background-base: 240, 247, 255;
+  --background-dashboard: 255, 255, 255;
+  --background-base: 255, 255, 255;
   --background: 255, 255, 255;
   --foreground: 30, 30, 30;
   --primary: 0, 123, 255;

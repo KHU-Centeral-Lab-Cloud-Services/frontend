@@ -12,7 +12,7 @@ type BlogCardProps = {
 
 export default function BlogCard({ title, excerpt, date, href, image }: BlogCardProps) {
   return (
-    <article className="flex flex-row gap-6 bg-background rounded-[20px] shadow-e5 p-6 sm:p-9 w-full max-w-[500px] min-h-[250px]">
+    <article className="flex flex-row gap-6 bg-background rounded-[20px] shadow-e5 p-9 w-full max-w-[500px] min-h-[250px]">
       <div className="flex flex-col gap-4 flex-1 items-end text-right">
         <div className="flex flex-col gap-2">
           <h3 className="text-title2 font-bold text-foreground">{title}</h3>

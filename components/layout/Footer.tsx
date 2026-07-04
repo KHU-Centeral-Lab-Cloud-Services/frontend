@@ -14,15 +14,15 @@ import enamad from "@/public/images/landing/enamad.png";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-secondary text-foreground rounded-t-[20px] py-8 px-4 sm:px-8 lg:px-16 mt-12">
+    <footer className="w-full bg-secondary text-foreground rounded-t-[20px] py-8 px-16 mt-12">
       <div className="max-w-[1160px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-6 border-b border-foreground/20">
-          <div className="flex flex-col gap-4 order-3 md:order-1">
+        <div className="grid grid-cols-3 gap-8 pb-6 border-b border-foreground/20">
+          <div className="flex flex-col gap-4">
             <Image src={enamad} alt="نماد اعتماد الکترونیکی" width={120} height={120} className="w-auto h-24 object-contain" />
             <p className="text-title3 font-bold">{HOME_FOOTER_EMAIL}</p>
           </div>
 
-          <div className="flex flex-col gap-3 order-2">
+          <div className="flex flex-col gap-3">
             <h5 className="text-title3 font-bold py-2">{HOME_FOOTER_LINKS_TITLE}</h5>
             {HOME_FOOTER_LINKS.map((v) => (
               <Link
@@ -35,7 +35,7 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="flex flex-col gap-4 order-1 md:order-3">
+          <div className="flex flex-col gap-4">
             <Image src={logo} alt="دانشگاه خوارزمی" height={80} width={59} className="h-20 w-auto self-end" />
             <div className="flex items-center gap-2.5 justify-end">
               <p className="text-title3 font-bold text-right">{HOME_FOOTER_ADDRESS}</p>

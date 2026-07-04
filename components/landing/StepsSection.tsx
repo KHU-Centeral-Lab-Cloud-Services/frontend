@@ -27,20 +27,20 @@ export default function StepsSection() {
   ];
 
   return (
-    <section className="w-full px-4 sm:px-8 lg:px-11 py-12 lg:py-20 bg-sky-02/60">
+    <section className="w-full px-11 py-20 bg-sky-02/60">
       <SectionHeading
-        className="mb-10 lg:mb-20"
+        className="mb-20"
         prefix="مراحل "
         accent="درخواست"
         suffix=" خدمات آزمایشگاهی"
       />
-      <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 max-w-[1356px] mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-[52px] flex-1 w-full order-2 lg:order-1">
+      <div className="flex flex-row items-center gap-16 max-w-[1356px] mx-auto">
+        <div className="grid grid-cols-2 gap-[52px] flex-1 w-full">
           {steps.map((step) => (
             <StepCard key={step.title} {...step} />
           ))}
         </div>
-        <div className="w-full lg:w-[34%] shrink-0 flex justify-center order-1 lg:order-2">
+        <div className="w-[34%] shrink-0 flex justify-center">
           <StepsIllustration />
         </div>
       </div>

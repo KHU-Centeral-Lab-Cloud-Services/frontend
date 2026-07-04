@@ -12,14 +12,14 @@ export default function ReviewsSection() {
     (activeIndex + offset + HOME_REVIEWS.length) % HOME_REVIEWS.length;
 
   return (
-    <section className="w-full px-4 sm:px-8 lg:px-11 py-12 lg:py-20 overflow-hidden bg-sky-02/60">
+    <section className="w-full px-11 py-20 overflow-hidden bg-sky-02/60">
       <SectionHeading
-        className="mb-10 lg:mb-12"
+        className="mb-12"
         prefix="نظرات "
         accent="شما"
       />
       <div className="relative max-w-[1200px] mx-auto">
-        <div className="hidden lg:flex items-center justify-center min-h-[320px]">
+        <div className="flex items-center justify-center min-h-[320px]">
           <button
             type="button"
             onClick={() => setActiveIndex(getIndex(-1))}
@@ -47,10 +47,6 @@ export default function ReviewsSection() {
               className="max-w-[380px] scale-[0.92] pointer-events-none"
             />
           </button>
-        </div>
-
-        <div className="lg:hidden">
-          <ReviewCard {...HOME_REVIEWS[activeIndex]} featured />
         </div>
       </div>
     </section>
