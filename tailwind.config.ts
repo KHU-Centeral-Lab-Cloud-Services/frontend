@@ -50,6 +50,7 @@ export default {
         },
         ocean: {
           "08": "rgba(var(--ocean-08))",
+          "09": "rgba(var(--ocean-09))",
           "10": "rgba(var(--ocean-10))",
         },
         leaf: {

@@ -44,7 +44,7 @@ export function ServiceCard({ title, description, image, href, theme }: ServiceC
   return (
     <article
       className={cn(
-        'relative flex flex-col overflow-hidden rounded-[20px] min-h-[220px] w-full max-w-[300px] mx-auto',
+        'relative flex flex-col overflow-hidden rounded-[20px] min-h-[200px] w-full max-w-[300px] mx-auto',
         styles.card
       )}
     >

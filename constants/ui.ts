@@ -20,7 +20,6 @@ export const HOME_FEATURES: { text: string; icon: "basket" | "check" | "money" }
   { text: "پرداخت آنلاین / کسر از گرنت", icon: "money" },
 ];
 
-export const HOME_SERVICES_TITLE = "خدمات ما";
 export const HOME_SERVICES: {
   title: string;
   description: string;
