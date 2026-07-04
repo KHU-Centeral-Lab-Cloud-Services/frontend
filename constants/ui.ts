@@ -171,7 +171,7 @@ export const HOME_FOOTER_LINKS: { text: string; href: string }[] = [
   { text: "خرید اشتراک", href: ROUTES.VPS.BUY },
   { text: "بلاگ ها", href: ROUTES.BLOG },
 ];
-export const HOME_FOOTER_EMAIL = "Support@khu.server.ir";
+export const HOME_FOOTER_EMAIL = "support@khu.server.ir";
 
 export const AUTH_BACK_BUTTON = "بازگشت";
 

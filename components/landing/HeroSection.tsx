@@ -5,6 +5,7 @@ import { ChevronLeftIcon } from '@/components/common/icons';
 import { HOME_HERO_CTA, HOME_HERO_SUBTITLE, HOME_HERO_TITLE } from '@/constants/ui';
 import { ROUTES } from '@/constants/config';
 import heroImage from '@/public/images/landing/hero.png';
+import arrowLeftIcon from '@/public/icons/landing/arrow-left-fill.svg';
 
 export default function HeroSection() {
   return (
@@ -27,7 +28,13 @@ export default function HeroSection() {
               </p>
             </div>
             <Link href={ROUTES.SERVICES.BASE}>
-              <Button variant="default" size="v2" icon={<ChevronLeftIcon size={24} />}>
+              <Button
+                variant="default"
+                size="v2"
+                className="font-normal"
+                icon={<Image src={arrowLeftIcon} alt="" width={24} height={24} className="shrink-0" aria-hidden />}
+                iconPosition="end"
+              >
                 {HOME_HERO_CTA}
               </Button>
             </Link>
