@@ -1,4 +1,9 @@
 import { ROUTES } from "./config";
+import serviceVps from "@/public/images/landing/service-vps.png";
+import serviceBiology from "@/public/images/landing/service-biology.png";
+import servicePhysics from "@/public/images/landing/service-physics.png";
+import serviceChemistry from "@/public/images/landing/service-chemistry.png";
+import { StaticImageData } from "next/image";
 
 export const HEADER_STATIC_LINKS: { name: string; href: string }[] = [
   { name: "لیست خدمات", href: ROUTES.SERVICES.BASE },
@@ -23,35 +28,35 @@ export const HOME_FEATURES: { text: string; icon: "basket" | "check" | "money" }
 export const HOME_SERVICES: {
   title: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   href: string;
   theme: "sky" | "leaf" | "ocean" | "fire";
 }[] = [
   {
     title: "سرور مجازی",
     description: "ثبت خدمات آزمایشگاهی سریع",
-    image: "/images/landing/service-vps.png",
+    image: serviceVps,
     href: ROUTES.SERVICES.VPS,
     theme: "leaf",
   },
   {
     title: "آزمایش زیست",
     description: "ثبت خدمات آزمایشگاهی سریع",
-    image: "/images/landing/service-biology.png",
+    image: serviceBiology,
     href: ROUTES.SERVICES.BASE,
     theme: "ocean",
   },
   {
     title: "آزمایش فیزیک",
     description: "ثبت خدمات آزمایشگاهی سریع",
-    image: "/images/landing/service-physics.png",
+    image: servicePhysics,
     href: ROUTES.SERVICES.BASE,
     theme: "sky",
   },
   {
     title: "آزمایش شیمی",
     description: "ثبت خدمات آزمایشگاهی سریع",
-    image: "/images/landing/service-chemistry.png",
+    image: serviceChemistry,
     href: ROUTES.SERVICES.BASE,
     theme: "fire",
   },

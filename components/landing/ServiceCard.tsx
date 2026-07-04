@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image, { StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/src/lib/utils';
 import { HOME_SERVICES_CTA } from '@/constants/ui';
@@ -33,7 +33,7 @@ const themeStyles = {
 type ServiceCardProps = {
   title: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   href: string;
   theme: keyof typeof themeStyles;
 };
@@ -58,14 +58,8 @@ export function ServiceCard({ title, description, image, href, theme }: ServiceC
           {HOME_SERVICES_CTA}
         </Link>
       </div>
-      <div className="absolute bottom-0 start-0 w-[55%] h-[55%] pointer-events-none">
-        <Image
-          src={image}
-          alt=""
-          fill
-          className="object-contain object-bottom object-left"
-          sizes="165px"
-        />
+      <div className=" bottom-0 start-0 w-[126px] h-[71px] pointer-events-none">
+        <Image src={image} alt="" className="object-contain object-bottom object-left" />
       </div>
     </article>
   );
