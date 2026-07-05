@@ -10,9 +10,9 @@ export default function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <h2 
+    <h2
       className={cn(
-        'text-headline3 text-center',
+        'text-headline3 text-center font-bold',
         'flex justify-center gap-[10px] p-[10px]',
         className
       )}

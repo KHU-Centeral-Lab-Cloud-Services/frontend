@@ -62,7 +62,7 @@ export const HOME_SERVICES: {
   },
 ];
 export const HOME_SERVICES_CTA = "ثبت درخواست";
-export const HOME_SERVICES_MORE_INFO = "اطلاعات بیشتر";
+export const HOME_SERVICES_MORE_INFO = "بیشتر...";
 
 export const HOME_STEPS_TITLE = "مراحل درخواست خدمات آزمایشگاهی";
 export const HOME_STEPS: {
@@ -109,41 +109,45 @@ export const HOME_REVIEWS: {
   },
 ];
 
-export const HOME_BLOGS_TITLE = "جدیدترین بلاگ های ما!";
 export const HOME_BLOGS: {
   title: string;
   excerpt: string;
-  date: string;
+  day: string;
+  month: string;
   href: string;
   image: string;
 }[] = [
   {
     title: "اهمیت اجاره سرور مجازی دانشگاه مرکزی؟",
     excerpt: "در این سری بلاگ به اهمیت اجاره سرور های مجازی پرداخته میشود...",
-    date: "17 شهریور",
+    day: "۱۷",
+    month: "شهریور",
     href: ROUTES.BLOG,
-    image: "/images/landing/blog-thumb.png",
+    image: "/images/landing/blog-2.png",
   },
   {
     title: "اهمیت اجاره سرور مجازی دانشگاه مرکزی؟",
     excerpt: "در این سری بلاگ به اهمیت اجاره سرور های مجازی پرداخته میشود...",
-    date: "17 شهریور",
+    day: "۱۷",
+    month: "شهریور",
     href: ROUTES.BLOG,
-    image: "/images/landing/blog-thumb.png",
+    image: "/images/landing/blog-1.png",
   },
   {
     title: "اهمیت اجاره سرور مجازی دانشگاه مرکزی؟",
     excerpt: "در این سری بلاگ به اهمیت اجاره سرور های مجازی پرداخته میشود...",
-    date: "17 شهریور",
+    day: "۱۷",
+    month: "شهریور",
     href: ROUTES.BLOG,
-    image: "/images/landing/blog-thumb.png",
+    image: "/images/landing/blog-4.png",
   },
   {
     title: "اهمیت اجاره سرور مجازی دانشگاه مرکزی؟",
     excerpt: "در این سری بلاگ به اهمیت اجاره سرور های مجازی پرداخته میشود...",
-    date: "17 شهریور",
+    day: "۱۷",
+    month: "شهریور",
     href: ROUTES.BLOG,
-    image: "/images/landing/blog-thumb.png",
+    image: "/images/landing/blog-3.png",
   },
 ];
 
