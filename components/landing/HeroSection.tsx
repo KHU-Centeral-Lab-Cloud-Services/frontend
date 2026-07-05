@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/common/button';
-import { ChevronLeftIcon } from '@/components/common/icons';
 import { HOME_HERO_CTA, HOME_HERO_SUBTITLE, HOME_HERO_TITLE } from '@/constants/ui';
 import { ROUTES } from '@/constants/config';
 import heroImage from '@/public/images/landing/hero.png';
@@ -18,12 +17,12 @@ export default function HeroSection() {
         }}
       >
         <div className="flex flex-row items-center justify-end gap-14 bg-transparent">
-          <div className="w-[31%] flex flex-col gap-11 items-end text-right">
+          <div className="w-[28%] flex flex-col gap-11 items-end text-right">
             <div className="flex flex-col gap-6 items-end">
-              <h1 className="text-[4.375rem] font-extrabold text-ocean-10 leading-[1.2] text-right">
+              <h1 className="text-[4.375rem] font-bold text-ocean-10 leading-[1.2] text-right">
                 {HOME_HERO_TITLE}
               </h1>
-              <p className="text-[1.625rem] font-extrabold text-ocean-08">
+              <p className="text-[1.625rem] font-bold text-ocean-08 w-full">
                 {HOME_HERO_SUBTITLE}
               </p>
             </div>

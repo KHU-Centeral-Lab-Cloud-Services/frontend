@@ -12,7 +12,7 @@ export default function Header() {
           <Image src={logo} alt="دانشگاه خوارزمی" height={60} width={59} className="h-[60px] w-auto" />
         </Link>
 
-        <nav className="flex flex-1 justify-center items-center gap-9">
+        <nav className="flex flex-1 justify-start items-center gap-9 px-[74px]">
           {HEADER_STATIC_LINKS.map((v) => (
             <Link
               key={`header_link_${v.name}`}

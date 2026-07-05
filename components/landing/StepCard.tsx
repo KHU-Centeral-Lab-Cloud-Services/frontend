@@ -1,16 +1,15 @@
-import {
-  ArchiveAddIcon,
-  DoneRingIcon,
-  FormIcon,
-  SendIcon,
-} from '@/components/common/icons';
+import Image from 'next/image';
 import { cn } from '@/src/lib/utils';
+import formIcon from '@/public/icons/landing/form.svg';
+import sendIcon from '@/public/icons/landing/send.svg';
+import doneRingIcon from '@/public/icons/landing/done-ring.svg';
+import archiveIcon from '@/public/icons/landing/archive.svg';
 
 const iconMap = {
-  form: FormIcon,
-  send: SendIcon,
-  done: DoneRingIcon,
-  archive: ArchiveAddIcon,
+  form: formIcon,
+  send: sendIcon,
+  done: doneRingIcon,
+  archive: archiveIcon,
 } as const;
 
 type StepCardProps = {
@@ -21,7 +20,7 @@ type StepCardProps = {
 };
 
 export function StepCard({ step, title, icon, className }: StepCardProps) {
-  const Icon = iconMap[icon];
+  const iconImage = iconMap[icon];
 
   return (
     <div
@@ -31,7 +30,7 @@ export function StepCard({ step, title, icon, className }: StepCardProps) {
       )}
     >
       <div className="w-20 h-20 rounded-full bg-[#d2e8ff] flex items-center justify-center text-sky-08">
-        <Icon size={48} />
+        <Image src={iconImage} alt={title} width={48} height={48} />
       </div>
       <div className="flex flex-col items-center gap-1.5 text-center">
         <span className="text-body1 text-sky-08">{step}</span>

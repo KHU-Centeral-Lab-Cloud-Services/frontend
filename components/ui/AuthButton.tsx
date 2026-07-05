@@ -1,11 +1,12 @@
 "use client"
 
+import Image from 'next/image';
 import { Button } from '../common/button';
-import { UserLightIcon } from '@/components/common/icons';
 import { HEADER_DASHBOARD_BUTTON, HEADER_SIGNIN_BUTTON } from '@/constants/ui';
 import { ROUTES } from '@/constants/config';
 import { AuthProvider, useAuth } from '@/src/lib/auth/AuthContext';
 import Link from 'next/link';
+import userLightIcon from '@/public/icons/landing/user-light.svg';
 
 export default function AuthButton() {
     return (
@@ -25,7 +26,9 @@ function AuthButtonContent() {
                 variant="default"
                 size="v2"
                 type="button"
-                icon={<UserLightIcon size={24} />}
+                icon={<Image src={userLightIcon} alt="user" width={24} height={24} />}
+                iconPosition='end'
+                className='font-semibold'
             >
                 {user ? HEADER_DASHBOARD_BUTTON : HEADER_SIGNIN_BUTTON}
             </Button>
