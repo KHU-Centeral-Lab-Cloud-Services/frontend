@@ -28,11 +28,11 @@ export default function StepsSection() {
   ];
 
   return (
-    <section className="relative w-full px-11 py-16 bg-sky-02/60">
-      <Image src={dnaImg} alt={'dna image'} className="absolute top-0 left-0 w-full w-[185px] h-[282px]" />
+    <section className="relative w-full px-11 py-[54px] bg-transparent">
+      <Image src={dnaImg} alt={'dna image'} className="absolute top-0 left-0 w-[185px] h-[282px]" />
       <SectionHeading className="mb-[100px]">
         <span>مراحل</span>
-        <span className="text-sky-800">درخواست</span>
+        <span className="text-sky-08">درخواست</span>
         <span>خدمات آزمایشگاهی</span>
       </SectionHeading>
 

@@ -76,7 +76,7 @@ export default function ReviewsSection() {
   }, [api, playSequence]);
 
   return (
-    <section className="w-full py-20 overflow-x-clip bg-sky-02/60">
+    <section className="w-full py-20 overflow-x-clip bg-transparent">
       {/* Retain standard padding alignment just for the heading */}
       <div className="max-w-[1200px] mx-auto px-11">
         <SectionHeading

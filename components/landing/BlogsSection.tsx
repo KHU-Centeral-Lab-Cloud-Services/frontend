@@ -4,7 +4,7 @@ import BlogCard from './BlogCard';
 
 export default function BlogsSection() {
   return (
-    <section className="w-full px-11 py-20 bg-sky-02/60">
+    <section className="w-full px-11 py-20 bg-transparent">
       <SectionHeading className="mb-12">
         <span className="text-sky-08">جدیدترین</span> بلاگ های ما!
       </SectionHeading>
