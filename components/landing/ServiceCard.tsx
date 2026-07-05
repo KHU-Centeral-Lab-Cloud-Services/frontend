@@ -44,23 +44,34 @@ export function ServiceCard({ title, description, image, href, theme }: ServiceC
   return (
     <article
       className={cn(
-        'relative flex flex-col overflow-hidden rounded-[20px] min-h-[200px] w-full max-w-[300px] mx-auto',
+        'relative flex-col overflow-hidden rounded-[20px] min-h-[200px] w-full max-w-[300px] mx-auto py-[13px]',
         styles.card
       )}
     >
-      <div className="flex flex-col gap-1.5 items-end p-4 pt-3 flex-1 z-10">
-        <h3 className={cn('text-title2 font-semibold text-right', styles.title)}>{title}</h3>
-        <p className={cn('text-body1 text-right', styles.desc)}>{description}</p>
-        <Link
-          href={href}
-          className={cn('text-sm font-normal mt-3 hover:underline', styles.cta)}
-        >
-          {HOME_SERVICES_CTA}
-        </Link>
+      <div className="flex flex-col gap-1.5 items-start flex-1 z-10">
+        <div className="p-[10px]">
+          <h3 className={cn('text-right text-[24px] font-[450] leading-[150%]', styles.title)}>
+            {title}
+          </h3>
+        </div>
+        <div className="p-[10px]">
+          <p className={cn('text-right text-[16px] font-[325] leading-[150%]', styles.desc)}>
+            {description}
+          </p>
+        </div>
+        <div className="mt-[22px] px-4">
+          <Link
+            href={href}
+            className={cn('text-sm font-normal hover:underline', styles.cta)}
+          >
+            {HOME_SERVICES_CTA}
+          </Link>
+        </div>
       </div>
-      <div className=" bottom-0 start-0 w-[126px] h-[71px] pointer-events-none">
-        <Image src={image} alt="" className="object-contain object-bottom object-left" />
+      <div className="absolute z-10 bottom-0 end-0 w-[126px] h-[71px] pointer-events-none">
+        <Image src={image} alt="service image" className="object-contain object-bottom object-left" />
       </div>
     </article>
   );
+  
 }
