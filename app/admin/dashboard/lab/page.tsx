@@ -3,6 +3,7 @@
 import DataTable from "@/components/common/datatable";
 import { Button } from "@/components/common/button";
 import { Icon } from "@/components/common/icon";
+import { useModal } from "@/components/common/modal";
 import {
     LAB_PAGE,
     LAB_PAGE_DATA_TABLE_COLUMNS,
@@ -11,6 +12,8 @@ import {
 import { useState } from "react";
 
 export default function AdminLabPage() {
+
+    const { Modal, isOpen: isOpenModal, open: openModal, close: closeModal, toggle: toggleModal } = useModal();
     // 1. Convert local variable into genuine React state so selections survive re-renders
     const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
@@ -23,9 +26,7 @@ export default function AdminLabPage() {
                 nextKeys.delete(key);
             } else {
                 nextKeys.add(key);
-            }
-            
-            console.log("Currently selected keys:", nextKeys);
+            }         
             return nextKeys; // Triggers UI re-render
         });
     };
@@ -34,7 +35,7 @@ export default function AdminLabPage() {
         <div className="flex flex-col gap-6">
             <div className="relative flex items-center justify-center">
                 <h1 className="text-xl font-bold">{LAB_PAGE.TITLE}</h1>
-                <Button className="absolute left-0" icon={<Icon>plus</Icon>}>
+                <Button className="absolute left-0" icon={<Icon>plus</Icon>} onClick={openModal}>
                     {LAB_PAGE.ADD_BUTTON}
                 </Button>
             </div>
@@ -64,6 +65,12 @@ export default function AdminLabPage() {
                 pagination={true}
                 pageSize={7}
             />
+            <Modal>
+                <div className="flex flex-col gap-4 w-1/2 bg-white rounded-lg p-4">
+                    <h2 className="text-lg font-bold">افزودن آزمایشگاه</h2>
+                </div>
+            </Modal>
         </div>
+        
     );
 }
