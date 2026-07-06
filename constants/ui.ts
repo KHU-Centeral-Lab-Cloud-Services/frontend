@@ -364,3 +364,31 @@ export const MY_VPS_PAGE_DATA_TABLE_COLUMNS = {
   deadline: "تاریخ اتمام اشتراک",
   status: "وضعیت سرور",
 };
+
+export const LAB_PAGE = {
+  TITLE: "مدیریت آزمایشگاه ها",
+  ADD_BUTTON: "افزودن آزمایشگاه",
+  DEACTIVATE_BUTTON: "غیرفعال کردن",
+};
+
+export const LAB_PAGE_DATA_TABLE_COLUMNS = [
+  { key: "name", label: "نام آزمایشگاه" },
+  { key: "manager", label: "مسئول" },
+  { key: "createdAt", label: "تاریخ ساخت" },
+  { key: "actions", label: "اقدامات" },
+];
+
+export const LAB_PAGE_MOCK_DATA: {
+  id: number;
+  name: string;
+  manager: string;
+  time: string;
+  date: string;
+}[] = Array.from({ length: 70 }, (_, i) => ({
+  id: i + 1,
+  key: `lab-${i + 1}`,
+  name: "شیمی",
+  manager: "هاشمی",
+  time: "۱۴:۲۵",
+  date: "۱۴۰۰/۰۵/۱۰",
+}));
