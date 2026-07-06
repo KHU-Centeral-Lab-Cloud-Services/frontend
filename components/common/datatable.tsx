@@ -66,13 +66,13 @@ export default function DataTable({
 
     // --- Truncated Pagination Array Builder ---
     const getPaginationRange = () => {
-        const delta = 2; // Number of pages to show on either side of the current page
+        const delta = 1; // Number of pages to show on either side of the current page
         const range: (number | string)[] = [];
 
         for (let i = 1; i <= totalPages; i++) {
             if (
-                i === 1 || // Always show first page
-                i === totalPages || // Always show last page
+                i <= 2 || // Always show first two pages
+                i >= totalPages - 1 || // Always show last two pages
                 (i >= currentPage - delta && i <= currentPage + delta) // Show neighbors
             ) {
                 range.push(i);
@@ -152,13 +152,12 @@ export default function DataTable({
             {pagination && totalPages > 1 && (
                 <div className="flex items-center justify-center gap-1 mt-2" style={{ direction: 'rtl' }}>
                     {/* Next/Chevron Arrow (Points Left in RTL layouts) */}
-                    <button 
+                    {currentPage > 1 && <button 
                         onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                        disabled={currentPage === 1}
-                        className="p-2 text-gray-500 hover:text-[#0b3c75] disabled:opacity-30 transition-colors"
+                        className="p-2 text-gray-500 hover:text-[#0b3c75] transition-colors"
                     >
                         <span className="inline-block transform scale-x-[-1]">⟩</span>
-                    </button>
+                    </button>}
                     
                     {/* Render Generated Range */}
                     {paginationRange.map((page, index) => {
@@ -186,13 +185,12 @@ export default function DataTable({
                     })}
 
                     {/* Previous/Chevron Arrow (Points Right in RTL layouts) */}
-                    <button 
+                    {currentPage < totalPages && <button 
                         onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                        disabled={currentPage === totalPages}
-                        className="p-2 text-gray-500 hover:text-[#0b3c75] disabled:opacity-30 transition-colors"
+                        className="p-2 text-gray-500 hover:text-[#0b3c75] transition-colors"
                     >
                         <span className="inline-block">⟩</span>
-                    </button>
+                    </button>}
                 </div>
             )}
         </div>
