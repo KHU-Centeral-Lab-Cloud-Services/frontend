@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/lib/utils';
 import RichTextEditor, { RichTextEditorProps } from './inputs/richtext';
 import { FileInput, FileInputProps } from './inputs/file';
 import DatePickerInput, { DatePickerInputProps } from './inputs/date';

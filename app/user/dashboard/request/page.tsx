@@ -2,7 +2,7 @@ import { ToastFromServer } from "@/components/common/toast";
 import { ServerReqForm } from "@/components/ui/ServerReqForm"
 import { API_URLS } from "@/constants/config";
 import { TOAST_MESSAGES } from "@/constants/ui";
-import { sendApiRequestV2 } from "@/lib/requestHelper";
+import { sendApiRequestV2 } from "@/src/lib/requestHelper";
 import { GetUserInfoResponse } from "@/types/api/user";
 
 export default async function RequestPage() {

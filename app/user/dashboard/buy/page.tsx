@@ -5,7 +5,7 @@ import { ToastFromServer } from "@/components/common/toast";
 import Plans from "@/components/ui/Plans";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { BUY_PAGE, TOAST_MESSAGES } from "@/constants/ui";
-import { sendApiRequestV2 } from "@/lib/requestHelper"
+import { sendApiRequestV2 } from "@/src/lib/requestHelper"
 import { Plan } from "@/types/plan";
 import Image from "next/image";
 import { redirect } from "next/navigation";

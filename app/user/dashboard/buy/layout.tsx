@@ -1,5 +1,5 @@
 import { API_URLS, ROUTES } from "@/constants/config";
-import { sendApiRequestV2 } from "@/lib/requestHelper";
+import { sendApiRequestV2 } from "@/src/lib/requestHelper";
 import { GetUserInfoResponse } from "@/types/api/user";
 import { User } from "@/types/user";
 import Image from "next/image";

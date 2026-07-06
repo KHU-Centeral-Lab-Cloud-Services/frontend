@@ -7,13 +7,13 @@ import persian from 'react-date-object/calendars/persian';
 import persian_en from 'react-date-object/locales/persian_en';
 import moment from 'jalali-moment';
 import { useFormContext } from 'react-hook-form';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/lib/utils';
 import { InputPropsBase } from '../input';
 
 export interface DatePickerInputProps
   extends InputPropsBase,
-    Omit<CalendarProps, 'onChange'>,
-    Omit<DatePickerProps, 'onChange' | 'name'> {
+  Omit<CalendarProps, 'onChange'>,
+  Omit<DatePickerProps, 'onChange' | 'name'> {
   defaultValue: Date;
 }
 

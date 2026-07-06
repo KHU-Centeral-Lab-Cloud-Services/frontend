@@ -1,6 +1,6 @@
 import dynamic from 'next/dynamic';
 import 'react-quill/dist/quill.snow.css';
-import { cn } from '@/lib/utils';
+import { cn } from '@/src/lib/utils';
 import { InputPropsBase } from '../input';
 import { ReactQuillProps } from 'react-quill';
 import { useFormContext } from 'react-hook-form';
@@ -31,7 +31,7 @@ const formats = [
 
 export interface RichTextEditorProps
   extends InputPropsBase,
-    Omit<ReactQuillProps, 'onChange' | 'name' | 'value'> {}
+  Omit<ReactQuillProps, 'onChange' | 'name' | 'value'> { }
 
 export default function RichTextEditor({
   name,

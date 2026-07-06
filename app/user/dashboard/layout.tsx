@@ -4,7 +4,7 @@ import { Button } from "@/components/common/button";
 import { Icon } from "@/components/common/icon";
 import { ROUTES } from "@/constants/config";
 import { USER_DASHBOARD } from "@/constants/ui";
-import { useAuth } from "@/lib/auth/AuthContext";
+import { useAuth } from "@/src/lib/auth/AuthContext";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

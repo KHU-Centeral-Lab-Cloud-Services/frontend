@@ -1,6 +1,6 @@
 import { API_URLS } from "@/constants/config";
-import { getAuthCookieForHeader } from "@/lib/auth/token";
-import { sendApiRequest } from "@/lib/requestHelper";
+import { getAuthCookieForHeader } from "@/src/lib/auth/token";
+import { sendApiRequest } from "@/src/lib/requestHelper";
 import { PasswordSignInRequest, SignInResponse } from "@/types/api/auth";
 
 export async function POST(req: Request) {
@@ -28,6 +28,6 @@ export async function POST(req: Request) {
           "Set-Cookie": getAuthCookieForHeader(token),
         },
       });
-    }
+    },
   );
 }
