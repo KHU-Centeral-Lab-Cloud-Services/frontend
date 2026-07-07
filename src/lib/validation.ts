@@ -7,6 +7,40 @@ export const passwordValidator = yup
   .min(AUTH_CONFIG.PASSWORD.MIN_LENGTH, ERROR_MESSAGES.PASSWORD_MIN_LENGTH)
   .required(ERROR_MESSAGES.PASSWORD_REQUIRED);
 
+// Sign-up password: mirrors the backend's IsStrongPassword rule
+// (upper, lower, number, symbol) so we don't pass validation locally then 400.
+export const strongPasswordValidator = yup
+  .string()
+  .min(AUTH_CONFIG.PASSWORD.MIN_LENGTH, ERROR_MESSAGES.PASSWORD_MIN_LENGTH)
+  .matches(
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/,
+    ERROR_MESSAGES.PASSWORD_WEAK
+  )
+  .required(ERROR_MESSAGES.PASSWORD_REQUIRED);
+
+// Whole "نام و نام خانوادگی" field (design collects name as one input).
+export const fullNameValidator = yup
+  .string()
+  .trim()
+  .min(3, ERROR_MESSAGES.FULL_NAME_SHORT)
+  .required(ERROR_MESSAGES.FULL_NAME_SHORT);
+
+export const customerTypeValidator = yup
+  .string()
+  .oneOf(
+    ["faculty", "student", "individual", "legal"],
+    ERROR_MESSAGES.CUSTOMER_TYPE_REQUIRED
+  )
+  .required(ERROR_MESSAGES.CUSTOMER_TYPE_REQUIRED);
+
+// شناسه هیات علمی / شماره دانشجویی — only required for خوارزمی faculty/students.
+// (Kept as a standalone required validator; the sign-up page mounts this field
+// conditionally, so it only participates in the schema when relevant.)
+export const facultyOrStudentIdValidator = yup
+  .string()
+  .min(4, ERROR_MESSAGES.UNI_ID_INVALID)
+  .required(ERROR_MESSAGES.UNI_ID_REQUIRED);
+
 export const passwordRepeatValidator = yup
   .string()
   .oneOf([yup.ref("password")], ERROR_MESSAGES.PASSWORD_REPEAT_INVALID)
@@ -20,13 +54,6 @@ export const emailValidator = yup
   .string()
   .email(ERROR_MESSAGES.EMAIL_INVALID)
   .required(ERROR_MESSAGES.EMAIL_REQUIRED);
-
-export const otpValidator = yup
-  .string()
-  .max(AUTH_CONFIG.OTP.LENGTH)
-  .min(AUTH_CONFIG.OTP.LENGTH)
-  .length(AUTH_CONFIG.OTP.LENGTH)
-  .required();
 
 export const captchaValidator = yup
   .string()
@@ -73,3 +100,27 @@ export const uniIdValidation = yup
   .string()
   .min(9, ERROR_MESSAGES.UNI_ID_INVALID)
   .required(ERROR_MESSAGES.UNI_ID_REQUIRED);
+
+// --- Sign-up (National-ID based flow) ---
+
+// Optional mobile number (collected on step 2, may be left empty).
+export const optionalPhoneValidator = yup
+  .string()
+  .notRequired()
+  .test(
+    "optional-phone",
+    ERROR_MESSAGES.PHONE_NUMBER_INVALID,
+    (v) => !v || /^09\d{9}$/.test(v)
+  );
+
+// Iranian company national id (شناسه ملی) — 11 digits.
+export const companyNationalIdValidator = yup
+  .string()
+  .matches(/^\d{11}$/, ERROR_MESSAGES.COMPANY_NATIONAL_ID_INVALID)
+  .required(ERROR_MESSAGES.COMPANY_NATIONAL_ID_REQUIRED);
+
+export const companyNameValidator = yup
+  .string()
+  .trim()
+  .min(2, ERROR_MESSAGES.COMPANY_NAME_REQUIRED)
+  .required(ERROR_MESSAGES.COMPANY_NAME_REQUIRED);
