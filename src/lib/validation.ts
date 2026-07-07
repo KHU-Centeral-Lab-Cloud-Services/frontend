@@ -103,14 +103,21 @@ export const uniIdValidation = yup
 
 // --- Sign-up (National-ID based flow) ---
 
+// Student id — exactly 10 digits.
+export const studentIdValidator = yup
+  .string()
+  .matches(/^\d{10}$/, ERROR_MESSAGES.STUDENT_ID_INVALID)
+  .required(ERROR_MESSAGES.STUDENT_ID_REQUIRED);
+
 // Optional mobile number (collected on step 2, may be left empty).
+// Must start with +98 and be 13 characters total (+98 followed by 10 digits).
 export const optionalPhoneValidator = yup
   .string()
   .notRequired()
   .test(
     "optional-phone",
-    ERROR_MESSAGES.PHONE_NUMBER_INVALID,
-    (v) => !v || /^09\d{9}$/.test(v)
+    ERROR_MESSAGES.PHONE_INTL_INVALID,
+    (v) => !v || /^\+98\d{10}$/.test(v)
   );
 
 // Iranian company national id (شناسه ملی) — 11 digits.

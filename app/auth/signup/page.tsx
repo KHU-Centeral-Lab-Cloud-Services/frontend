@@ -25,6 +25,7 @@ import {
     optionalPhoneValidator,
     passwordRepeatValidator,
     strongPasswordValidator,
+    studentIdValidator,
 } from "@/src/lib/validation";
 import { useRouter } from "next/navigation";
 import { CustomerType } from "@/types/api/user";
@@ -36,7 +37,7 @@ const FIELD: Record<string, FieldMeta> = {
     nationalId: { name: "nationalId", label: SIGNUP_FORM.NATIONAL_ID_LABEL, validation: nationalIdValidator, icon: "id-card" },
     email: { name: "email", label: SIGNUP_FORM.EMAIL_LABEL, validation: emailValidator, icon: "envelope" },
     facultyId: { name: "facultyId", label: SIGNUP_FORM.FACULTY_ID_LABEL, validation: facultyOrStudentIdValidator, icon: "user", note: SIGNUP_FORM.FACULTY_ID_NOTE },
-    studentId: { name: "studentId", label: SIGNUP_FORM.STUDENT_ID_LABEL, validation: facultyOrStudentIdValidator, icon: "user", note: SIGNUP_FORM.STUDENT_ID_NOTE },
+    studentId: { name: "studentId", label: SIGNUP_FORM.STUDENT_ID_LABEL, validation: studentIdValidator, icon: "user", note: SIGNUP_FORM.STUDENT_ID_NOTE },
     companyNationalId: { name: "companyNationalId", label: SIGNUP_FORM.COMPANY_NATIONAL_ID_LABEL, validation: companyNationalIdValidator, icon: "id-card" },
     companyName: { name: "companyName", label: SIGNUP_FORM.COMPANY_NAME_LABEL, validation: companyNameValidator, icon: "buildings" },
     representativeNationalId: { name: "representativeNationalId", label: SIGNUP_FORM.REP_NATIONAL_ID_LABEL, validation: nationalIdValidator, icon: "user" },

@@ -341,6 +341,9 @@ export const ERROR_MESSAGES = {
   NATIONAL_ID_INVALID: "کد ملی اشتباه می باشد",
   UNI_ID_REQUIRED: "وارد کردن شماره دانشجویی / استادی اجباری است",
   UNI_ID_INVALID: "شماره دانشجویی / استادی اشتباه می باشد",
+  STUDENT_ID_REQUIRED: "وارد کردن شماره دانشجویی اجباری است",
+  STUDENT_ID_INVALID: "شماره دانشجویی باید ۱۰ رقم باشد",
+  PHONE_INTL_INVALID: "شماره موبایل باید با +98 شروع شود و ۱۳ رقم باشد",
   FIELD_CANT_BE_EMPTY: "مقدار وارد شده نمیتواند خالی باشد",
 };
 
