@@ -45,7 +45,7 @@ export default function AdminLabPage() {
     };
 
     return (
-        <div className="flex flex-col gap-6 pr-[386px] pl-[139px]">
+        <div className="flex flex-col gap-6 pr-40">
             <div className="relative flex items-center justify-center">
                 <h1 className="text-xl font-bold">{LAB_PAGE.TITLE}</h1>
                 <Button className="absolute left-0 rounded-2xl" icon={<Icon>plus</Icon>} onClick={openModal}>

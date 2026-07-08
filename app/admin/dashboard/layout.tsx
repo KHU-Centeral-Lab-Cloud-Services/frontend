@@ -16,7 +16,7 @@ export default function AdminDashboardLayout({
     };
 
     return (
-        <div className="h-screen overflow-hidden bg-background flex pt-16 pl-[139px] pb-[111px] pr-0 flex-row gap-4">
+        <div className="h-screen overflow-hidden bg-background flex pl-[139px] pb-[111px] pr-0 flex-row">
             {/* سایدبار سمت راست */}
             <AdminSidebar isSidebarOpen={isSidebarOpen} />
 
@@ -27,7 +27,7 @@ export default function AdminDashboardLayout({
                 {/* <AdminHeader toggleSidebar={toggleSidebar} /> */}
                 
                 {/* محتوای صفحات داشبورد */}
-                <main className="flex-grow bg-backgroundDashboard p-6 rounded-lg shadow-sm overflow-y-auto relative">
+                <main className="flex-grow bg-backgroundDashboard rounded-lg shadow-sm overflow-y-auto relative">
                     {/* لایه تاریک برای موبایل وقتی سایدبار باز است */}
                     {isSidebarOpen && (
                         <div 
