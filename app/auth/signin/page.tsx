@@ -39,8 +39,8 @@ export default function SignInPage() {
     return (
         <div className="flex flex-col space-y-2 px-4 pt-4">
             <div className="flex flex-col justify-center items-center gap-4 mb-2">
-                <h2 className="text-4xl font-bold">{SIGNIN_FORM.TITLE}</h2>
-                <h3 className="text-gray-500">{SIGNIN_FORM.DESCRIPTION}</h3>
+                <h2 className="text-[32px] font-bold">{SIGNIN_FORM.TITLE}</h2>
+                <h3 className="text-gray-500 text-sm">{SIGNIN_FORM.DESCRIPTION}</h3>
             </div>
             <Form className='space-y-6' onSubmit={handleSignInSubmit} submitText={SIGNIN_FORM.SUBMIT_BUTTON}>
                 <Input name='nationalId' type='text' label={SIGNIN_FORM.NATIONAL_ID_LABEL} iconNode={<IdCardIcon />} validation={nationalIdValidator} />

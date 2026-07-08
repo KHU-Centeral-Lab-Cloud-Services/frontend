@@ -135,8 +135,8 @@ export default function SignUpPage() {
             {step === 2 ? (
                 <div className="flex flex-col space-y-6 h-full">
                     <div className="flex flex-col justify-center items-center gap-4">
-                        <h2 className="text-4xl font-bold">{SIGNUP_COMPLETE_FORM.TITLE}</h2>
-                        <h3 className="text-gray-500 text-center">{SIGNUP_COMPLETE_FORM.DESCRIPTION}</h3>
+                        <h2 className="text-[32px] font-bold">{SIGNUP_COMPLETE_FORM.TITLE}</h2>
+                        <h3 className="text-gray-500 text-sm text-center">{SIGNUP_COMPLETE_FORM.DESCRIPTION}</h3>
                     </div>
                     <Form className="space-y-6" onSubmit={handleStep2Submit} submitText={SIGNUP_COMPLETE_FORM.SUBMIT}>
                         <Input type="text" name="fullName" label={SIGNUP_COMPLETE_FORM.FULLNAME} validation={fullNameValidator} iconNode={<UserIcon />} placeholder="نام و نام خانوادگی خود را وارد کنید" />
@@ -153,7 +153,7 @@ export default function SignUpPage() {
                 <>
                     <div className="space-y-6">
                         <div className="flex flex-col justify-center items-center gap-4">
-                            <h2 className="text-4xl font-bold">{SIGNUP_FORM.TITLE}</h2>
+                            <h2 className="text-[32px] font-bold">{SIGNUP_FORM.TITLE}</h2>
                         </div>
 
                         <Form onSubmit={handleStep1Submit} className="space-y-5" submitText={SIGNUP_FORM.NEXT_BUTTON} defaultValues={step1Data}>
