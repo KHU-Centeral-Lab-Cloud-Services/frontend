@@ -8,11 +8,14 @@ import { FileInput, FileInputProps } from './inputs/file';
 import DatePickerInput, { DatePickerInputProps } from './inputs/date';
 import { AnySchema } from 'yup';
 import { Icon } from './icon';
+import { EyeIcon, EyeOffIcon } from './icons/authIcons';
 
 export interface InputPropsBase {
   name: string;
   label: string;
   icon?: string;
+  /** Custom leading icon (inline SVG). Takes precedence over `icon` for non-password fields. */
+  iconNode?: React.ReactNode;
   validation?: AnySchema;
   errormessage?: string;
   noErrorMessage?: boolean;
@@ -45,13 +48,14 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     className,
     label,
     icon,
+    iconNode,
     noErrorMessage,
     errormessage,
     disabled = false,
     ...rest
   } = props;
   const [computedType, setComputedType] = useState(type);
-  const [computedIcon, setComputedIcon] = useState(icon);
+  const computedIcon = icon;
 
   const {
     register,
@@ -123,14 +127,14 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
   }
 
   const isPassword = type === "password";
+  const passwordRevealed = computedType === "text";
 
   // Click the eye icon to toggle password visibility (reveal/hide).
-  const handleIconClick = () => {
-    if (!isPassword) return;
-    const revealing = computedType === "password";
-    setComputedType(revealing ? "text" : "password");
-    setComputedIcon(revealing ? "show" : icon);
+  const handlePasswordToggle = () => {
+    setComputedType(passwordRevealed ? "password" : "text");
   };
+
+  const iconPositionClasses = `${backgroundColorToUse} absolute left-2 top-0 translate-y-1/3 text-[#222222]`;
 
   const shouldShowErrorMessage = !disabled && !noErrorMessage;
 
@@ -146,14 +150,24 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
 
         {inputJSX}
 
-        {
+        {isPassword ? (
+          <span
+            className={`${iconPositionClasses} cursor-pointer select-none`}
+            onClick={handlePasswordToggle}
+            role="button"
+            aria-label="toggle password visibility"
+          >
+            {passwordRevealed ? <EyeIcon /> : <EyeOffIcon />}
+          </span>
+        ) : iconNode ? (
+          <span className={iconPositionClasses}>{iconNode}</span>
+        ) : (
           computedIcon && <Icon
-            className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl ${isPassword ? "cursor-pointer select-none" : ""}`}
-            onClick={handleIconClick}
+            className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl`}
           >
             {computedIcon}
           </Icon>
-        }
+        )}
       </div>
 
       {(shouldShowErrorMessage) && (errormessage || errors[name]) && (

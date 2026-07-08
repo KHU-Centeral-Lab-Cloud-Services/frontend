@@ -3,6 +3,7 @@
 import { Button } from "@/components/common/button";
 import Form from "@/components/common/form";
 import { Input } from "@/components/common/input";
+import { IdCardIcon } from "@/components/common/icons/authIcons";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { SIGNIN_FORM, TOAST_MESSAGES } from "@/constants/ui";
 import { nationalIdValidator, passwordValidator } from "@/src/lib/validation";
@@ -42,8 +43,8 @@ export default function SignInPage() {
                 <h3 className="text-gray-500">{SIGNIN_FORM.DESCRIPTION}</h3>
             </div>
             <Form className='space-y-6' onSubmit={handleSignInSubmit} submitText={SIGNIN_FORM.SUBMIT_BUTTON}>
-                <Input name='nationalId' type='text' label={SIGNIN_FORM.NATIONAL_ID_LABEL} icon="id-card" validation={nationalIdValidator} />
-                <Input name='password' type='password' label={SIGNIN_FORM.PASSWORD_LABEL} icon="hide" validation={passwordValidator} />
+                <Input name='nationalId' type='text' label={SIGNIN_FORM.NATIONAL_ID_LABEL} iconNode={<IdCardIcon />} validation={nationalIdValidator} />
+                <Input name='password' type='password' label={SIGNIN_FORM.PASSWORD_LABEL} validation={passwordValidator} />
                 <div className="w-full flex justify-between items-center">
                     <Button className='m-0 -translate-y-1' type='button' variant="link">{SIGNIN_FORM.FORGOT_PASSWORD_LINK_TEXT}</Button>
                     <div className="px-2 flex flex-row gap-2"><Input name="remember" label="" type="checkbox"></Input><span className="text-nowrap">{SIGNIN_FORM.REMEMBER_ME_TEXT}</span></div>

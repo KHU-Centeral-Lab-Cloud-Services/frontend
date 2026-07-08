@@ -224,6 +224,7 @@ export const SIGNUP_COMPLETE_FORM = {
   DESCRIPTION: "اطلاعات اولیه را پر کنید تا به حساب خود وارد شوید.",
   FIRST_NAME: "نام",
   LAST_NAME: "نام خانوادگی",
+  EMAIL: "ایمیل",
   PHONE_OPTIONAL: "شماره موبایل (اختیاری)",
   BACK_BUTTON: "بازگشت به مرحله قبل",
   FULLNAME: "نام و نام خانوادگی",

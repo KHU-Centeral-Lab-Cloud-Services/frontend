@@ -3,10 +3,11 @@
 import Form from "@/components/common/form";
 import { Input } from "@/components/common/input";
 import { RadioGroup } from "@/components/common/inputs/radioGroup";
+import { BuildingIcon, EmailIcon, IdCardIcon, PhoneIcon, UserIcon } from "@/components/common/icons/authIcons";
 import { SIGNUP_COMPLETE_FORM, SIGNUP_FORM, TOAST_MESSAGES } from "@/constants/ui";
 import { useToast } from "@/components/common/toast";
 import { useAuth } from "@/src/lib/auth/AuthContext";
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import { FieldValues } from "react-hook-form";
 import { AnySchema } from "yup";
 import { sendApiRequest } from "@/src/lib/requestHelper";
@@ -29,26 +30,41 @@ import {
 import { useRouter } from "next/navigation";
 import { CustomerType } from "@/types/api/user";
 
-type FieldMeta = { name: string; label: string; validation: AnySchema; icon?: string; note?: string };
+type FieldMeta = { name: string; label: string; validation: AnySchema; iconNode?: ReactNode; note?: string };
 
-// Step-1 identifier fields, keyed by field id.
 const FIELD: Record<string, FieldMeta> = {
-    nationalId: { name: "nationalId", label: SIGNUP_FORM.NATIONAL_ID_LABEL, validation: nationalIdValidator, icon: "id-card" },
-    email: { name: "email", label: SIGNUP_FORM.EMAIL_LABEL, validation: emailValidator, icon: "envelope" },
-    facultyId: { name: "facultyId", label: SIGNUP_FORM.FACULTY_ID_LABEL, validation: facultyOrStudentIdValidator, icon: "user", note: SIGNUP_FORM.FACULTY_ID_NOTE },
-    studentId: { name: "studentId", label: SIGNUP_FORM.STUDENT_ID_LABEL, validation: studentIdValidator, icon: "user", note: SIGNUP_FORM.STUDENT_ID_NOTE },
-    companyNationalId: { name: "companyNationalId", label: SIGNUP_FORM.COMPANY_NATIONAL_ID_LABEL, validation: companyNationalIdValidator, icon: "id-card" },
-    companyName: { name: "companyName", label: SIGNUP_FORM.COMPANY_NAME_LABEL, validation: companyNameValidator, icon: "buildings" },
-    representativeNationalId: { name: "representativeNationalId", label: SIGNUP_FORM.REP_NATIONAL_ID_LABEL, validation: nationalIdValidator, icon: "user" },
+    nationalId: { name: "nationalId", label: SIGNUP_FORM.NATIONAL_ID_LABEL, validation: nationalIdValidator, iconNode: <IdCardIcon /> },
+    companyNationalId: { name: "companyNationalId", label: SIGNUP_FORM.COMPANY_NATIONAL_ID_LABEL, validation: companyNationalIdValidator, iconNode: <IdCardIcon /> },
+    facultyId: { name: "facultyId", label: SIGNUP_FORM.FACULTY_ID_LABEL, validation: facultyOrStudentIdValidator, note: SIGNUP_FORM.FACULTY_ID_NOTE },
+    studentId: { name: "studentId", label: SIGNUP_FORM.STUDENT_ID_LABEL, validation: studentIdValidator, note: SIGNUP_FORM.STUDENT_ID_NOTE },
+    companyName: { name: "companyName", label: SIGNUP_FORM.COMPANY_NAME_LABEL, validation: companyNameValidator, iconNode: <BuildingIcon /> },
+    representativeNationalId: { name: "representativeNationalId", label: SIGNUP_FORM.REP_NATIONAL_ID_LABEL, validation: nationalIdValidator, iconNode: <IdCardIcon /> },
 };
 
-// Which step-1 fields each customer type requires (per the project brief).
-const STEP1_FIELDS: Record<string, string[]> = {
-    [CustomerType.FACULTY]: ["nationalId", "email", "facultyId"],
-    [CustomerType.STUDENT]: ["nationalId", "email", "studentId"],
-    [CustomerType.INDIVIDUAL]: ["nationalId", "email"],
-    [CustomerType.LEGAL]: ["companyNationalId", "companyName", "representativeNationalId", "email"],
+// Step 1: the top "primary id" field per type, and the dynamic fields shown below the role radios.
+const PRIMARY_ID_FIELD: Record<string, string> = {
+    [CustomerType.FACULTY]: "nationalId",
+    [CustomerType.STUDENT]: "nationalId",
+    [CustomerType.INDIVIDUAL]: "nationalId",
+    [CustomerType.LEGAL]: "companyNationalId",
 };
+
+const DYNAMIC_FIELDS: Record<string, string[]> = {
+    [CustomerType.FACULTY]: ["facultyId"],
+    [CustomerType.STUDENT]: ["studentId"],
+    [CustomerType.INDIVIDUAL]: [],
+    [CustomerType.LEGAL]: ["companyName", "representativeNationalId"],
+};
+
+function renderField(key: string) {
+    const f = FIELD[key];
+    return (
+        <div key={f.name} className="space-y-1">
+            <Input name={f.name} type="text" label={f.label} iconNode={f.iconNode} validation={f.validation} noErrorMessage={Boolean(f.note)} />
+            {f.note && <p className="text-destructive text-[10px] font-semibold leading-5 px-1 text-center">{f.note}</p>}
+        </div>
+    );
+}
 
 export default function SignUpPage() {
     const { login } = useAuth();
@@ -56,7 +72,7 @@ export default function SignUpPage() {
     const router = useRouter();
 
     const [step, setStep] = useState<1 | 2>(1);
-    // Default-select a type so the page isn't empty on open (individual = fewest fields).
+    // Default-select a type so the page isn't empty on open.
     const [customerType, setCustomerType] = useState<string>(CustomerType.INDIVIDUAL);
     const [step1Data, setStep1Data] = useState<FieldValues>({ userType: CustomerType.INDIVIDUAL });
 
@@ -76,7 +92,7 @@ export default function SignUpPage() {
 
         const base: SignUpRequest = {
             customerType,
-            email: step1Data.email,
+            email: s2.email, // collected on step 2
             firstName,
             lastName,
             password: s2.password,
@@ -96,7 +112,7 @@ export default function SignUpPage() {
         return withNationalId;
     };
 
-    // Step 2 — collect name + password and register.
+    // Step 2 — collect name + email + password and register.
     const handleStep2Submit = async (data: FieldValues) => {
         await sendApiRequest<SignUpRequest, SignInResponse>(
             {
@@ -123,10 +139,11 @@ export default function SignUpPage() {
                         <h3 className="text-gray-500 text-center">{SIGNUP_COMPLETE_FORM.DESCRIPTION}</h3>
                     </div>
                     <Form className="space-y-6" onSubmit={handleStep2Submit} submitText={SIGNUP_COMPLETE_FORM.SUBMIT}>
-                        <Input type="text" name="fullName" label={SIGNUP_COMPLETE_FORM.FULLNAME} validation={fullNameValidator} icon="user" placeholder="نام و نام خانوادگی خود را وارد کنید" />
-                        <Input type="password" name="password" label={SIGNUP_COMPLETE_FORM.PASSWORD} validation={strongPasswordValidator} icon="hide" />
-                        <Input type="password" name="confirmPassword" label={SIGNUP_COMPLETE_FORM.CONFIRM_PASSWORD} validation={passwordRepeatValidator} icon="hide" />
-                        <Input type="text" name="phoneNumber" label={SIGNUP_COMPLETE_FORM.PHONE_OPTIONAL} validation={optionalPhoneValidator} icon="phone" />
+                        <Input type="text" name="fullName" label={SIGNUP_COMPLETE_FORM.FULLNAME} validation={fullNameValidator} iconNode={<UserIcon />} placeholder="نام و نام خانوادگی خود را وارد کنید" />
+                        <Input type="text" name="email" label={SIGNUP_COMPLETE_FORM.EMAIL} validation={emailValidator} iconNode={<EmailIcon />} placeholder="ایمیل خود را وارد کنید" />
+                        <Input type="password" name="password" label={SIGNUP_COMPLETE_FORM.PASSWORD} validation={strongPasswordValidator} />
+                        <Input type="password" name="confirmPassword" label={SIGNUP_COMPLETE_FORM.CONFIRM_PASSWORD} validation={passwordRepeatValidator} />
+                        <Input type="text" name="phoneNumber" label={SIGNUP_COMPLETE_FORM.PHONE_OPTIONAL} validation={optionalPhoneValidator} iconNode={<PhoneIcon />} />
                     </Form>
                     <Button type="button" variant="link" className="m-0 p-0" onClick={() => setStep(1)}>
                         {SIGNUP_COMPLETE_FORM.BACK_BUTTON}
@@ -140,6 +157,8 @@ export default function SignUpPage() {
                         </div>
 
                         <Form onSubmit={handleStep1Submit} className="space-y-5" submitText={SIGNUP_FORM.NEXT_BUTTON} defaultValues={step1Data}>
+                            {renderField(PRIMARY_ID_FIELD[customerType])}
+
                             <RadioGroup
                                 name="userType"
                                 options={SIGNUP_FORM.USER_TYPE_OPTIONS}
@@ -147,25 +166,7 @@ export default function SignUpPage() {
                                 onValueChange={setCustomerType}
                             />
 
-                            {customerType &&
-                                STEP1_FIELDS[customerType]?.map((key) => {
-                                    const f = FIELD[key];
-                                    return (
-                                        <div key={f.name} className="space-y-1">
-                                            <Input
-                                                name={f.name}
-                                                type="text"
-                                                label={f.label}
-                                                icon={f.icon}
-                                                validation={f.validation}
-                                                noErrorMessage={Boolean(f.note)}
-                                            />
-                                            {f.note && (
-                                                <p className="text-destructive text-[10px] font-semibold leading-5 px-1 text-center">{f.note}</p>
-                                            )}
-                                        </div>
-                                    );
-                                })}
+                            {DYNAMIC_FIELDS[customerType]?.map((key) => renderField(key))}
                         </Form>
                     </div>
 
