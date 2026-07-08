@@ -157,7 +157,7 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
       </div>
 
       {(shouldShowErrorMessage) && (errormessage || errors[name]) && (
-        <div className="text-destructive pt-1 pr-1 text-sm font-normal leading-5">
+        <div className="text-destructive pt-1 pr-1 text-[10px] font-semibold leading-5">
           {errormessage ||
             (errors[name] instanceof Array && errors[name][0].message) ||
             (errors[name] && <p>{errors[name].message as string}</p>)}

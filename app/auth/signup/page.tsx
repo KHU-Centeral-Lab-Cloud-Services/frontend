@@ -19,8 +19,7 @@ import {
     customerTypeValidator,
     emailValidator,
     facultyOrStudentIdValidator,
-    firstNameValidator,
-    lastNameValidator,
+    fullNameValidator,
     nationalIdValidator,
     optionalPhoneValidator,
     passwordRepeatValidator,
@@ -70,11 +69,16 @@ export default function SignUpPage() {
     };
 
     const buildPayload = (s2: FieldValues): SignUpRequest => {
+        // Design uses a single "نام و نام خانوادگی" field — split into first/last.
+        const parts = String(s2.fullName ?? "").trim().split(/\s+/);
+        const firstName = parts[0] ?? "";
+        const lastName = parts.length > 1 ? parts.slice(1).join(" ") : parts[0] ?? "";
+
         const base: SignUpRequest = {
             customerType,
             email: step1Data.email,
-            firstName: s2.firstName,
-            lastName: s2.lastName,
+            firstName,
+            lastName,
             password: s2.password,
             phoneNumber: s2.phoneNumber || undefined,
         };
@@ -119,8 +123,7 @@ export default function SignUpPage() {
                         <h3 className="text-gray-500 text-center">{SIGNUP_COMPLETE_FORM.DESCRIPTION}</h3>
                     </div>
                     <Form className="space-y-6" onSubmit={handleStep2Submit} submitText={SIGNUP_COMPLETE_FORM.SUBMIT}>
-                        <Input type="text" name="firstName" label={SIGNUP_COMPLETE_FORM.FIRST_NAME} validation={firstNameValidator} icon="user" />
-                        <Input type="text" name="lastName" label={SIGNUP_COMPLETE_FORM.LAST_NAME} validation={lastNameValidator} icon="user" />
+                        <Input type="text" name="fullName" label={SIGNUP_COMPLETE_FORM.FULLNAME} validation={fullNameValidator} icon="user" placeholder="نام و نام خانوادگی خود را وارد کنید" />
                         <Input type="password" name="password" label={SIGNUP_COMPLETE_FORM.PASSWORD} validation={strongPasswordValidator} icon="hide" />
                         <Input type="password" name="confirmPassword" label={SIGNUP_COMPLETE_FORM.CONFIRM_PASSWORD} validation={passwordRepeatValidator} icon="hide" />
                         <Input type="text" name="phoneNumber" label={SIGNUP_COMPLETE_FORM.PHONE_OPTIONAL} validation={optionalPhoneValidator} icon="phone" />
@@ -158,7 +161,7 @@ export default function SignUpPage() {
                                                 noErrorMessage={Boolean(f.note)}
                                             />
                                             {f.note && (
-                                                <p className="text-destructive text-xs leading-5 px-1 text-center font-medium">{f.note}</p>
+                                                <p className="text-destructive text-[10px] font-semibold leading-5 px-1 text-center">{f.note}</p>
                                             )}
                                         </div>
                                     );
