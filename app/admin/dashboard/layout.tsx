@@ -16,7 +16,7 @@ export default function AdminDashboardLayout({
     };
 
     return (
-        <div className="h-screen overflow-hidden bg-background flex p-4 flex-row gap-4">
+        <div className="h-screen overflow-hidden bg-background flex p-4 pr-0 flex-row gap-4">
             {/* سایدبار سمت راست */}
             <AdminSidebar isSidebarOpen={isSidebarOpen} />
 
