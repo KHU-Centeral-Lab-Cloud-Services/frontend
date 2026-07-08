@@ -6,6 +6,10 @@ export default function AdminLayout({
     children: React.ReactNode;
 }) {
     return (
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+            <main className="pt-16 pb-[111px] w-full">
+            {children}
+            </main>
+        </AuthProvider>
     )
 }

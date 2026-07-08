@@ -8,11 +8,13 @@ import { FileInput, FileInputProps } from './inputs/file';
 import DatePickerInput, { DatePickerInputProps } from './inputs/date';
 import { AnySchema } from 'yup';
 import { Icon } from './icon';
+import Image, { StaticImageData } from 'next/image';
 
 export interface InputPropsBase {
   name: string;
   label: string;
   icon?: string;
+  iconSrc?: StaticImageData | string;
   validation?: AnySchema;
   errormessage?: string;
   noErrorMessage?: boolean;
@@ -45,6 +47,7 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     className,
     label,
     icon,
+    iconSrc,
     noErrorMessage,
     errormessage,
     disabled = false,
@@ -146,13 +149,21 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
         {inputJSX}
 
         {
-          computedIcon && <Icon
-            className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl`}
-            onMouseDown={handleOnIconMouseDownHandler}
-            onMouseUp={handleOnIconMouseUpHandler}
-          >
-            {computedIcon}
-          </Icon>
+          iconSrc ? (
+            <Image
+              src={iconSrc}
+              alt=""
+              className={`${backgroundColorToUse} absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none`}
+            />
+          ) : (
+            computedIcon && <Icon
+              className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl`}
+              onMouseDown={handleOnIconMouseDownHandler}
+              onMouseUp={handleOnIconMouseUpHandler}
+            >
+              {computedIcon}
+            </Icon>
+          )
         }
       </div>
 
