@@ -46,9 +46,10 @@ export default {
           "02": "rgba(var(--sky-02))",
           "06": "rgba(var(--sky-06))",
           "08": "rgba(var(--sky-08))",
+          "09": "rgba(var(--sky-09))",
           "10": "rgba(var(--sky-10))",
           "11": "rgba(var(--sky-11))",
-        },
+},
         ocean: {
           "08": "rgba(var(--ocean-08))",
           "09": "rgba(var(--ocean-09))",

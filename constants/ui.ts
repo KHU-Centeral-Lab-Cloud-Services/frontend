@@ -251,9 +251,16 @@ export const USER_DASHBOARD = {
 
 export const ADMIN_DASHBOARD = {
   ROOT_LINK_TEXT: "داشبورد",
+  CUSTOMERS: "مدیریت مشتریان",
+  SERVICES: "مدیریت خدمات",
+  REQUESTS: "مدیریت درخواست ها",
+  STAFF: "مدیریت کارکنان",
+  LABS: "مدیریت آزمایشگاه ها",
   ALL_VPS: "سرورها",
-  CREATE_VPS: "اضافه کردن سرور",
+  CREATE_VPS: "افزودن سرور",
+  NOTIFICATIONS: "اعلان ها",
   LOGOUT: "خروج",
+  MANAGER_ROLE_TEXT: "مدیر",
 };
 
 export const PLANS = {
