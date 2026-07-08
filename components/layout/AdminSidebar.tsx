@@ -18,13 +18,27 @@ type MenuItem = {
 };
 
 const MENU_ITEMS: MenuItem[] = [
-    { href: ROUTES.ADMIN_DASHBOARD.CUSTOMERS, label: ADMIN_DASHBOARD.CUSTOMERS, icon: "user" },
-    { href: ROUTES.ADMIN_DASHBOARD.SERVICES, label: ADMIN_DASHBOARD.SERVICES, icon: "atom" },
-    { href: ROUTES.ADMIN_DASHBOARD.REQUESTS, label: ADMIN_DASHBOARD.REQUESTS, icon: "notepad" },
-    { href: ROUTES.ADMIN_DASHBOARD.STAFF, label: ADMIN_DASHBOARD.STAFF, icon: "user", solid: true },
-    { href: ROUTES.ADMIN_DASHBOARD.LABS, label: ADMIN_DASHBOARD.LABS, icon: "cog" },
-    { href: ROUTES.ADMIN_DASHBOARD.CREATE_VPS, label: ADMIN_DASHBOARD.CREATE_VPS, icon: "server" },
-    { href: ROUTES.ADMIN_DASHBOARD.NOTIFICATIONS, label: ADMIN_DASHBOARD.NOTIFICATIONS, icon: "chat" },
+    { href: ROUTES.ADMIN_DASHBOARD.CUSTOMERS,
+      label: ADMIN_DASHBOARD.CUSTOMERS,
+      icon: "/icons/server/User_light.svg" },
+    { href: ROUTES.ADMIN_DASHBOARD.SERVICES,
+      label: ADMIN_DASHBOARD.SERVICES,
+      icon: "/icons/server/Atom_light.svg" },
+    { href: ROUTES.ADMIN_DASHBOARD.REQUESTS,
+      label: ADMIN_DASHBOARD.REQUESTS,
+      icon: "/icons/server/notebook_light.svg" },
+    { href: ROUTES.ADMIN_DASHBOARD.STAFF,
+      label: ADMIN_DASHBOARD.STAFF,
+      icon: "/icons/server/User_alt_duotone.svg" },
+    { href: ROUTES.ADMIN_DASHBOARD.LABS,
+      label: ADMIN_DASHBOARD.LABS, 
+      icon: "/icons/server/Chemistry _light.svg" },
+    { href: ROUTES.ADMIN_DASHBOARD.CREATE_VPS,
+      label: ADMIN_DASHBOARD.CREATE_VPS, 
+      icon: "/icons/server/Server_light.svg" },
+    { href: ROUTES.ADMIN_DASHBOARD.NOTIFICATIONS,
+      label: ADMIN_DASHBOARD.NOTIFICATIONS,
+      icon: "/icons/server/Chat.svg" },
 ];
 
 export default function AdminSidebar({ isSidebarOpen }: { isSidebarOpen: boolean }) {
@@ -40,7 +54,7 @@ export default function AdminSidebar({ isSidebarOpen }: { isSidebarOpen: boolean
     return (
         <aside
             className={`${isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
-                 } fixed top-0 right-0 z-40 w-56 bg-backgroundDashboard shadow-e2 flex flex-col p-4 mt-3 lg:static lg:translate-x-0 lg:w-[220px] lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
+                 } fixed top-0 right-0 z-40 w-56 bg-backgroundDashboard shadow-e2 flex flex-col p-4 mt-3 lg:static lg:translate-x-0 lg:w-[240px] lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
         >
             <Link href={ROUTES.ADMIN_DASHBOARD.ROOT} className="flex justify-center mb-8">
                 <Image src={logo} alt="لوگوی خوارزمی" height={90} className="h-[90px] w-auto" />
@@ -67,7 +81,7 @@ export default function AdminSidebar({ isSidebarOpen }: { isSidebarOpen: boolean
                                         : "text-black hover:bg-sky-09 hover:text-white"
                                 )}
                             >
-                                <Icon>{item.icon}</Icon>
+                                <Image src={item.icon} alt={item.label} width={20} height={10}/>
                                 <span>{item.label}</span>
                             </div>
                         </Link>
