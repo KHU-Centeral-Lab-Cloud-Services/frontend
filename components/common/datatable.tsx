@@ -2,10 +2,15 @@
 
 import React, { ReactNode, useState } from "react";
 import { convertToPersianNumbers } from "@/src/lib/utils";
+import  iconThinBack from "@/public/icons/dashboard/icon-Thin-Back.svg";
+import Image from "next/image";
 
 export interface Column {
     key: string;
     label: string;
+    align?: "left" | "center" | "right";
+    width?: string;
+    filterable?: "search" | "filter" | "date";
 }
 
 export interface DataItem {
@@ -23,6 +28,22 @@ interface DataTableProps {
     pagination?: boolean;
     pageSize?: number;
 }
+
+const getAlignClass = (align?: Column["align"]) => {
+    switch (align) {
+        case "left":
+            return "text-left";
+        case "center":
+            return "text-center";
+        case "right":
+            return "text-right";
+        default:
+            return "";
+    }
+};
+
+const getColumnStyle = (col: Column): React.CSSProperties | undefined =>
+    col.width ? { width: col.width } : undefined;
 
 export default function DataTable({
     data,
@@ -87,7 +108,7 @@ export default function DataTable({
 
     return (
         <div className="w-full flex flex-col gap-4">
-            <div className="w-full overflow-x-auto rounded-lg border border-gray-100">
+            <div className="w-full overflow-x-auto rounded-[10px] border border-gray-100">
                 <table className="w-full border-collapse text-right text-sm">
                     <thead className="bg-[#0b3c75] text-white">
                         <tr>
@@ -103,9 +124,13 @@ export default function DataTable({
                                     )}
                                 </th>
                             )}
-                            <th className="p-4 w-12 text-center font-semibold">ردیف</th>
+                            <th className="p-4 w-12 text-center font-semibold ">ردیف</th>
                             {columns.map((col) => (
-                                <th key={col.key} className="p-4 font-semibold">
+                                <th
+                                    key={col.key}
+                                    className={`p-4 font-semibold ${getAlignClass(col.align)}`}
+                                    style={getColumnStyle(col)}
+                                >
                                     {col.label}
                                 </th>
                             ))}
@@ -135,9 +160,13 @@ export default function DataTable({
                                             />
                                         </td>
                                     )}
-                                    <td className="p-4 font-semibold">{convertToPersianNumbers(overallIndex)}</td>
+                                    <td className="p-4 text-center font-semibold">{convertToPersianNumbers(overallIndex)}</td>
                                     {columns.map((col) => (
-                                        <td key={col.key} className="p-4 align-middle text-gray-700">
+                                        <td
+                                            key={col.key}
+                                            className={`p-4 align-middle text-gray-700 ${getAlignClass(col.align)}`}
+                                            style={getColumnStyle(col)}
+                                        >
                                             {col.key === "index" ? overallIndex : row[col.key]}
                                         </td>
                                     ))}
@@ -150,13 +179,13 @@ export default function DataTable({
 
             {/* --- Render Pagination Footer with Ellipses --- */}
             {pagination && totalPages > 1 && (
-                <div className="flex items-center justify-center gap-1 mt-2" style={{ direction: 'rtl' }}>
+                <div className="flex items-center justify-start gap-1 mt-2" style={{ direction: 'rtl' }}>
                     {/* Next/Chevron Arrow (Points Left in RTL layouts) */}
                     {currentPage > 1 && <button 
                         onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                         className="p-2 text-gray-500 hover:text-[#0b3c75] transition-colors"
                     >
-                        <span className="inline-block transform scale-x-[-1]">⟩</span>
+                       <Image src={iconThinBack} alt="icon-thin-back" className="transform scale-x-[-1]"/>
                     </button>}
                     
                     {/* Render Generated Range */}
@@ -173,10 +202,10 @@ export default function DataTable({
                             <button
                                 key={`page-${page}`}
                                 onClick={() => setCurrentPage(page as number)}
-                                className={`w-8 h-8 rounded-full text-sm font-medium transition-all ${
+                                className={`w-10 h-10 rounded-2xl text-rem font-medium transition-all ${
                                     currentPage === page
-                                        ? "bg-[#0b3c75] text-white"
-                                        : "text-gray-600 hover:bg-gray-100"
+                                        ? "bg-[#0b3c75] text-white rounded-2xl"
+                                        : "text-gray-600 hover:bg-gray-100 rounded-2xl"
                                 }`}
                             >
                                 {convertToPersianNumbers(page as number)}
@@ -189,7 +218,7 @@ export default function DataTable({
                         onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                         className="p-2 text-gray-500 hover:text-[#0b3c75] transition-colors"
                     >
-                        <span className="inline-block">⟩</span>
+                        <Image src={iconThinBack} alt="icon-thin-back" />
                     </button>}
                 </div>
             )}

@@ -4,6 +4,7 @@ import serviceBiology from "@/public/images/landing/service-biology.png";
 import servicePhysics from "@/public/images/landing/service-physics.png";
 import serviceChemistry from "@/public/images/landing/service-chemistry.png";
 import { StaticImageData } from "next/image";
+import { Column } from "@/components/common/datatable";
 
 export const HEADER_STATIC_LINKS: { name: string; href: string }[] = [
   { name: "لیست خدمات", href: ROUTES.SERVICES.BASE },
@@ -323,6 +324,7 @@ export const ERROR_MESSAGES = {
   UNI_ID_REQUIRED: "وارد کردن شماره دانشجویی / استادی اجباری است",
   UNI_ID_INVALID: "شماره دانشجویی / استادی اشتباه می باشد",
   FIELD_CANT_BE_EMPTY: "مقدار وارد شده نمیتواند خالی باشد",
+  LAB_ABBREVIATION_INVALID: "کد اختصاری باید دو حرف انگلیسی بزرگ باشد",
 };
 
 export const TOAST_MESSAGES = {
@@ -369,13 +371,43 @@ export const LAB_PAGE = {
   TITLE: "مدیریت آزمایشگاه ها",
   ADD_BUTTON: "افزودن آزمایشگاه",
   DEACTIVATE_BUTTON: "غیرفعال کردن",
+  MODAL_TITLE: "افزودن آزمایشگاه",
+  MODAL_NAME_LABEL: "نام",
+  MODAL_NAME_PLACEHOLDER: "نام آزمایشگاه را وارد کنید",
+  MODAL_ABBREVIATION_LABEL: "کد اختصاری",
+  MODAL_ABBREVIATION_PLACEHOLDER: "کد اختصاری آزمایشگاه را وارد کنید",
+  MODAL_SUBMIT_BUTTON: "افزودن",
+  MODAL_CANCEL_BUTTON: "انصراف",
 };
 
-export const LAB_PAGE_DATA_TABLE_COLUMNS = [
-  { key: "name", label: "نام آزمایشگاه" },
-  { key: "manager", label: "مسئول" },
-  { key: "createdAt", label: "تاریخ ساخت" },
-  { key: "actions", label: "اقدامات" },
+export const LAB_PAGE_DATA_TABLE_COLUMNS: Column[] = [
+  { 
+    key: "name", 
+    label: "نام آزمایشگاه", 
+    align: "right", 
+    filterable: "search" ,
+    width: "325px",
+  },
+  { 
+    key: "manager", 
+    label: "مسئول", 
+    align: "center", 
+    filterable: "search" ,
+    width: "160px",
+  },
+  { 
+    key: "createdAt", 
+    label: "تاریخ ساخت", 
+    align: "center", 
+    filterable: "date",
+    width: "158px",
+  },
+  { 
+    key: "actions", 
+    label: "اقدامات", 
+    align: "center", 
+    width: "164px",
+  },
 ];
 
 export const LAB_PAGE_MOCK_DATA: {

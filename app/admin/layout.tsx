@@ -1,5 +1,4 @@
 import { AuthProvider } from "@/src/lib/auth/AuthContext";
-import Header from "@/components/layout/Header";
 
 export default function AdminLayout({
     children,
@@ -8,8 +7,9 @@ export default function AdminLayout({
 }) {
     return (
         <AuthProvider>
-            <Header />
+            <main className="pt-16 pb-[111px] w-full">
             {children}
+            </main>
         </AuthProvider>
     )
 }
