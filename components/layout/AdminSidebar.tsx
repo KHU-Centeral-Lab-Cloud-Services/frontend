@@ -40,7 +40,7 @@ export default function AdminSidebar({ isSidebarOpen }: { isSidebarOpen: boolean
     return (
         <aside
             className={`${isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
-                 } fixed top-0 right-0 z-40 w-56 bg-backgroundDashboard shadow-e2 h-fit flex flex-col p-4 mt-3 lg:static lg:translate-x-0 lg:w-[220px] lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
+                 } fixed top-0 right-0 z-40 w-56 bg-backgroundDashboard shadow-e2 flex flex-col p-4 mt-3 lg:static lg:translate-x-0 lg:w-[220px] lg:sticky lg:top-0 transition-transform duration-300 rounded-lg`}
         >
             <Link href={ROUTES.ADMIN_DASHBOARD.ROOT} className="flex justify-center mb-8">
                 <Image src={logo} alt="لوگوی خوارزمی" height={90} className="h-[90px] w-auto" />
