@@ -48,7 +48,7 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
 
   return (
     <div className={cn('w-full', className)}>
-      <div className="flex flex-row-reverse flex-wrap items-center justify-start gap-x-6 gap-y-2">
+      <div className="flex flex-row flex-wrap items-center justify-center gap-x-6 gap-y-2">
         {options.map((option) => (
           <label
             key={option.value}

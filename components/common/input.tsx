@@ -122,17 +122,15 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
       );
   }
 
-  const handleOnIconMouseDownHandler = () => {
-    if (type === "password" && icon) {
-      setComputedIcon("show");
-      setComputedType("text");
-    }
-  }
+  const isPassword = type === "password";
 
-  const handleOnIconMouseUpHandler = () => {
-    setComputedIcon(icon);
-    setComputedType(type);
-  }
+  // Click the eye icon to toggle password visibility (reveal/hide).
+  const handleIconClick = () => {
+    if (!isPassword) return;
+    const revealing = computedType === "password";
+    setComputedType(revealing ? "text" : "password");
+    setComputedIcon(revealing ? "show" : icon);
+  };
 
   const shouldShowErrorMessage = !disabled && !noErrorMessage;
 
@@ -150,9 +148,8 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
 
         {
           computedIcon && <Icon
-            className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl`}
-            onMouseDown={handleOnIconMouseDownHandler}
-            onMouseUp={handleOnIconMouseUpHandler}
+            className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl ${isPassword ? "cursor-pointer select-none" : ""}`}
+            onClick={handleIconClick}
           >
             {computedIcon}
           </Icon>

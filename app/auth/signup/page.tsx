@@ -158,7 +158,7 @@ export default function SignUpPage() {
                                                 noErrorMessage={Boolean(f.note)}
                                             />
                                             {f.note && (
-                                                <p className="text-destructive text-xs leading-5 px-1">{f.note}</p>
+                                                <p className="text-destructive text-xs leading-5 px-1 text-center font-medium">{f.note}</p>
                                             )}
                                         </div>
                                     );
