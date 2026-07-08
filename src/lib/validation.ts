@@ -131,3 +131,14 @@ export const companyNameValidator = yup
   .trim()
   .min(2, ERROR_MESSAGES.COMPANY_NAME_REQUIRED)
   .required(ERROR_MESSAGES.COMPANY_NAME_REQUIRED);
+
+// --- Lab management (from master) ---
+export const labNameValidator = yup
+  .string()
+  .required(ERROR_MESSAGES.FIELD_CANT_BE_EMPTY);
+
+export const labAbbreviationValidator = yup
+  .string()
+  .transform((value) => value?.toUpperCase())
+  .matches(/^[A-Z]{2}$/, ERROR_MESSAGES.LAB_ABBREVIATION_INVALID)
+  .required(ERROR_MESSAGES.FIELD_CANT_BE_EMPTY);

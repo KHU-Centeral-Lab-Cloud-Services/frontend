@@ -25,10 +25,17 @@ export const ROUTES = {
   },
   ADMIN_DASHBOARD: {
     ROOT: "/admin/dashboard",
+    CUSTOMERS: "/admin/dashboard/customers",
+    SERVICES: "/admin/dashboard/services",
+    CREATE_SERVICE: "/admin/dashboard/services/create",
+    REQUESTS: "/admin/dashboard/requests",
+    STAFF: "/admin/dashboard/staff",
+    LABS: "/admin/dashboard/labs",
+    NOTIFICATIONS: "/admin/dashboard/notifications",
     ALL_VPS: "/admin/dashboard/vps",
     CREATE_VPS: "/admin/dashboard/vps/create",
     EDIT_VPS_BASE: "/admin/dashboard/vps/edit/",
-  },
+},
 };
 
 export const AUTH_CONFIG = {

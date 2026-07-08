@@ -50,7 +50,6 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
     }
 
     React.useEffect(() => {
-      console.log("modal is open" + isOpen);
       if (isOpen) {
         // Prevent body scroll when modal is open
         if (!relativeToParent) {

@@ -9,6 +9,7 @@ import DatePickerInput, { DatePickerInputProps } from './inputs/date';
 import { AnySchema } from 'yup';
 import { Icon } from './icon';
 import { EyeIcon, EyeOffIcon } from './icons/authIcons';
+import Image, { StaticImageData } from 'next/image';
 
 export interface InputPropsBase {
   name: string;
@@ -16,6 +17,8 @@ export interface InputPropsBase {
   icon?: string;
   /** Custom leading icon (inline SVG). Takes precedence over `icon` for non-password fields. */
   iconNode?: React.ReactNode;
+  /** Leading icon from an image source (used by other screens from master). */
+  iconSrc?: StaticImageData | string;
   validation?: AnySchema;
   errormessage?: string;
   noErrorMessage?: boolean;
@@ -49,6 +52,7 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     label,
     icon,
     iconNode,
+    iconSrc,
     noErrorMessage,
     errormessage,
     disabled = false,
@@ -161,6 +165,12 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
           </span>
         ) : iconNode ? (
           <span className={iconPositionClasses}>{iconNode}</span>
+        ) : iconSrc ? (
+          <Image
+            src={iconSrc}
+            alt=""
+            className={`${backgroundColorToUse} absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none`}
+          />
         ) : (
           computedIcon && <Icon
             className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl`}
