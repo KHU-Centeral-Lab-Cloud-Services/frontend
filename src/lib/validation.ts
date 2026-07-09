@@ -83,3 +83,8 @@ export const labAbbreviationValidator = yup
   .transform((value) => value?.toUpperCase())
   .matches(/^[A-Z]{2}$/, ERROR_MESSAGES.LAB_ABBREVIATION_INVALID)
   .required(ERROR_MESSAGES.FIELD_CANT_BE_EMPTY);
+
+export const serviceNameValidator = yup.string().required("نام خدمت الزامی است");
+export const serviceLabValidator = yup.string().required("آزمایشگاه الزامی است");
+
+  

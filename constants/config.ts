@@ -75,5 +75,9 @@ export const API_URLS = {
       EDIT_BASE: "/admin/service/",
       DELETE_BASE: "/admin/service/",
     },
+    SERVICES: {
+      GET_ALL: "/services/",
+      CREATE: "/services/",
+},
   },
 };

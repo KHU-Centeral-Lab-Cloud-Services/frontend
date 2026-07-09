@@ -263,6 +263,36 @@ export const ADMIN_DASHBOARD = {
   LOGOUT: "خروج",
   MANAGER_ROLE_TEXT: "مدیر",
 };
+export const SERVICE_PAGE = {
+  TITLE: "مدیریت خدمات",
+  ADD_BUTTON: "افزودن خدمت",
+  ACTIVE_TAB: "فعال",
+  INACTIVE_TAB: "غیرفعال",
+  MANAGE_BUTTON: "مدیریت",
+  MODAL_TITLE: "افزودن خدمت جدید",
+  MODAL_NAME_LABEL: "نام خدمت",
+  MODAL_NAME_PLACEHOLDER: "نام خدمت را وارد کنید",
+  MODAL_LAB_LABEL: "آزمایشگاه",
+  MODAL_LAB_PLACEHOLDER: "نام آزمایشگاه را وارد کنید",
+  MODAL_CANCEL_BUTTON: "انصراف",
+  MODAL_SUBMIT_BUTTON: "ثبت",
+};
+
+export const SERVICE_PAGE_DATA_TABLE_COLUMNS = [
+  { key: "serviceName", label: "نام خدمت" },
+  { key: "lab", label: "آزمایشگاه", filterable: "search" as const },
+  { key: "creator", label: "ایجاد کننده", filterable: "search" as const },
+  { key: "requestCount", label: "تعداد درخواست" },
+  { key: "createdAt", label: "تاریخ ساخت" },
+  { key: "actions", label: "اقدامات" },
+];
+
+//TODO (mock data)
+export const SERVICE_PAGE_MOCK_DATA = [
+  { id: 1, serviceName: "کشت سلولی", labName: "مرکزی", creatorName: "هاشمی", requestCount: 10, time: "۱۴:۲۵", date: "۱۴۰۰/۰۵/۱۰", isActive: true },
+  { id: 2, serviceName: "آنالیز شیمیایی", labName: "شیمی", creatorName: "هاشمی", requestCount: 10, time: "۱۴:۲۵", date: "۱۴۰۰/۰۵/۱۰", isActive: true },
+  { id: 3, serviceName: "میکروسکوپ الکترونی", labName: "فیزیک", creatorName: "هاشمی", requestCount: 10, time: "۱۴:۲۵", date: "۱۴۰۰/۰۵/۱۰", isActive: true },
+];
 
 export const PLANS = {
   TITLE: "نام سرویس",
