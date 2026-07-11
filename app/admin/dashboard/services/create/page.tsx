@@ -22,6 +22,7 @@ export default function CreateServicePage() {
     const router = useRouter();
     const [coverImage, setCoverImage] = useState<File | null>(null);
     const [calculationBasis, setCalculationBasis] = useState(CALCULATION_BASIS_DEFAULT);
+    const [description, setDescription] = useState("");
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.[0]) setCoverImage(e.target.files[0]);
@@ -33,7 +34,7 @@ export default function CreateServicePage() {
         formData.append("name", data.name);
         formData.append("price", data.baseCost);
         formData.append("deviceCode", data.deviceCode);
-        formData.append("description", data.description || "");
+        formData.append("description", description);
         formData.append("calculationBasis", calculationBasis);
         if (coverImage) formData.append("image", coverImage);
 
@@ -52,7 +53,41 @@ export default function CreateServicePage() {
             <h1 className="text-xl font-bold">{SERVICE_CREATE_PAGE.TITLE}</h1>
 
             <div className="flex items-start gap-6">
-                {/* ستون فرم */}
+                {/* ستون ۱ (راست): جزئیات خدمت */}
+                <div className="w-[358px] rounded-xl bg-white shadow-e7 flex flex-col items-center gap-4 p-6 opacity-50 pointer-events-none">
+                    <div className="w-full bg-sky-04 text-sky-08 font-bold rounded-xl py-3 text-center">
+                        {SERVICE_CREATE_PAGE.DETAILS_BANNER}
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 w-full">
+                        {FORM_BUILDER_QUESTION_TYPES.map((item) => (
+                            <div
+                                key={item.label}
+                                className="flex items-center gap-2 bg-white rounded-xl p-2 text-sm"
+                            >
+                                <span
+                                    className="w-6 h-6 rounded-md flex-shrink-0"
+                                    style={{ backgroundColor: item.color }}
+                                />
+                                {item.label}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* ستون ۲ (وسط): آپلود عکس */}
+                <label className="w-[250px] h-[150px] flex items-center justify-center border border-dashed border-sky-09 rounded-xl cursor-pointer bg-white shadow-e7 text-center p-3 flex-shrink-0">
+                    <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
+                    {coverImage ? (
+                        <span className="text-xs text-sky-10">{coverImage.name}</span>
+                    ) : (
+                        <div className="flex flex-col items-center gap-2">
+                            <Icon className="text-2xl text-sky-09">upload</Icon>
+                            <span className="text-[10px] text-sky-10">{SERVICE_CREATE_PAGE.UPLOAD_TEXT}</span>
+                        </div>
+                    )}
+                </label>
+
+                {/* ستون ۳ (چپ): فرم */}
                 <div className="flex flex-col gap-6 w-[555px]">
                     <Form
                         className="flex flex-col gap-6"
@@ -116,9 +151,9 @@ export default function CreateServicePage() {
                         </div>
 
                         <textarea
-                            {...({} as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
                             placeholder={SERVICE_CREATE_PAGE.DESCRIPTION_PLACEHOLDER}
-                            onChange={(e) => (window as unknown as { __description?: string }).__description = e.target.value}
                             className="w-full h-[282px] border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
                         />
 
@@ -127,41 +162,6 @@ export default function CreateServicePage() {
                             {SERVICE_CREATE_PAGE.FORM_BUILDER_NOTICE}
                         </p>
                     </Form>
-                </div>
-
-                {/* ستون آپلود عکس + جزئیات خدمت */}
-                <div className="flex flex-col gap-4">
-                    <label className="w-[250px] h-[150px] flex items-center justify-center border border-dashed border-sky-09 rounded-xl cursor-pointer bg-white shadow-e7 text-center p-3">
-                        <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
-                        {coverImage ? (
-                            <span className="text-xs text-sky-10">{coverImage.name}</span>
-                        ) : (
-                            <div className="flex flex-col items-center gap-2">
-                                <Icon className="text-2xl text-sky-09">upload</Icon>
-                                <span className="text-[10px] text-sky-10">{SERVICE_CREATE_PAGE.UPLOAD_TEXT}</span>
-                            </div>
-                        )}
-                    </label>
-
-                    <div className="w-[358px] rounded-xl bg-white shadow-e7 flex flex-col items-center gap-4 p-6 opacity-50 pointer-events-none">
-                        <div className="w-full bg-sky-04 text-sky-08 font-bold rounded-xl py-3 text-center">
-                            {SERVICE_CREATE_PAGE.DETAILS_BANNER}
-                        </div>
-                        <div className="grid grid-cols-2 gap-3 w-full">
-                            {FORM_BUILDER_QUESTION_TYPES.map((item) => (
-                                <div
-                                    key={item.label}
-                                    className="flex items-center gap-2 bg-white rounded-xl p-2 text-sm"
-                                >
-                                    <span
-                                        className="w-6 h-6 rounded-md flex-shrink-0"
-                                        style={{ backgroundColor: item.color }}
-                                    />
-                                    {item.label}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
