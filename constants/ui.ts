@@ -294,6 +294,41 @@ export const SERVICE_PAGE_MOCK_DATA = [
   { id: 3, serviceName: "میکروسکوپ الکترونی", labName: "فیزیک", creatorName: "هاشمی", requestCount: 10, time: "۱۴:۲۵", date: "۱۴۰۰/۰۵/۱۰", isActive: true },
 ];
 
+export const SERVICE_CREATE_PAGE = {
+  TITLE: "تعریف خدمت",
+  NAME_LABEL: "نام خدمت",
+  NAME_PLACEHOLDER: "نام خدمت را وارد کنید",
+  BASE_COST_LABEL: "هزینه پایه",
+  BASE_COST_PLACEHOLDER: "هزینه پایه را وارد کنید",
+  DEVICE_CODE_LABEL: "کد اختصاری دستگاه",
+  DEVICE_CODE_PLACEHOLDER: "کد اختصاری دستگاه را وارد کنید",
+  DESCRIPTION_LABEL: "توضیحات",
+  DESCRIPTION_PLACEHOLDER: "توضیحات خدمت را وارد کنید",
+  CALCULATION_BASIS_LABEL: "محاسبه بر اساس:",
+  CALCULATION_BASIS_OPTIONS: [
+    { value: "sample", label: "تعداد نمونه" },
+    { value: "day", label: "روز" },
+    { value: "hour", label: "ساعت" },
+    { value: "minute", label: "دقیقه" },
+  ],
+  UPLOAD_TEXT: "برای آپلود کلیک کنید و یا عکس خدمت بارگذاری کنید.",
+  DETAILS_BANNER: "جزئیات خدمت",
+  FORM_BUILDER_NOTICE: "برای اضافه کردن سوالات فرم‌ساز اطلاعات اولیه را ذخیره کنید.",
+  SAVE_BUTTON: "ذخیره جزئیات",
+  CANCEL_BUTTON: "لغو",
+};
+
+export const FORM_BUILDER_QUESTION_TYPES = [
+  { label: "متن بلند", color: "#7F0DF1" },
+  { label: "متن با الگو", color: "#DF2040" },
+  { label: "گروه سوال", color: "#007BFF" },
+  { label: "چند گزینه ای", color: "#40BF6A" },
+  { label: "طیفی", color: "#33B3CC" },
+  { label: "عدد", color: "#F87F06" },
+  { label: "متن بدون پاسخ", color: "#668899" },
+  { label: "آپلود فایل", color: "#808080" },
+];
+
 export const PLANS = {
   TITLE: "نام سرویس",
   RAM: { TEXT: "رم", UNIT: "GB" },

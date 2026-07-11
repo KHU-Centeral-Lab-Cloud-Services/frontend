@@ -86,5 +86,7 @@ export const labAbbreviationValidator = yup
 
 export const serviceNameValidator = yup.string().required("نام خدمت الزامی است");
 export const serviceLabValidator = yup.string().required("آزمایشگاه الزامی است");
+export const baseCostValidator = yup.string().required("هزینه پایه الزامی است");
+export const deviceCodeValidator = yup.string().required("کد اختصاری دستگاه الزامی است");
 
   
