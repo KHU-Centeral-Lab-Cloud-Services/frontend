@@ -305,11 +305,12 @@ export const SERVICE_CREATE_PAGE = {
   DESCRIPTION_LABEL: "توضیحات",
   DESCRIPTION_PLACEHOLDER: "توضیحات خدمت را وارد کنید",
   CALCULATION_BASIS_LABEL: "محاسبه بر اساس:",
-  CALCULATION_BASIS_OPTIONS: [
-    { value: "sample", label: "تعداد نمونه" },
-    { value: "day", label: "روز" },
-    { value: "hour", label: "ساعت" },
+  CALCULATION_BASIS_OPTIONS: [    
     { value: "minute", label: "دقیقه" },
+    { value: "hour", label: "ساعت" },
+    { value: "day", label: "روز" },
+    { value: "sample", label: "تعداد نمونه" },
+    
   ],
   UPLOAD_TEXT: "برای آپلود کلیک کنید و یا عکس خدمت بارگذاری کنید.",
   DETAILS_BANNER: "جزئیات خدمت",
@@ -319,14 +320,14 @@ export const SERVICE_CREATE_PAGE = {
 };
 
 export const FORM_BUILDER_QUESTION_TYPES = [
-  { label: "متن بلند", color: "#7F0DF1" },
-  { label: "متن با الگو", color: "#DF2040" },
-  { label: "گروه سوال", color: "#007BFF" },
+  { label: "متن با الگو", color: "#7F0DF1" },
+  { label:"متن بلند ", color: "#DF2040" },
   { label: "چند گزینه ای", color: "#40BF6A" },
-  { label: "طیفی", color: "#33B3CC" },
+  { label: "گروه سوال", color: "#007BFF" },
   { label: "عدد", color: "#F87F06" },
-  { label: "متن بدون پاسخ", color: "#668899" },
+  { label: "طیفی", color: "#33B3CC" },
   { label: "آپلود فایل", color: "#808080" },
+  { label: "متن بدون پاسخ", color: "#668899" },
 ];
 
 export const PLANS = {
