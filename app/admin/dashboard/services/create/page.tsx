@@ -3,6 +3,7 @@
 import { Button } from "@/components/common/button";
 import { Icon } from "@/components/common/icon";
 import Form from "@/components/common/form";
+import Image from "next/image";
 import { Input } from "@/components/common/input";
 import {
     SERVICE_CREATE_PAGE,
@@ -60,16 +61,10 @@ export default function CreateServicePage() {
                     </div>
                     <div className="grid grid-cols-2 gap-3 w-full">
                         {FORM_BUILDER_QUESTION_TYPES.map((item) => (
-                            <div
-                                key={item.label}
-                                className="flex items-center gap-2 bg-white rounded-xl p-2 text-sm"
-                            >
-                                <span
-                                    className="w-6 h-6 rounded-md flex-shrink-0"
-                                    style={{ backgroundColor: item.color }}
-                                />
-                                {item.label}
-                            </div>
+                            <div key={item.label} className="flex items-center gap-2">
+                                <Image src={item.icon} alt={item.label} width={20} height={20} />
+                                <span>{item.label}</span>
+  </                        div>
                         ))}
                     </div>
                 </div>

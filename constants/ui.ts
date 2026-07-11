@@ -3,6 +3,14 @@ import serviceVps from "@/public/images/landing/service-vps.png";
 import serviceBiology from "@/public/images/landing/service-biology.png";
 import servicePhysics from "@/public/images/landing/service-physics.png";
 import serviceChemistry from "@/public/images/landing/service-chemistry.png";
+import BubbleLight from "@/public/icons/server/create/Bubble_light.svg";
+import Chart from "@/public/icons/server/create/Chart.svg";
+import ChartAlt from "@/public/icons/server/create/Chart_alt.svg";
+import FileDockDuotone from "@/public/icons/server/create/File_dock_duotone.svg";
+import FileDockDuotoneLine from "@/public/icons/server/create/File_dock_duotone_line.svg";
+import FileDuotone from "@/public/icons/server/create/File_duotone.svg";
+import Menu from "@/public/icons/server/create/Menu.svg";
+import darhboard from "@/public/icons/server/create/darhboard.svg";
 import { StaticImageData } from "next/image";
 import { Column } from "@/components/common/datatable";
 
@@ -320,14 +328,14 @@ export const SERVICE_CREATE_PAGE = {
 };
 
 export const FORM_BUILDER_QUESTION_TYPES = [
-  { label: "متن با الگو", color: "#7F0DF1" },
-  { label:"متن بلند ", color: "#DF2040" },
-  { label: "چند گزینه ای", color: "#40BF6A" },
-  { label: "گروه سوال", color: "#007BFF" },
-  { label: "عدد", color: "#F87F06" },
-  { label: "طیفی", color: "#33B3CC" },
-  { label: "آپلود فایل", color: "#808080" },
-  { label: "متن بدون پاسخ", color: "#668899" },
+  { label: "متن با الگو", icon: FileDockDuotone },
+  { label:"متن بلند ", icon: FileDuotone },
+  { label: "چند گزینه ای",icon: BubbleLight  },
+  { label: "گروه سوال",icon: darhboard  },
+  { label: "عدد", icon: Chart  },
+  { label: "طیفی", icon: ChartAlt },
+  { label: "آپلود فایل", icon:FileDockDuotoneLine },
+  { label: "متن بدون پاسخ", icon: Menu },
 ];
 
 export const PLANS = {
