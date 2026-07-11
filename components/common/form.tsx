@@ -18,6 +18,8 @@ import { InputProps } from './input';
 interface FormProps<T extends FieldValues> {
   onSubmit: SubmitHandler<T>;
   submitText?: string;
+  cancelText?: string;
+  onCancel?: () => void;
   triggerOnMount?: unknown;
   customSubmitButton?: ReactElement<ButtonProps> & { children?: Element[] };
   children: ReactNode;
@@ -38,6 +40,8 @@ interface ChildProps {
 function Form({
   onSubmit,
   submitText = 'تایید',
+  cancelText = 'لغو',
+  onCancel,
   triggerOnMount,
   children,
   customSubmitButton,
@@ -69,31 +73,53 @@ function Form({
   const defaultClassNames = 'space-y-4 bg-inherit';
   const classNames = cn(defaultClassNames, className);
 
-  const defaultSubmitButtonClassNames = "w-full text-lg font-medium";
-  const submitButtonClassNames = cn(defaultSubmitButtonClassNames, customSubmitButton ? customSubmitButton.props.className : "");
+  const hasCancelButton = Boolean(onCancel);
+  const defaultSubmitButtonClassNames = hasCancelButton
+    ? "h-8 w-28 text-sm font-medium"
+    : "w-full text-lg font-medium";
+  const submitButtonClassNames = cn(
+    defaultSubmitButtonClassNames,
+    customSubmitButton ? customSubmitButton.props.className : ""
+  );
   const defaultSubmitButtonProps = {
     className: submitButtonClassNames,
-    variant: "default",
-    type: "submit",
-    size: "icon",
+    variant: "default" as const,
+    type: "submit" as const,
+    size: (hasCancelButton ? "default" : "icon") as ButtonProps["size"],
     disabled: !isValid || isSubmitting || customSubmitButton?.props.disabled,
     children: isSubmitting ? <Loading /> : customSubmitButton ?
       (customSubmitButton.props.children instanceof Array ? customSubmitButton.props.children.map((v) => React.cloneElement(v, { key: `fcb-${v.i}-${Math.random().toString()}` })) : customSubmitButton.props.children)
       : submitText
   };
 
+  const submitButton = customSubmitButton ?
+    React.cloneElement(customSubmitButton, { ...customSubmitButton.props, ...defaultSubmitButtonProps as ButtonProps })
+    :
+    (
+      <Button
+        {...defaultSubmitButtonProps as ButtonProps}
+      />
+    );
+
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onSubmit)} className={classNames}>
         {children}
-        {customSubmitButton ?
-          React.cloneElement(customSubmitButton, { ...customSubmitButton.props, ...defaultSubmitButtonProps as ButtonProps })
-          :
-          (
+        {hasCancelButton ? (
+          <div className="flex w-full justify-center gap-4">
             <Button
-              {...defaultSubmitButtonProps as ButtonProps}
-            />
-          )}
+              type="button"
+              variant="secondary"
+              className="h-8 w-28 text-sm font-medium"
+              onClick={onCancel}
+            >
+              {cancelText}
+            </Button>
+            {submitButton}
+          </div>
+        ) : (
+          submitButton
+        )}
       </form>
     </FormProvider>
   );

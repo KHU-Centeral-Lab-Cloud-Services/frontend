@@ -370,14 +370,24 @@ export const MY_VPS_PAGE_DATA_TABLE_COLUMNS = {
 export const LAB_PAGE = {
   TITLE: "مدیریت آزمایشگاه ها",
   ADD_BUTTON: "افزودن آزمایشگاه",
-  DEACTIVATE_BUTTON: "غیرفعال کردن",
+  EDIT_BUTTON: "ویرایش",
+  DELETE_BUTTON: "حذف",
+  DELETE_MODAL_TITLE: "حذف آزمایشگاه",
   MODAL_TITLE: "افزودن آزمایشگاه",
+  MODAL_EDIT_TITLE: "ویرایش آزمایشگاه",
   MODAL_NAME_LABEL: "نام",
   MODAL_NAME_PLACEHOLDER: "نام آزمایشگاه را وارد کنید",
   MODAL_ABBREVIATION_LABEL: "کد اختصاری",
   MODAL_ABBREVIATION_PLACEHOLDER: "کد اختصاری آزمایشگاه را وارد کنید",
   MODAL_SUBMIT_BUTTON: "افزودن",
+  MODAL_EDIT_SUBMIT_BUTTON: "ذخیره",
   MODAL_CANCEL_BUTTON: "انصراف",
+};
+
+export const CONFIRM_MODAL = {
+  DEFAULT_TITLE: "تایید",
+  SUBMIT_BUTTON: "تایید",
+  CANCEL_BUTTON: "انصراف",
 };
 
 export const LAB_PAGE_DATA_TABLE_COLUMNS: Column[] = [

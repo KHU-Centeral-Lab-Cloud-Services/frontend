@@ -3,21 +3,17 @@
 import DataTable from "@/components/common/datatable";
 import { Button } from "@/components/common/button";
 import { Icon } from "@/components/common/icon";
-import Form from "@/components/common/form";
-import { Input } from "@/components/common/input";
-import { useModal } from "@/components/common/modal";
 import { useToast } from "@/components/common/toast";
+import { useConfirmModal } from "@/components/admin/ConfirmModal";
+import { useLabModal } from "@/components/admin/labs/LabModal";
 import {
     LAB_PAGE,
     LAB_PAGE_DATA_TABLE_COLUMNS,
     TOAST_MESSAGES,
 } from "@/constants/ui";
-import { labAbbreviationValidator, labNameValidator } from "@/src/lib/validation";
 import { labsService } from "@services/admin/labs";
 import { Lab } from "@/types/labs";
 import { ApiErrorResponse } from "@/types/api/error";
-import chemistryIcon from "@/public/icons/dashboard/Chemistry _light.svg";
-import desktopIcon from "@/public/icons/dashboard/desktop_light.svg";
 import { AxiosError } from "axios";
 import moment from "jalali-moment";
 import { FieldValues } from "react-hook-form";
@@ -52,14 +48,13 @@ function getErrorMessage(error: unknown) {
 
 export default function AdminLabPage() {
     const { showToast } = useToast();
-    const { Modal, open: openModal, close: closeModal } = useModal({
-        contentClassName: "flex justify-center items-center px-4",
-    });
+    const { LabModal, open: openLabModal, close: closeLabModal, isEditing, editingCode } = useLabModal();
+    const { ConfirmModal, open: openConfirmModal, close: closeConfirmModal, isOpen: isConfirmModalOpen } = useConfirmModal();
 
     const [labs, setLabs] = useState<Lab[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [deactivatingCode, setDeactivatingCode] = useState<string | null>(null);
+    const [deletingCode, setDeletingCode] = useState<string | null>(null);
+    const [pendingDeleteCode, setPendingDeleteCode] = useState<string | null>(null);
     const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
     const fetchLabs = useCallback(async () => {
@@ -78,6 +73,12 @@ export default function AdminLabPage() {
         fetchLabs();
     }, [fetchLabs]);
 
+    useEffect(() => {
+        if (!isConfirmModalOpen) {
+            setPendingDeleteCode(null);
+        }
+    }, [isConfirmModalOpen]);
+
     const handleOnToggleSelect = (key: string) => {
         setSelectedKeys((prevKeys) => {
             const nextKeys = new Set(prevKeys);
@@ -92,25 +93,45 @@ export default function AdminLabPage() {
         });
     };
 
-    const handleAddLabSubmit = async (data: FieldValues) => {
-        setIsSubmitting(true);
+    const handleLabSubmit = async (data: FieldValues) => {
         try {
-            await labsService.createLab({
-                name: data.name as string,
-                code: (data.abbreviation as string).toUpperCase(),
-            });
+            if (isEditing && editingCode) {
+                await labsService.updateLab({
+                    code: editingCode,
+                    name: data.name as string,
+                });
+            } else {
+                await labsService.createLab({
+                    name: data.name as string,
+                    code: (data.abbreviation as string).toUpperCase(),
+                });
+            }
             showToast(TOAST_MESSAGES.SUCCESSFUL_REQUEST_DEFAULT_MESSAGE, "success");
-            closeModal();
+            closeLabModal();
             await fetchLabs();
         } catch (error) {
             showToast(getErrorMessage(error), "error");
-        } finally {
-            setIsSubmitting(false);
         }
     };
 
-    const handleDeactivate = async (code: string) => {
-        setDeactivatingCode(code);
+    const openDeleteConfirm = (lab: Lab) => {
+        setPendingDeleteCode(lab.code);
+        openConfirmModal({
+            variant: "warning",
+            title: LAB_PAGE.DELETE_MODAL_TITLE,
+            description: `آیا از حذف آزمایشگاه «${lab.name}» اطمینان دارید؟`,
+            submitText: LAB_PAGE.DELETE_BUTTON,
+        });
+    };
+
+    const handleDeleteConfirm = async () => {
+        if (!pendingDeleteCode) {
+            return;
+        }
+
+        const code = pendingDeleteCode;
+        setDeletingCode(code);
+
         try {
             await labsService.deleteLab(code);
             showToast(TOAST_MESSAGES.SUCCESSFUL_REQUEST_DEFAULT_MESSAGE, "success");
@@ -119,11 +140,12 @@ export default function AdminLabPage() {
                 nextKeys.delete(code);
                 return nextKeys;
             });
+            closeConfirmModal();
             await fetchLabs();
         } catch (error) {
             showToast(getErrorMessage(error), "error");
         } finally {
-            setDeactivatingCode(null);
+            setDeletingCode(null);
         }
     };
 
@@ -131,7 +153,11 @@ export default function AdminLabPage() {
         <div className="flex flex-col gap-6 pr-40">
             <div className="relative flex items-center justify-center">
                 <h1 className="text-xl font-bold">{LAB_PAGE.TITLE}</h1>
-                <Button className="absolute left-0 rounded-2xl" icon={<Icon>plus</Icon>} onClick={openModal}>
+                <Button
+                    className="absolute left-0 rounded-2xl"
+                    icon={<Icon>plus</Icon>}
+                    onClick={() => openLabModal()}
+                >
                     {LAB_PAGE.ADD_BUTTON}
                 </Button>
             </div>
@@ -158,15 +184,34 @@ export default function AdminLabPage() {
                                 </div>
                             ),
                             actions: (
-                                <Button
-                                    variant="destructiveOutline"
-                                    size="sm"
-                                    className="rounded-3xl"
-                                    disabled={deactivatingCode === lab.code}
-                                    onClick={() => handleDeactivate(lab.code)}
-                                >
-                                    {LAB_PAGE.DEACTIVATE_BUTTON}
-                                </Button>
+                                <div className="flex gap-2" >
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="rounded-3xl min-w-20"
+                                        onClick={() =>
+                                            openLabModal({
+                                                defaultValues: {
+                                                    name: lab.name,
+                                                    abbreviation: lab.code,
+                                                },
+                                                title: LAB_PAGE.MODAL_EDIT_TITLE,
+                                                submitText: LAB_PAGE.MODAL_EDIT_SUBMIT_BUTTON,
+                                            })
+                                        }
+                                    >
+                                        {LAB_PAGE.EDIT_BUTTON}
+                                    </Button>
+                                    <Button
+                                        variant="destructiveOutline"
+                                        size="sm"
+                                        className="rounded-3xl min-w-16"
+                                        disabled={deletingCode === lab.code}
+                                        onClick={() => openDeleteConfirm(lab)}
+                                    >
+                                        {LAB_PAGE.DELETE_BUTTON}
+                                    </Button>
+                                </div>
                             ),
                         };
                     })}
@@ -175,73 +220,8 @@ export default function AdminLabPage() {
                 />
             )}
 
-            <Modal>
-                <div className="relative w-full max-w-[450px] bg-white rounded-lg px-8 py-6 flex flex-col gap-6">
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="absolute left-4 top-4 h-8 w-8 rounded-full border border-gray-300 text-gray-500 hover:bg-gray-100"
-                        onClick={closeModal}
-                        aria-label="بستن"
-                    >
-                        <Icon size="sm">x</Icon>
-                    </Button>
-
-                    <h2 className="text-lg font-bold text-center pt-2">{LAB_PAGE.MODAL_TITLE}</h2>
-
-                    <Form
-                        className="space-y-6 bg-white"
-                        onSubmit={handleAddLabSubmit}
-                        customSubmitButton={
-                            <Button
-                                type="submit"
-                                disabled={isSubmitting}
-                                className="flex w-full justify-center gap-4 bg-transparent p-0 shadow-none hover:bg-transparent disabled:bg-transparent disabled:opacity-100 h-auto"
-                            >
-                                <span
-                                    role="button"
-                                    tabIndex={0}
-                                    onClick={(event) => {
-                                        event.preventDefault();
-                                        event.stopPropagation();
-                                        closeModal();
-                                    }}
-                                    onKeyDown={(event) => {
-                                        if (event.key === "Enter" || event.key === " ") {
-                                            event.preventDefault();
-                                            closeModal();
-                                        }
-                                    }}
-                                    className="inline-flex h-8 w-28 items-center justify-center rounded-full bg-background text-primary text-sm font-medium shadow-sm hover:bg-background/90"
-                                >
-                                    {LAB_PAGE.MODAL_CANCEL_BUTTON}
-                                </span>
-                                <span className="inline-flex h-8 w-28 items-center justify-center rounded-full bg-primary text-sky-01 text-sm font-medium shadow-e2 hover:bg-sky-08 disabled:bg-gray-200 disabled:text-gray-400">
-                                    {LAB_PAGE.MODAL_SUBMIT_BUTTON}
-                                </span>
-                            </Button>
-                        }
-                    >
-                        <Input
-                            name="name"
-                            label={LAB_PAGE.MODAL_NAME_LABEL}
-                            placeholder={LAB_PAGE.MODAL_NAME_PLACEHOLDER}
-                            iconSrc={chemistryIcon}
-                            validation={labNameValidator}
-                        />
-                        <Input
-                            name="abbreviation"
-                            label={LAB_PAGE.MODAL_ABBREVIATION_LABEL}
-                            placeholder={LAB_PAGE.MODAL_ABBREVIATION_PLACEHOLDER}
-                            iconSrc={desktopIcon}
-                            validation={labAbbreviationValidator}
-                            maxLength={2}
-                            className="uppercase"
-                        />
-                    </Form>
-                </div>
-            </Modal>
+            <LabModal onSubmit={handleLabSubmit} />
+            <ConfirmModal onConfirm={handleDeleteConfirm} />
         </div>
     );
 }
