@@ -9,7 +9,7 @@ import { useModal } from "@/components/common/modal";
 import { SERVICE_PAGE, SERVICE_PAGE_DATA_TABLE_COLUMNS } from "@/constants/ui";
 import { API_URLS } from "@/constants/config";
 import axiosClient from "@/src/lib/axiosClient";
-import { getToken } from "@/src/lib/auth/token";
+//import { getToken } from "@/src/lib/auth/token";
 import { FieldValues } from "react-hook-form";
 import { useEffect, useState } from "react";
 import { serviceNameValidator, serviceLabValidator } from "@/src/lib/validation";
@@ -27,9 +27,9 @@ export default function AdminServicesPage() {
     const [services, setServices] = useState<Service[]>([]);
 
     const fetchServices = async () => {
-        const token = await getToken();
+        //const token = await getToken();
         const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL, {
-            headers: { Authorization: `Bearer ${token}` },
+            // headers: { Authorization: `Bearer ${token}` },
         });
         setServices(res.data.results);
     };
@@ -39,11 +39,11 @@ export default function AdminServicesPage() {
     }, []);
 
     const handleAddServiceSubmit = async (data: FieldValues) => {
-        const token = await getToken();
+        //const token = await getToken();
         await axiosClient.post(
             API_URLS.ADMIN.SERVICES.CREATE,
             { name: data.name, lab: data.lab },
-            { headers: { Authorization: `Bearer ${token}` } }
+            //{ headers: { Authorization: `Bearer ${token}` } }
         );
         closeModal();
         fetchServices();
