@@ -1,9 +1,14 @@
 "use client";
 
 import { Button } from "@/components/common/button";
-import { Icon } from "@/components/common/icon";
 import Form from "@/components/common/form";
 import Image from "next/image";
+import LoadList from "@/public/icons/server/create/Load_list.svg"
+import ServerLight from "@/public/icons/server/create/Server_light.svg"
+import MoneyLight from "@/public/icons/server/create/Money_light.svg"
+import desktopLight from "@/public/icons/server/create/desktop_light.svg"
+import DeskDuotone from "@/public/icons/server/create/Desk_duotone.svg"
+import AlarmFill from "@/public/icons/server/create/Alarm_fill.svg"
 import { Input } from "@/components/common/input";
 import {
     SERVICE_CREATE_PAGE,
@@ -56,7 +61,7 @@ export default function CreateServicePage() {
             <div className="flex items-start gap-6">
                 {/* ستون ۱ (راست): جزئیات خدمت */}
                 <div className="w-[358px] rounded-xl bg-white shadow-e7 flex flex-col items-center gap-4 p-6 pointer-events-none">
-                    <div className="w-full rounded-xl shadow-e7 bg-sky-04 text-sky-08 font-bold py-3 text-center">
+                    <div className="w-full rounded-xl bg-sky-04 text-sky-08 font-bold py-3 text-center">
                         {SERVICE_CREATE_PAGE.DETAILS_BANNER}
                     </div>
                     <div className="grid grid-cols-2 gap-3 w-full">
@@ -70,32 +75,46 @@ export default function CreateServicePage() {
                 </div>
 
                 {/* ستون ۲ (وسط): آپلود عکس */}
-                <label className="w-[250px] h-[150px] flex items-center justify-center border border-dashed border-sky-09 rounded-xl cursor-pointer bg-white shadow-e7 text-center p-3 flex-shrink-0">
-                    <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
-                    {coverImage ? (
-                        <span className="text-xs text-sky-10">{coverImage.name}</span>
-                    ) : (
-                        <div className="flex flex-col items-center gap-2">
-                            <Icon className="text-2xl text-sky-09">upload</Icon>
-                            <span className="text-[10px] text-sky-10">{SERVICE_CREATE_PAGE.UPLOAD_TEXT}</span>
-                        </div>
-                    )}
-                </label>
+                <label className="relative w-[250px] h-[150px] rounded-xl bg-white shadow-e7 cursor-pointer flex-shrink-0">
+                    <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={handleImageChange}
+                    />
 
+                    <div className="absolute inset-[13px] flex items-center justify-center rounded-xl border border-dashed border-sky-09 text-center">
+                        {coverImage ? (
+                            <span className="text-xs text-sky-10">{coverImage.name}</span>
+                        ) : (
+                            <div className="flex flex-col items-center gap-6">
+                                <span className="max-w-[120px] text-[12px] text-sky-10">
+                                    {SERVICE_CREATE_PAGE.UPLOAD_TEXT}
+                                </span>
+                                <Image
+                                    src={LoadList}
+                                    alt="Upload"
+                                    width={46}
+                                    height={24}
+                                />
+                            </div>
+                        )}
+                    </div>
+                </label>
                 {/* ستون ۳ (چپ): فرم */}
                 <div className="flex flex-col gap-6 w-[555px]">
                     <Form
-                        className="flex flex-col gap-6"
+                        className="flex flex-col"
                         onSubmit={handleSubmit}
                         customSubmitButton={
-                            <div className="flex items-center gap-6">
-                                <Button type="submit" className="rounded-2xl">
+                            <div className="flex flex-row-reverse items-center gap-6">
+                                <Button type="submit" className="w-[104px] rounded-2xl">
                                     {SERVICE_CREATE_PAGE.SAVE_BUTTON}
                                 </Button>
                                 <Button
                                     type="button"
                                     variant="outline"
-                                    className="rounded-2xl"
+                                    className="w-[104px] rounded-2xl"
                                     onClick={() => router.push(ROUTES.ADMIN_DASHBOARD.SERVICES)}
                                 >
                                     {SERVICE_CREATE_PAGE.CANCEL_BUTTON}
@@ -103,36 +122,37 @@ export default function CreateServicePage() {
                             </div>
                         }
                     >
-                        <div className="flex gap-6">
+                        <div className="grid grid-cols-2 gap-6">
                             <Input
                                 name="name"
                                 label={SERVICE_CREATE_PAGE.NAME_LABEL}
                                 placeholder={SERVICE_CREATE_PAGE.NAME_PLACEHOLDER}
-                                icon="server"
+                                iconSrc={ServerLight}
                                 validation={serviceNameValidator}
                             />
                             <Input
                                 name="baseCost"
                                 label={SERVICE_CREATE_PAGE.BASE_COST_LABEL}
                                 placeholder={SERVICE_CREATE_PAGE.BASE_COST_PLACEHOLDER}
-                                icon="money"
+                                iconSrc={MoneyLight}
                                 validation={baseCostValidator}
                             />
-                        </div>
-
-                        <Input
+                            <Input
                             name="deviceCode"
                             label={SERVICE_CREATE_PAGE.DEVICE_CODE_LABEL}
                             placeholder={SERVICE_CREATE_PAGE.DEVICE_CODE_PLACEHOLDER}
-                            icon="desktop"
+                            iconSrc={desktopLight}
                             validation={deviceCodeValidator}
                         />
+                        </div>
+
+                        
 
                         {/* محاسبه بر اساس */}
                         <div className="flex items-center gap-4">
-                            <span className="text-xs font-bold">{SERVICE_CREATE_PAGE.CALCULATION_BASIS_LABEL}</span>
+                            <span className="text-xs font-bold pr-3">{SERVICE_CREATE_PAGE.CALCULATION_BASIS_LABEL}</span>
                             {SERVICE_CREATE_PAGE.CALCULATION_BASIS_OPTIONS.map((option) => (
-                                <label key={option.value} className="flex items-center gap-2 text-xs cursor-pointer">
+                                <label key={option.value} className="flex flex-row-reverse items-center gap-2 text-xs cursor-pointer">
                                     <input
                                         type="radio"
                                         name="calculationBasis"
@@ -145,15 +165,25 @@ export default function CreateServicePage() {
                             ))}
                         </div>
 
-                        <textarea
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            placeholder={SERVICE_CREATE_PAGE.DESCRIPTION_PLACEHOLDER}
-                            className="w-full h-[282px] border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
-                        />
+                        <div className="relative">
+                            <textarea
+                                value={description}
+                                onChange={(e) => setDescription(e.target.value)}
+                                placeholder={SERVICE_CREATE_PAGE.DESCRIPTION_PLACEHOLDER}
+                                className="w-full h-[282px] border border-gray-300 rounded-xl p-3 pl-12 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
+                            />
+
+                            <Image
+                                src={DeskDuotone}
+                                alt=""
+                                width={24}
+                                height={24}
+                                className="absolute left-4 top-4 pointer-events-none"
+                            />
+                        </div>
 
                         <p className="flex items-center gap-2 text-[10px] font-bold text-destructive">
-                            <Icon size="sm">alarm</Icon>
+                            <Image src={AlarmFill} alt="Upload" width={16} height={16} />
                             {SERVICE_CREATE_PAGE.FORM_BUILDER_NOTICE}
                         </p>
                     </Form>
