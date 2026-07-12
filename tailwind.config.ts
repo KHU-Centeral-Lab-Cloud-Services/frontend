@@ -44,6 +44,7 @@ export default {
         sky: {
           "01": "rgba(var(--sky-01))",
           "02": "rgba(var(--sky-02))",
+          "04": "rgba(var(--sky-04))",
           "06": "rgba(var(--sky-06))",
           "08": "rgba(var(--sky-08))",
           "09": "rgba(var(--sky-09))",

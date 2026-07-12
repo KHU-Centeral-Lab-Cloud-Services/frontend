@@ -55,16 +55,16 @@ export default function CreateServicePage() {
 
             <div className="flex items-start gap-6">
                 {/* ستون ۱ (راست): جزئیات خدمت */}
-                <div className="w-[358px] rounded-xl bg-white shadow-e7 flex flex-col items-center gap-4 p-6 opacity-50 pointer-events-none">
-                    <div className="w-full bg-sky-04 text-sky-08 font-bold rounded-xl py-3 text-center">
+                <div className="w-[358px] rounded-xl bg-white shadow-e7 flex flex-col items-center gap-4 p-6 pointer-events-none">
+                    <div className="w-full rounded-xl shadow-e7 bg-sky-04 text-sky-08 font-bold py-3 text-center">
                         {SERVICE_CREATE_PAGE.DETAILS_BANNER}
                     </div>
                     <div className="grid grid-cols-2 gap-3 w-full">
                         {FORM_BUILDER_QUESTION_TYPES.map((item) => (
-                            <div key={item.label} className="flex items-center gap-2">
+                            <div key={item.label} className="flex rounded-xl opacity-50 bg-white shadow-e7 items-center p-3 gap-2">
                                 <Image src={item.icon} alt={item.label} width={20} height={20} />
                                 <span>{item.label}</span>
-  </                        div>
+                    </div>
                         ))}
                     </div>
                 </div>
