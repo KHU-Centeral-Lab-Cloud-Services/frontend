@@ -6,29 +6,42 @@ import { Icon } from "@/components/common/icon";
 import { SERVICE_PAGE, SERVICE_PAGE_DATA_TABLE_COLUMNS } from "@/constants/ui";
 import { API_URLS,ROUTES } from "@/constants/config";
 import axiosClient from "@/src/lib/axiosClient";
-//import { getToken } from "@/src/lib/auth/token";
+import { getToken } from "@/src/lib/auth/token";
 //import { FieldValues } from "react-hook-form";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
 interface Service {
-    code: string;
     name: string;
     lab: string;
+    creator: string;
+    request_count: number;
+    created_at: string;
+    url: string;
 }
 
 export default function AdminServicesPage() {
 
     const [services, setServices] = useState<Service[]>([]);
 
+    // const fetchServices = async () => {
+    //     const token = await getToken();
+    //     const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL, {
+    //         // headers: { Authorization: `Bearer ${token}` },
+    //     });
+    //     setServices(res.data.results);
+    // };
     const fetchServices = async () => {
-        //const token = await getToken();
-        const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL, {
-            // headers: { Authorization: `Bearer ${token}` },
-        });
-        setServices(res.data.results);
-    };
-    
+    const token = await getToken();
+    const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL, {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+
+    setServices(res.data.results);
+};
+
     useEffect(() => {
         fetchServices();
     }, []);
@@ -58,9 +71,12 @@ export default function AdminServicesPage() {
             <DataTable
                 columns={SERVICE_PAGE_DATA_TABLE_COLUMNS}
                 data={services.map((service) => ({
-                    key: service.code,
-                    name: service.name,
+                    key: service.url,
+                    serviceName: service.name,
                     lab: service.lab,
+                    creator: service.creator,
+                    requestCount: service.request_count,
+                    createdAt: service.created_at,
                     actions: (
                         <Button variant="outline" size="sm" className="rounded-3xl">
                             مدیریت
