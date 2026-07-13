@@ -312,6 +312,9 @@ export const SERVICE_CREATE_PAGE = {
   DEVICE_CODE_PLACEHOLDER: "کد اختصاری دستگاه را وارد کنید",
   DESCRIPTION_LABEL: "توضیحات",
   DESCRIPTION_PLACEHOLDER: "توضیحات خدمت را وارد کنید",
+  LAB_LABEL : "آزمایشگاه",
+  LAB_PLACEHOLDER: "توضیحات خدمت را وارد کنید",
+  NEXT_BUTTON: "بعدی",
   CALCULATION_BASIS_LABEL: "محاسبه بر اساس:",
   CALCULATION_BASIS_OPTIONS: [    
     { value: "minute", label: "دقیقه" },
@@ -337,6 +340,12 @@ export const FORM_BUILDER_QUESTION_TYPES = [
   { label: "آپلود فایل", icon:FileDockDuotoneLine },
   { label: "متن بدون پاسخ", icon: Menu },
 ];
+
+export const SERVICE_BUILDER_PAGE = {
+  TITLE: "تعریف خدمت",
+  DETAILS_BANNER: "جزئیات خدمت",
+  EMPTY_CANVAS_TEXT: "نوع سوالی که برای ایجاد فرم لازم دارید از ستون سمت راست دارید از ستون سمت راست به فضای خالی بکشید",
+};
 
 export const PLANS = {
   TITLE: "نام سرویس",

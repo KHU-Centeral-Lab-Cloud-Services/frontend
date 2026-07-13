@@ -79,5 +79,8 @@ export const API_URLS = {
       GET_ALL: "/services/",
       CREATE: "/services/",
 },
+  LABS: {
+      GET_ALL: "/labs/",
+},
   },
 };
