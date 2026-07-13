@@ -177,15 +177,14 @@ export default function DataTable({
                             {columns.map((col) => (
                                 <th
                                     key={col.key}
-                                    className={`relative p-4 font-semibold ${getAlignClass(col.align)}`}
+                                    className={`relative p-4 align-middle font-semibold ${getAlignClass(col.align)}`}
                                     style={getColumnStyle(col)}
                                 >
-                                    <span className="inline-flex items-center gap-1">
-                                        {col.label}
+                                    <span className="inline-flex min-h-5 items-center gap-1 align-middle leading-5">
                                         {col.filterable && (
                                             <button
                                                 type="button"
-                                                className="flex h-7 w-7 items-center justify-center bg-transparent"
+                                                className="flex h-5 w-5 items-center justify-center bg-transparent"
                                                 aria-label={`فیلتر ${col.label}`}
                                                 aria-expanded={openFilterKey === col.key}
                                                 onClick={() => toggleFilter(col)}
@@ -205,6 +204,7 @@ export default function DataTable({
                                                 />
                                             </button>
                                         )}
+                                        {col.label}
                                     </span>
 
                                     {col.filterable && openFilterKey === col.key && (
