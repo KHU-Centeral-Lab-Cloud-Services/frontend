@@ -1,6 +1,7 @@
 import { USE_MOCK_DATA } from "@/constants/config";
 import { LAB_PAGE_MOCK_DATA } from "@/constants/ui";
- import { Lab } from "@/types/labs";
+import { PaginatedResponse } from "@/types/api/pagination";
+import { Lab } from "@/types/labs";
 import axiosClient from "@lib/axiosClient";
 import { getToken } from "@lib/auth/token";
 
@@ -22,19 +23,41 @@ function buildMockLabs(): Lab[] {
 
 let mockLabs = buildMockLabs();
 
-export const labsService = {
-  async getLabs(params?: { name?: string }) {
-    if (USE_MOCK_DATA) {
-      if (!params?.name) {
-        return [...mockLabs];
-      }
+export interface GetLabsParams {
+  page?: number;
+  page_size?: number;
+  name?: string;
+  "experts__user__last_name"?: string;
+}
 
-      return mockLabs.filter((lab) => lab.name.includes(params.name!));
+export const labsService = {
+  async getLabs(params: GetLabsParams = {}): Promise<PaginatedResponse<Lab>> {
+    if (USE_MOCK_DATA) {
+      const page = Math.max(params.page ?? 1, 1);
+      const pageSize = Math.max(params.page_size ?? 10, 1);
+      const name = params.name?.trim();
+      const manager = params["experts__user__last_name"]?.trim();
+      const filteredLabs = mockLabs.filter((lab) => {
+        const matchesName = !name || lab.name.includes(name);
+        const matchesManager = !manager || lab.manager === manager;
+        return matchesName && matchesManager;
+      });
+      const start = (page - 1) * pageSize;
+      const results = filteredLabs.slice(start, start + pageSize);
+      const buildPageUrl = (targetPage: number) =>
+        `?page=${targetPage}&page_size=${pageSize}`;
+
+      return {
+        count: filteredLabs.length,
+        next: start + pageSize < filteredLabs.length ? buildPageUrl(page + 1) : null,
+        previous: page > 1 ? buildPageUrl(page - 1) : null,
+        results,
+      };
     }
 
-    const response = await axiosClient.get<Lab[]>("/labs", {
+    const response = await axiosClient.get<PaginatedResponse<Lab>>("/labs", {
       ...(await authorizedConfig()),
-      params: params?.name ? { search: params.name } : undefined,
+      params,
     });
     return response.data;
   },

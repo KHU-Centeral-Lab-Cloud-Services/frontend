@@ -11,13 +11,15 @@ import {
     LAB_PAGE_DATA_TABLE_COLUMNS,
     TOAST_MESSAGES,
 } from "@/constants/ui";
-import { labsService } from "@services/admin/labs";
+import { GetLabsParams, labsService } from "@services/admin/labs";
 import { Lab } from "@/types/labs";
 import { ApiErrorResponse } from "@/types/api/error";
 import { AxiosError } from "axios";
 import moment from "jalali-moment";
 import { FieldValues } from "react-hook-form";
 import { useCallback, useEffect, useState } from "react";
+
+const LABS_PAGE_SIZE = 7;
 
 function formatCreatedAt(createdAt?: string | Date) {
     if (!createdAt) {
@@ -55,19 +57,28 @@ export default function AdminLabPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [deletingCode, setDeletingCode] = useState<string | null>(null);
     const [pendingDeleteCode, setPendingDeleteCode] = useState<string | null>(null);
-    const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalLabs, setTotalLabs] = useState(0);
+    const [filters, setFilters] = useState<Record<string, string>>({});
 
     const fetchLabs = useCallback(async () => {
         setIsLoading(true);
         try {
-            const data = await labsService.getLabs();
-            setLabs(Array.isArray(data) ? data : []);
+            const params: GetLabsParams = {
+                page: currentPage,
+                page_size: LABS_PAGE_SIZE,
+                name: filters.name,
+                "experts__user__last_name": filters["experts__user__last_name"],
+            };
+            const data = await labsService.getLabs(params);
+            setLabs(data.results);
+            setTotalLabs(data.count);
         } catch (error) {
             showToast(getErrorMessage(error), "error");
         } finally {
             setIsLoading(false);
         }
-    }, [showToast]);
+    }, [currentPage, filters, showToast]);
 
     useEffect(() => {
         fetchLabs();
@@ -79,18 +90,13 @@ export default function AdminLabPage() {
         }
     }, [isConfirmModalOpen]);
 
-    const handleOnToggleSelect = (key: string) => {
-        setSelectedKeys((prevKeys) => {
-            const nextKeys = new Set(prevKeys);
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page);
+    };
 
-            if (nextKeys.has(key)) {
-                nextKeys.delete(key);
-            } else {
-                nextKeys.add(key);
-            }
-
-            return nextKeys;
-        });
+    const handleFiltersChange = (nextFilters: Record<string, string>) => {
+        setFilters(nextFilters);
+        setCurrentPage(1);
     };
 
     const handleLabSubmit = async (data: FieldValues) => {
@@ -135,11 +141,6 @@ export default function AdminLabPage() {
         try {
             await labsService.deleteLab(code);
             showToast(TOAST_MESSAGES.SUCCESSFUL_REQUEST_DEFAULT_MESSAGE, "success");
-            setSelectedKeys((prevKeys) => {
-                const nextKeys = new Set(prevKeys);
-                nextKeys.delete(code);
-                return nextKeys;
-            });
             closeConfirmModal();
             await fetchLabs();
         } catch (error) {
@@ -166,9 +167,6 @@ export default function AdminLabPage() {
                 <p className="text-center text-gray-500">در حال بارگذاری...</p>
             ) : (
                 <DataTable
-                    selectionMode="multiple"
-                    selectedKeys={selectedKeys}
-                    onToggleSelect={handleOnToggleSelect}
                     columns={LAB_PAGE_DATA_TABLE_COLUMNS}
                     data={labs.map((lab) => {
                         const { time, date } = formatCreatedAt(lab.createdAt);
@@ -216,7 +214,12 @@ export default function AdminLabPage() {
                         };
                     })}
                     pagination={true}
-                    pageSize={7}
+                    pageSize={LABS_PAGE_SIZE}
+                    totalItems={totalLabs}
+                    currentPage={currentPage}
+                    onPageChange={handlePageChange}
+                    filters={filters}
+                    onFiltersChange={handleFiltersChange}
                 />
             )}
 

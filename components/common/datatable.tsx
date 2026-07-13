@@ -2,15 +2,22 @@
 
 import React, { ReactNode, useState } from "react";
 import { convertToPersianNumbers } from "@/src/lib/utils";
-import  iconThinBack from "@/public/icons/dashboard/icon-Thin-Back.svg";
+import iconThinBack from "@/public/icons/dashboard/icon-Thin-Back.svg";
+import searchIcon from "@/public/icons/dashboard/Search.svg";
+import activeSearchIcon from "@/public/icons/dashboard/Search_fill.svg";
+import filterIcon from "@/public/icons/dashboard/Filter_alt.svg";
+import activeFilterIcon from "@/public/icons/dashboard/Filter_alt_fill.svg";
 import Image from "next/image";
+import { Button } from "@/components/common/button";
 
 export interface Column {
     key: string;
     label: string;
     align?: "left" | "center" | "right";
     width?: string;
-    filterable?: "search" | "filter" | "date";
+    filterable?: "search" | "filter";
+    filterValues?: string[];
+    filterQueryParam?: string;
 }
 
 export interface DataItem {
@@ -24,9 +31,13 @@ interface DataTableProps {
     selectionMode?: "none" | "single" | "multiple";
     selectedKeys?: Set<string>;
     onToggleSelect?: (key: string) => void;
-    // New Pagination Props
     pagination?: boolean;
     pageSize?: number;
+    totalItems?: number;
+    currentPage?: number;
+    onPageChange?: (page: number) => void;
+    filters?: Record<string, string>;
+    onFiltersChange?: (filters: Record<string, string>) => void;
 }
 
 const getAlignClass = (align?: Column["align"]) => {
@@ -53,21 +64,21 @@ export default function DataTable({
     onToggleSelect,
     pagination = false,
     pageSize = 10,
+    totalItems = data.length,
+    currentPage = 1,
+    onPageChange,
+    filters = {},
+    onFiltersChange,
 }: DataTableProps) {
-    const [currentPage, setCurrentPage] = useState(1);
+    const [openFilterKey, setOpenFilterKey] = useState<string | null>(null);
+    const [draftFilterValues, setDraftFilterValues] = useState<Record<string, string>>({});
 
     const isMultiple = selectionMode === "multiple";
     const isSingle = selectionMode === "single";
     const hasSelection = isMultiple || isSingle;
 
-    // --- Pagination Calculation Logic ---
-    const totalItems = data.length;
     const totalPages = Math.ceil(totalItems / pageSize);
-    
-    // Slice data only if pagination is enabled
-    const displayedData = pagination 
-        ? data.slice((currentPage - 1) * pageSize, currentPage * pageSize)
-        : data;
+    const displayedData = data;
 
     const isAllSelected = displayedData.length > 0 && displayedData.every((item) => selectedKeys.has(item.key));
 
@@ -85,16 +96,15 @@ export default function DataTable({
         }
     };
 
-    // --- Truncated Pagination Array Builder ---
     const getPaginationRange = () => {
-        const delta = 1; // Number of pages to show on either side of the current page
+        const delta = 1;
         const range: (number | string)[] = [];
 
         for (let i = 1; i <= totalPages; i++) {
             if (
-                i <= 2 || // Always show first two pages
-                i >= totalPages - 1 || // Always show last two pages
-                (i >= currentPage - delta && i <= currentPage + delta) // Show neighbors
+                i <= 2 ||
+                i >= totalPages - 1 ||
+                (i >= currentPage - delta && i <= currentPage + delta)
             ) {
                 range.push(i);
             } else if (range[range.length - 1] !== "...") {
@@ -106,11 +116,50 @@ export default function DataTable({
 
     const paginationRange = getPaginationRange();
 
+    const getFilterParam = (column: Column) => column.filterQueryParam ?? column.key;
+
+    const toggleFilter = (column: Column) => {
+        const queryParam = getFilterParam(column);
+        setDraftFilterValues((current) => ({
+            ...current,
+            [queryParam]: filters[queryParam] ?? "",
+        }));
+        setOpenFilterKey((current) => current === column.key ? null : column.key);
+    };
+
+    const applyFilter = (column: Column) => {
+        const queryParam = getFilterParam(column);
+        const value = (draftFilterValues[queryParam] ?? "").trim();
+        const nextFilters = { ...filters };
+
+        if (value) {
+            nextFilters[queryParam] = value;
+        } else {
+            delete nextFilters[queryParam];
+        }
+
+        onFiltersChange?.(nextFilters);
+        setOpenFilterKey(null);
+    };
+
+    const clearFilter = (column: Column) => {
+        const queryParam = getFilterParam(column);
+        const nextFilters = { ...filters };
+        delete nextFilters[queryParam];
+        setDraftFilterValues((current) => ({ ...current, [queryParam]: "" }));
+        onFiltersChange?.(nextFilters);
+        setOpenFilterKey(null);
+    };
+
     return (
         <div className="w-full flex flex-col gap-4">
-            <div className="w-full overflow-x-auto rounded-[10px] border border-gray-100">
-                <table className="w-full border-collapse text-right text-sm">
-                    <thead className="bg-[#0b3c75] text-white">
+            <div
+                className={`w-full rounded-[10px] border border-gray-100 ${
+                    openFilterKey ? "overflow-visible" : "overflow-x-auto"
+                }`}
+            >
+                <table className="w-full border-collapse text-right text-sm overflow-visible">
+                    <thead className="bg-[#0b3c75] text-white overflow-visible">
                         <tr>
                             {hasSelection && (
                                 <th className="p-4 w-12 text-center">
@@ -128,10 +177,87 @@ export default function DataTable({
                             {columns.map((col) => (
                                 <th
                                     key={col.key}
-                                    className={`p-4 font-semibold ${getAlignClass(col.align)}`}
+                                    className={`relative p-4 font-semibold ${getAlignClass(col.align)}`}
                                     style={getColumnStyle(col)}
                                 >
-                                    {col.label}
+                                    <span className="inline-flex items-center gap-1">
+                                        {col.label}
+                                        {col.filterable && (
+                                            <button
+                                                type="button"
+                                                className="flex h-7 w-7 items-center justify-center bg-transparent"
+                                                aria-label={`فیلتر ${col.label}`}
+                                                aria-expanded={openFilterKey === col.key}
+                                                onClick={() => toggleFilter(col)}
+                                            >
+                                                <Image
+                                                    src={
+                                                        filters[getFilterParam(col)]
+                                                            ? col.filterable === "search"
+                                                                ? activeSearchIcon
+                                                                : activeFilterIcon
+                                                            : col.filterable === "search"
+                                                                ? searchIcon
+                                                                : filterIcon
+                                                    }
+                                                    alt=""
+                                                    className="pointer-events-none h-5 w-5 brightness-0 invert"
+                                                />
+                                            </button>
+                                        )}
+                                    </span>
+
+                                    {col.filterable && openFilterKey === col.key && (
+                                        <div className="absolute right-4 top-[calc(100%+0.25rem)] z-20 flex w-64 flex-col gap-3 rounded-xl border border-gray-200 bg-white p-3 text-right text-gray-700 shadow-lg">
+                                            {col.filterable === "search" ? (
+                                                <input
+                                                    type="search"
+                                                    value={draftFilterValues[getFilterParam(col)] ?? ""}
+                                                    onChange={(event) =>
+                                                        setDraftFilterValues((current) => ({
+                                                            ...current,
+                                                            [getFilterParam(col)]: event.target.value,
+                                                        }))
+                                                    }
+                                                    onKeyDown={(event) => {
+                                                        if (event.key === "Enter") {
+                                                            applyFilter(col);
+                                                        }
+                                                    }}
+                                                    placeholder={`جستجوی ${col.label}`}
+                                                    className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:border-primary"
+                                                    autoFocus
+                                                />
+                                            ) : (
+                                                <select
+                                                    value={draftFilterValues[getFilterParam(col)] ?? ""}
+                                                    onChange={(event) =>
+                                                        setDraftFilterValues((current) => ({
+                                                            ...current,
+                                                            [getFilterParam(col)]: event.target.value,
+                                                        }))
+                                                    }
+                                                    className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary"
+                                                    autoFocus
+                                                >
+                                                    <option value="">همه</option>
+                                                    {col.filterValues?.map((value) => (
+                                                        <option key={value} value={value}>
+                                                            {value}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            )}
+                                            <div className="flex justify-end gap-2">
+                                                <Button type="button" variant="secondary" size="sm" onClick={() => clearFilter(col)}>
+                                                    پاک کردن
+                                                </Button>
+                                                <Button type="button" size="sm" onClick={() => applyFilter(col)}>
+                                                    اعمال
+                                                </Button>
+                                            </div>
+                                        </div>
+                                    )}
                                 </th>
                             ))}
                         </tr>
@@ -139,9 +265,8 @@ export default function DataTable({
                     <tbody>
                         {displayedData.map((row, index) => {
                             const isRowSelected = selectedKeys.has(row.key);
-                            // Adjust index based on what page we are currently viewing
-                            const overallIndex = pagination 
-                                ? (currentPage - 1) * pageSize + index + 1 
+                            const overallIndex = pagination
+                                ? (currentPage - 1) * pageSize + index + 1
                                 : index + 1;
 
                             return (
@@ -177,18 +302,16 @@ export default function DataTable({
                 </table>
             </div>
 
-            {/* --- Render Pagination Footer with Ellipses --- */}
             {pagination && totalPages > 1 && (
                 <div className="flex items-center justify-start gap-1 mt-2" style={{ direction: 'rtl' }}>
-                    {/* Next/Chevron Arrow (Points Left in RTL layouts) */}
-                    {currentPage > 1 && <button 
-                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                    {currentPage > 1 && <button
+                        type="button"
+                        onClick={() => onPageChange?.(Math.max(currentPage - 1, 1))}
                         className="p-2 text-gray-500 hover:text-[#0b3c75] transition-colors"
                     >
                        <Image src={iconThinBack} alt="icon-thin-back" className="transform scale-x-[-1]"/>
                     </button>}
-                    
-                    {/* Render Generated Range */}
+
                     {paginationRange.map((page, index) => {
                         if (page === "...") {
                             return (
@@ -200,8 +323,9 @@ export default function DataTable({
 
                         return (
                             <button
+                                type="button"
                                 key={`page-${page}`}
-                                onClick={() => setCurrentPage(page as number)}
+                                onClick={() => onPageChange?.(page as number)}
                                 className={`w-10 h-10 rounded-2xl text-rem font-medium transition-all ${
                                     currentPage === page
                                         ? "bg-[#0b3c75] text-white rounded-2xl"
@@ -213,9 +337,9 @@ export default function DataTable({
                         );
                     })}
 
-                    {/* Previous/Chevron Arrow (Points Right in RTL layouts) */}
-                    {currentPage < totalPages && <button 
-                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                    {currentPage < totalPages && <button
+                        type="button"
+                        onClick={() => onPageChange?.(Math.min(currentPage + 1, totalPages))}
                         className="p-2 text-gray-500 hover:text-[#0b3c75] transition-colors"
                     >
                         <Image src={iconThinBack} alt="icon-thin-back" />
