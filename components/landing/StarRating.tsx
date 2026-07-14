@@ -1,7 +1,6 @@
-import Image from 'next/image';
 import { cn } from '@/src/lib/utils';
-import starFilledIcon from '@/public/icons/landing/star-fill.svg';
-import starIcon from '@/public/icons/landing/star.svg';
+import StarFilledIcon from '@/public/icons/landing/star-fill.svg';
+import StarIcon from '@/public/icons/landing/star.svg';
 
 type StarRatingProps = {
   rating: number;
@@ -18,9 +17,10 @@ export default function StarRating({
 }: StarRatingProps) {
   return (
     <div className={cn('flex gap-1.5 justify-center', className)}>
-      {Array.from({ length: max }, (_, i) => (
-        <Image key={i} src={i >= (5 - rating) ? starFilledIcon : starIcon} alt={`star ${i + 1}`} width={24} height={24} />
-      ))}
+      {Array.from({ length: max }, (_, i) => {
+        const Icon = i >= 5 - rating ? StarFilledIcon : StarIcon;
+        return <Icon key={i} className="h-6 w-6" aria-hidden />;
+      })}
     </div>
   );
 }

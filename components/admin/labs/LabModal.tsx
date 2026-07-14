@@ -7,8 +7,8 @@ import { Input } from "@/components/common/input";
 import { useModal } from "@/components/common/modal";
 import { LAB_PAGE } from "@/constants/ui";
 import { labAbbreviationValidator, labNameValidator } from "@/src/lib/validation";
-import chemistryIcon from "@/public/icons/dashboard/Chemistry _light.svg";
-import desktopIcon from "@/public/icons/dashboard/desktop_light.svg";
+import ChemistryIcon from "@/public/icons/dashboard/Chemistry _light.svg";
+import DesktopIcon from "@/public/icons/dashboard/desktop_light.svg";
 import { useCallback, useState } from "react";
 import { FieldValues, SubmitHandler } from "react-hook-form";
 
@@ -93,14 +93,14 @@ export function useLabModal() {
                             name="name"
                             label={LAB_PAGE.MODAL_NAME_LABEL}
                             placeholder={LAB_PAGE.MODAL_NAME_PLACEHOLDER}
-                            iconSrc={chemistryIcon}
+                            iconElement={<ChemistryIcon className="h-6 w-6" aria-hidden />}
                             validation={labNameValidator}
                         />
                         <Input
                             name="abbreviation"
                             label={LAB_PAGE.MODAL_ABBREVIATION_LABEL}
                             placeholder={LAB_PAGE.MODAL_ABBREVIATION_PLACEHOLDER}
-                            iconSrc={desktopIcon}
+                            iconElement={<DesktopIcon className="h-6 w-6" aria-hidden />}
                             validation={labAbbreviationValidator}
                             maxLength={2}
                             className="uppercase"

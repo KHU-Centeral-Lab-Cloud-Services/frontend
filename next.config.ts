@@ -1,24 +1,43 @@
 import type { NextConfig } from "next";
 
+const svgrOptions = {
+  // Replaces hardcoded fills/strokes so you can style them with Tailwind text utilities
+  replaceAttrValues: { "#000": "currentColor", "#000000": "currentColor", "#003975": "currentColor" },
+  icon: true,
+};
+
 const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  experimental: {
+    turbo: {
+      rules: {
+        "*.svg": {
+          loaders: [{ loader: "@svgr/webpack", options: svgrOptions }],
+          as: "*.js",
+        },
+      },
+    },
+  },
   webpack(config) {
+    const fileLoaderRule = config.module.rules.find((rule) => {
+      if (typeof rule !== "object" || rule === null || !("test" in rule)) {
+        return false;
+      }
+      return rule.test instanceof RegExp && rule.test.test(".svg");
+    });
+
+    if (fileLoaderRule && typeof fileLoaderRule === "object") {
+      fileLoaderRule.exclude = /\.svg$/i;
+    }
+
     config.module.rules.push({
       test: /\.svg$/i,
       issuer: /\.[jt]sx?$/,
-      use: [
-        {
-          loader: '@svgr/webpack',
-          options: {
-            // Replaces hardcoded fills/strokes so you can style them with Tailwind text utilities
-            replaceAttrValues: { '#000': 'currentColor', '#000000': 'currentColor' },
-            icon: true, // Overrides default width/height with 1em for easy font-size scaling
-          },
-        },
-      ],
+      use: [{ loader: "@svgr/webpack", options: svgrOptions }],
     });
+
     return config;
   },
   async headers() {

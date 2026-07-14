@@ -13,6 +13,7 @@ export interface ProgressBarProps {
     steps: ProgressStep[];
     currentStep: number;
     className?: string;
+    disabled?: boolean;
 }
 
 type StepStatus = "completed" | "current" | "pending";
@@ -24,7 +25,7 @@ function getStepStatus(index: number, currentStep: number): StepStatus {
 }
 
 const bulletStyles: Record<StepStatus, string> = {
-    completed: "size-4 bg-leaf-06/40",
+    completed: "size-4 bg-leaf-03",
     current: "size-4 bg-sky-09 ring-2 ring-sky-03",
     pending: "size-4 bg-sky-03",
 };
@@ -35,7 +36,10 @@ const labelStyles: Record<StepStatus, string> = {
     pending: "text-sky-06 font-normal",
 };
 
-export function ProgressBar({ steps, currentStep, className }: ProgressBarProps) {
+const disabledBulletStyle = "size-4 bg-oil-05";
+const disabledLabelStyle = "text-oil-05 font-normal";
+
+export function ProgressBar({ steps, currentStep, className, disabled = false }: ProgressBarProps) {
     return (
         <div
             className={cn(
@@ -47,7 +51,11 @@ export function ProgressBar({ steps, currentStep, className }: ProgressBarProps)
                 {steps.map((step, index) => {
                     const status = getStepStatus(index, currentStep);
                     const isLast = index === steps.length - 1;
-                    const connectorColor = index < currentStep ? "bg-leaf-06/40" : "bg-sky-03";
+                    const connectorColor = disabled
+                        ? "bg-oil-05"
+                        : index < currentStep
+                          ? "bg-leaf-03"
+                          : "bg-sky-03";
 
                     return (
                         <div key={index} className="flex items-start gap-4">
@@ -55,7 +63,7 @@ export function ProgressBar({ steps, currentStep, className }: ProgressBarProps)
                                 <div
                                     className={cn(
                                         "shrink-0 rounded-full",
-                                        bulletStyles[status],
+                                        disabled ? disabledBulletStyle : bulletStyles[status],
                                         // index==0 && "mt-0.5"
                                     )}
                                 />
@@ -75,7 +83,7 @@ export function ProgressBar({ steps, currentStep, className }: ProgressBarProps)
                                 <span
                                     className={cn(
                                         "flex items-center justify-center gap-1 ",
-                                        labelStyles[status]
+                                        disabled ? disabledLabelStyle : labelStyles[status]
                                     )}
                                 >
                                     {step.number !== undefined && (
@@ -84,7 +92,13 @@ export function ProgressBar({ steps, currentStep, className }: ProgressBarProps)
                                     {step.label}
                                     {status === "current" && (
                                         <div className="mb-1 mr-2">
-                                            <DoubleArrowLeftIcon className="w-[14px] h-[14px] bg-orange-03" key={index} />
+                                            <DoubleArrowLeftIcon
+                                                className={cn(
+                                                    "w-[14px] h-[14px]",
+                                                    disabled ? "stroke-oil-05" : "stroke-sky-09"
+                                                )}
+                                                key={index}
+                                            />
                                         </div>  
                                     )}
                                 </span>

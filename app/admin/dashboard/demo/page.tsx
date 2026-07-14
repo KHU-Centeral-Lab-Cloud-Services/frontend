@@ -19,7 +19,7 @@ export default function ProgressDemoPage() {
             <div className="w-full max-w-sm space-y-6">
                 <h1 className="text-xl font-bold text-center">وضعیت درخواست</h1>
 
-                <ProgressBar steps={steps} currentStep={currentStep} />
+                <ProgressBar steps={steps} currentStep={currentStep} disabled={currentStep === 0}/>
 
                 {/* کنترل برای تست */}
                 <div className="flex gap-2 justify-center">
@@ -32,9 +32,9 @@ export default function ProgressDemoPage() {
                     </button>
                     <button
                         onClick={() =>
-                            setCurrentStep((s) => Math.min(steps.length - 1, s + 1))
+                            setCurrentStep((s) => Math.min(steps.length, s + 1))
                         }
-                        disabled={currentStep === steps.length - 1}
+                        disabled={currentStep === steps.length}
                         className="px-4 py-2 rounded bg-sky-500 text-white shadow disabled:opacity-40"
                     >
                         بعدی

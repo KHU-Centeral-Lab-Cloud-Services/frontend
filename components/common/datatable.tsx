@@ -2,12 +2,11 @@
 
 import React, { ReactNode, useState } from "react";
 import { convertToPersianNumbers } from "@/src/lib/utils";
-import iconThinBack from "@/public/icons/dashboard/icon-Thin-Back.svg";
-import searchIcon from "@/public/icons/dashboard/Search.svg";
-import activeSearchIcon from "@/public/icons/dashboard/Search_fill.svg";
-import filterIcon from "@/public/icons/dashboard/Filter_alt.svg";
-import activeFilterIcon from "@/public/icons/dashboard/Filter_alt_fill.svg";
-import Image from "next/image";
+import IconThinBack from "@/public/icons/dashboard/icon-Thin-Back.svg";
+import SearchIcon from "@/public/icons/dashboard/Search.svg";
+import ActiveSearchIcon from "@/public/icons/dashboard/Search_fill.svg";
+import FilterIcon from "@/public/icons/dashboard/Filter_alt.svg";
+import ActiveFilterIcon from "@/public/icons/dashboard/Filter_alt_fill.svg";
 import { Button } from "@/components/common/button";
 
 export interface Column {
@@ -189,19 +188,24 @@ export default function DataTable({
                                                 aria-expanded={openFilterKey === col.key}
                                                 onClick={() => toggleFilter(col)}
                                             >
-                                                <Image
-                                                    src={
-                                                        filters[getFilterParam(col)]
-                                                            ? col.filterable === "search"
-                                                                ? activeSearchIcon
-                                                                : activeFilterIcon
-                                                            : col.filterable === "search"
-                                                                ? searchIcon
-                                                                : filterIcon
-                                                    }
-                                                    alt=""
-                                                    className="pointer-events-none h-5 w-5 brightness-0 invert"
-                                                />
+                                                {(() => {
+                                                    const isActive = Boolean(filters[getFilterParam(col)]);
+                                                    const isSearch = col.filterable === "search";
+                                                    const Icon = isActive
+                                                        ? isSearch
+                                                            ? ActiveSearchIcon
+                                                            : ActiveFilterIcon
+                                                        : isSearch
+                                                            ? SearchIcon
+                                                            : FilterIcon;
+
+                                                    return (
+                                                        <Icon
+                                                            aria-hidden
+                                                            className="pointer-events-none h-5 w-5 brightness-0 invert"
+                                                        />
+                                                    );
+                                                })()}
                                             </button>
                                         )}
                                         {col.label}
@@ -309,7 +313,7 @@ export default function DataTable({
                         onClick={() => onPageChange?.(Math.max(currentPage - 1, 1))}
                         className="p-2 text-gray-500 hover:text-[#0b3c75] transition-colors"
                     >
-                       <Image src={iconThinBack} alt="icon-thin-back" className="transform scale-x-[-1]"/>
+                       <IconThinBack aria-hidden className="transform scale-x-[-1]" />
                     </button>}
 
                     {paginationRange.map((page, index) => {
@@ -342,7 +346,7 @@ export default function DataTable({
                         onClick={() => onPageChange?.(Math.min(currentPage + 1, totalPages))}
                         className="p-2 text-gray-500 hover:text-[#0b3c75] transition-colors"
                     >
-                        <Image src={iconThinBack} alt="icon-thin-back" />
+                        <IconThinBack aria-hidden />
                     </button>}
                 </div>
             )}
