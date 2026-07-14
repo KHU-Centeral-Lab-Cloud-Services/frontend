@@ -5,6 +5,7 @@ import Form from "@/components/common/form";
 import Image from "next/image";
 import { Icon } from "@/components/common/icon";
 import { Lab } from "@/types/lab";
+import { useModal } from "@/components/common/modal";
 import LoadList from "@/public/icons/server/create/Load_list.svg";
 import ServerLight from "@/public/icons/server/create/Server_light.svg";
 import MoneyLight from "@/public/icons/server/create/Money_light.svg";
@@ -15,6 +16,7 @@ import { Input } from "@/components/common/input";
 import {
     SERVICE_CREATE_PAGE,
     SERVICE_BUILDER_PAGE,
+    FIELD_MODAL,
     FORM_BUILDER_QUESTION_TYPES,
 } from "@/constants/ui";
 import { API_URLS, ROUTES } from "@/constants/config";
@@ -31,12 +33,18 @@ interface CanvasItem {
     id: string;
     label: string;
     color: string;
+    type: string;
+    question: string;
+    description: string;
+    required: boolean;
+    min?: number;
+    max?: number;
 }
 
 interface ServiceDraft {
     name: string;
     baseCost: string;
-    deviceCode: string; 
+    deviceCode: string;
     labCode: string;
     calculationBasis: string;
     description: string;
@@ -56,6 +64,10 @@ export default function CreateServicePage() {
 
     const [canvasItems, setCanvasItems] = useState<CanvasItem[]>([]);
     const [isDraggingOver, setIsDraggingOver] = useState(false);
+    const [activeFieldId, setActiveFieldId] = useState<string | null>(null);
+    const { Modal, open: openFieldModal, close: closeFieldModal } = useModal({
+        contentClassName: "flex justify-center items-center px-4",
+    });
 
     useEffect(() => {
         const fetchLabs = async () => {
@@ -72,7 +84,6 @@ export default function CreateServicePage() {
         if (e.target.files?.[0]) setCoverImage(e.target.files[0]);
     };
 
-    //
     const handleGoToBuilder = (data: FieldValues) => {
         setDraft({
             name: data.name,
@@ -88,6 +99,8 @@ export default function CreateServicePage() {
 
     // Drag & Drop
     const handleDragStart = (e: React.DragEvent, index: number) => {
+        console.log("drag start", index);
+        e.dataTransfer.effectAllowed = "move";
         e.dataTransfer.setData("text/plain", index.toString());
     };
 
@@ -95,16 +108,38 @@ export default function CreateServicePage() {
         e.preventDefault();
         setIsDraggingOver(false);
         const index = Number(e.dataTransfer.getData("text/plain"));
+        console.log("drag start", index);
         const questionType = FORM_BUILDER_QUESTION_TYPES[index];
         if (!questionType) return;
-        setCanvasItems((prev) => [
-            ...prev,
-            { id: `${Date.now()}-${prev.length}`, label: questionType.label, color: questionType.color },
-        ]);
+        const newField: CanvasItem = {
+            id: `${Date.now()}-${canvasItems.length}`,
+            label: questionType.label,
+            color: questionType.color,
+            type: questionType.type,
+            question: "",
+            description: "",
+            required: false,
+        };
+        setCanvasItems((prev) => [...prev, newField]);
+        setActiveFieldId(newField.id);
+        openFieldModal();
     };
 
     const handleRemoveItem = (id: string) => {
         setCanvasItems((prev) => prev.filter((item) => item.id !== id));
+    };
+
+    const handleFieldClick = (id: string) => {
+        setActiveFieldId(id);
+        openFieldModal();
+    };
+
+    const activeField = canvasItems.find((item) => item.id === activeFieldId);
+
+    const handleUpdateActiveField = (patch: Partial<CanvasItem>) => {
+        setCanvasItems((prev) =>
+            prev.map((item) => (item.id === activeFieldId ? { ...item, ...patch } : item))
+        );
     };
 
     // final post
@@ -114,12 +149,17 @@ export default function CreateServicePage() {
 
         const schema = canvasItems.map((item, index) => ({
             order: index + 1,
-            type: item.label,
+            type: item.type,
+            label: item.label,
+            question: item.question,
+            description: item.description,
+            required: item.required,
+            ...(item.type === "range" ? { min: item.min, max: item.max } : {}),
         }));
 
         const formData = new FormData();
         formData.append("name", draft.name);
-        formData.append("code", draft.deviceCode); 
+        formData.append("code", draft.deviceCode);
         formData.append("deviceCode", draft.deviceCode);
         formData.append("lab", draft.labCode);
         formData.append("description", draft.description);
@@ -221,7 +261,6 @@ export default function CreateServicePage() {
                                     validation={deviceCodeValidator}
                                 />
                                 <div className="flex flex-col gap-1">
-                                    {/* <label className="text-xs font-bold pr-3">{SERVICE_CREATE_PAGE.LAB_LABEL}</label> */}
                                     <select
                                         value={selectedLabCode}
                                         onChange={(e) => setSelectedLabCode(e.target.value)}
@@ -292,7 +331,7 @@ export default function CreateServicePage() {
                                 onDragStart={(e) => handleDragStart(e, index)}
                                 className="flex items-center gap-2 bg-white border border-gray-100 rounded-xl p-2 text-sm cursor-grab active:cursor-grabbing hover:shadow-md transition"
                             >
-                                <Image src={item.icon} alt={item.label} width={20} height={20} />
+                                <Image src={item.icon} alt={item.label} width={20} height={20} draggable={false} />
                                 {item.label}
                             </div>
                         ))}
@@ -307,18 +346,25 @@ export default function CreateServicePage() {
                 >
                     {canvasItems.length === 0 ? (
                         <div className="flex-1 flex items-center justify-center">
-                            <p className="flex items-center gap-2 text-sm text-gray-500 bg-gray-50 rounded-xl px-4 py-3">
+                            <p className="flex items-center gap-2 text-sm text-gray-500 bg-gray-50 rounded-xl px-4 py-3 pointer-events-none">
                                 {SERVICE_BUILDER_PAGE.EMPTY_CANVAS_TEXT}
                             </p>
                         </div>
                     ) : (
                         canvasItems.map((item, index) => (
-                            <div key={item.id} className="flex items-center gap-3 bg-white border border-gray-100 rounded-xl p-3 shadow-sm">
+                            <div
+                                key={item.id}
+                                onClick={() => handleFieldClick(item.id)}
+                                className="flex items-center gap-3 bg-white rounded-xl p-3 shadow-e7 cursor-pointer hover:ring-2 hover:ring-sky-06 transition"
+                            >
                                 <span className="flex items-center justify-center w-6 h-6 rounded-full text-white text-xs font-bold flex-shrink-0" style={{ backgroundColor: item.color }}>
                                     {index + 1}
                                 </span>
-                                <span className="text-sm">{item.label}</span>
-                                <button onClick={() => handleRemoveItem(item.id)} className="mr-auto text-gray-400 hover:text-destructive text-xs">
+                                <span className="text-sm">{item.question || item.label}</span>
+                                <button
+                                    onClick={(e) => { e.stopPropagation(); handleRemoveItem(item.id); }}
+                                    className="mr-auto text-gray-400 hover:text-destructive text-xs"
+                                >
                                     <Icon size="sm">x</Icon>
                                 </button>
                             </div>
@@ -335,6 +381,82 @@ export default function CreateServicePage() {
                     برگشت
                 </Button>
             </div>
+
+            <Modal>
+                {activeField && (
+                    <div className="relative w-full max-w-[450px] bg-white rounded-lg px-8 py-6 flex flex-col gap-6">
+                        <h2 className="text-lg font-bold text-center pt-2">{activeField.label}</h2>
+
+                        <div className="flex flex-col gap-1">
+                            <label className="text-xs font-bold pr-1">{FIELD_MODAL.QUESTION_LABEL}</label>
+                            <textarea
+                                value={activeField.question}
+                                onChange={(e) => handleUpdateActiveField({ question: e.target.value })}
+                                placeholder={FIELD_MODAL.QUESTION_PLACEHOLDER}
+                                className="w-full h-20 border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
+                            />
+                        </div>
+
+                        <div className="flex flex-col gap-1">
+                            <label className="text-xs font-bold pr-1">{FIELD_MODAL.DESCRIPTION_LABEL}</label>
+                            <textarea
+                                value={activeField.description}
+                                onChange={(e) => handleUpdateActiveField({ description: e.target.value })}
+                                placeholder={FIELD_MODAL.DESCRIPTION_PLACEHOLDER}
+                                className="w-full h-20 border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
+                            />
+                        </div>
+
+                        {activeField.type === "range" && (
+                            <div className="flex items-center gap-4">
+                                <div className="flex flex-col gap-1 flex-1">
+                                    <label className="text-xs font-bold pr-1">حداقل (Min)</label>
+                                    <input
+                                        type="number"
+                                        value={activeField.min ?? ""}
+                                        onChange={(e) => handleUpdateActiveField({ min: Number(e.target.value) })}
+                                        className="w-full h-10 border border-gray-300 rounded-xl px-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
+                                    />
+                                </div>
+                                <div className="flex flex-col gap-1 flex-1">
+                                    <label className="text-xs font-bold pr-1">حداکثر (Max)</label>
+                                    <input
+                                        type="number"
+                                        value={activeField.max ?? ""}
+                                        onChange={(e) => handleUpdateActiveField({ max: Number(e.target.value) })}
+                                        className="w-full h-10 border border-gray-300 rounded-xl px-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
+                                    />
+                                </div>
+                            </div>
+                        )}
+
+                        <label className="flex items-center justify-between cursor-pointer">
+                            <span className="text-sm">{FIELD_MODAL.REQUIRED_LABEL}</span>
+                            <span
+                                onClick={() => handleUpdateActiveField({ required: !activeField.required })}
+                                className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${activeField.required ? "bg-sky-06" : "bg-gray-300"}`}
+                            >
+                                <span
+                                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${activeField.required ? "translate-x-1" : "translate-x-6"}`}
+                                />
+                            </span>
+                        </label>
+
+                        <div className="flex flex-row-reverse items-center gap-4">
+                            <Button className="w-[104px] rounded-2xl" onClick={closeFieldModal}>
+                                {FIELD_MODAL.SAVE_BUTTON}
+                            </Button>
+                            <Button
+                                variant="outline"
+                                className="w-[104px] rounded-2xl"
+                                onClick={() => { handleRemoveItem(activeField.id); closeFieldModal(); }}
+                            >
+                                {FIELD_MODAL.CANCEL_BUTTON}
+                            </Button>
+                        </div>
+                    </div>
+                )}
+            </Modal>
         </div>
     );
 }

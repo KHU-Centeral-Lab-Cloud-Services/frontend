@@ -7,9 +7,7 @@ import BubbleLight from "@/public/icons/server/create/Bubble_light.svg";
 import Chart from "@/public/icons/server/create/Chart.svg";
 import ChartAlt from "@/public/icons/server/create/Chart_alt.svg";
 import FileDockDuotone from "@/public/icons/server/create/File_dock_duotone.svg";
-import FileDockDuotoneLine from "@/public/icons/server/create/File_dock_duotone_line.svg";
 import FileDuotone from "@/public/icons/server/create/File_duotone.svg";
-import Menu from "@/public/icons/server/create/Menu.svg";
 import darhboard from "@/public/icons/server/create/darhboard.svg";
 import { StaticImageData } from "next/image";
 import { Column } from "@/components/common/datatable";
@@ -331,15 +329,23 @@ export const SERVICE_CREATE_PAGE = {
 };
 
 export const FORM_BUILDER_QUESTION_TYPES = [
-  { label: "متن با الگو", icon: FileDockDuotone },
-  { label:"متن بلند ", icon: FileDuotone },
-  { label: "چند گزینه ای",icon: BubbleLight  },
-  { label: "گروه سوال",icon: darhboard  },
-  { label: "عدد", icon: Chart  },
-  { label: "طیفی", icon: ChartAlt },
-  { label: "آپلود فایل", icon:FileDockDuotoneLine },
-  { label: "متن بدون پاسخ", icon: Menu },
+  { label: "متن کوتاه", icon: FileDockDuotone, type : "text" },
+  { label:"متن بلند ", icon: FileDuotone, type : "textarea" },
+  { label: "عدد", icon: Chart, type : "number"  },
+  { label: "چند گزینه ای",icon: BubbleLight, type: "radiobutton"  },
+  { label: " چک باکس",icon: darhboard,type: "checkbox"  },
+  { label: "طیفی", icon: ChartAlt, type: "range" },
 ];
+
+export const FIELD_MODAL = {
+  QUESTION_LABEL: "سوال",
+  QUESTION_PLACEHOLDER: "متن سوال خود را وارد کنید",
+  DESCRIPTION_LABEL: "توضیحات",
+  DESCRIPTION_PLACEHOLDER: "توضیحات را وارد کنید",
+  REQUIRED_LABEL: "پاسخ به سوال اجباری باشد",
+  SAVE_BUTTON: "ذخیره",
+  CANCEL_BUTTON: "انصراف",
+};
 
 export const SERVICE_BUILDER_PAGE = {
   TITLE: "تعریف خدمت",
