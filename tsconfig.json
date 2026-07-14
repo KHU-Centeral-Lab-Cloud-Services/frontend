@@ -31,6 +31,6 @@
       "@styles/*": ["./src/styles/*"],
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "components/ui/AuthButton.tsx", "app/user/dashboard/profile"],
+  "include": ["next-env.d.ts", "svg.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "components/ui/AuthButton.tsx", "app/user/dashboard/profile"],
   "exclude": ["node_modules"]
 }

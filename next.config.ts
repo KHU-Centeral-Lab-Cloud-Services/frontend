@@ -4,6 +4,23 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.svg$/i,
+      issuer: /\.[jt]sx?$/,
+      use: [
+        {
+          loader: '@svgr/webpack',
+          options: {
+            // Replaces hardcoded fills/strokes so you can style them with Tailwind text utilities
+            replaceAttrValues: { '#000': 'currentColor', '#000000': 'currentColor' },
+            icon: true, // Overrides default width/height with 1em for easy font-size scaling
+          },
+        },
+      ],
+    });
+    return config;
+  },
   async headers() {
     return [
       {
