@@ -93,12 +93,19 @@ export const ServerReqForm = (props: ServerReqFormProps) => {
                     </Form>
                 </div>
             </div>
-            <Modal>
-                <div className="w-1/2 flex flex-col gap-4 bg-backgroundDashboard p-4 rounded-xl border-orange-400 border-solid border">
-                    <div className="w-full flex justify-end"><Button variant="outlineNeutral" className="flex justify-center items-center p-2 rounded-full hover:bg-backgroundDashboard hover:text-black" onClick={() => close()}><span className="translate-y-0.5">X</span></Button></div>
-                    <h4 className="flex flex-row justify-start items-center gap-2 font-bold text-xl"><Icon className="text-orange-400 -translate-y-1">error</Icon><span>{SERVER_REQ_FORM.NOT_VERIFIED_MODAL_TITLE}</span></h4>
-                    <p>{SERVER_REQ_FORM.NOT_VERIFIED_MODAL_DESCRIPTION}</p>
-                    <div className="w-full flex justify-end"><Button onClick={() => close()}>{SERVER_REQ_FORM.NOT_VERIFIED_MODAL_BUTTON}</Button></div>
+            <Modal
+                title={
+                    <h4 className="flex flex-row justify-start items-center gap-2 pr-10 font-bold text-xl">
+                        <Icon className="text-orange-400 -translate-y-1">error</Icon>
+                        <span>{SERVER_REQ_FORM.NOT_VERIFIED_MODAL_TITLE}</span>
+                    </h4>
+                }
+                panelClassName="w-1/2 rounded-xl border border-solid border-orange-400 bg-backgroundDashboard"
+                bodyClassName="flex flex-col gap-4 !px-4 !pb-4"
+            >
+                <p>{SERVER_REQ_FORM.NOT_VERIFIED_MODAL_DESCRIPTION}</p>
+                <div className="w-full flex justify-end">
+                    <Button onClick={() => close()}>{SERVER_REQ_FORM.NOT_VERIFIED_MODAL_BUTTON}</Button>
                 </div>
             </Modal>
         </>

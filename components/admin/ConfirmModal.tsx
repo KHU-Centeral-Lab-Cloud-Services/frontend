@@ -73,24 +73,13 @@ export function useConfirmModal() {
 
     const ConfirmModal = useCallback(
         ({ onConfirm }: ConfirmModalProps) => (
-            <Modal>
-                <div
-                    className={cn(
-                        "relative w-full max-w-[450px] bg-white rounded-lg px-8 py-6 flex flex-col gap-6 border border-solid",
-                        variantConfig.borderClass
-                    )}
-                >
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="absolute left-4 top-4 h-8 w-8 rounded-full border border-gray-300 text-gray-500 hover:bg-gray-100"
-                        onClick={close}
-                        aria-label="بستن"
-                    >
-                        <Icon size="sm">x</Icon>
-                    </Button>
-
+            <Modal
+                panelClassName={cn(
+                    "max-w-[450px] rounded-lg bg-white border border-solid",
+                    variantConfig.borderClass
+                )}
+                bodyClassName="flex flex-col gap-6"
+            >
                     <div className="flex flex-col items-center gap-3 pt-2">
                         <Icon
                             size="lg"
@@ -125,7 +114,6 @@ export function useConfirmModal() {
                     >
                         {null}
                     </Form>
-                </div>
             </Modal>
         ),
         [Modal, close, options, formKey, variantConfig]

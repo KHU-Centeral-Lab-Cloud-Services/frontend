@@ -82,7 +82,7 @@ export default function Plans({ plans, shouldShowConfirmPaymentModal = false }: 
                     </table>
                 </div>
             </div>
-            <Modal>
+            <Modal panelClassName="h-full max-h-none" bodyClassName="!p-0 h-full flex items-center justify-center">
                 <div className="w-1/3 h-4/5 flex flex-col justify-center items-center gap-8 bg-backgroundDashboard p-6 rounded-xl">
                     <PlanDetail plan={chosenPlan as Plan} />
                     <div className="w-full flex flex-row justify-end items-center gap-4">

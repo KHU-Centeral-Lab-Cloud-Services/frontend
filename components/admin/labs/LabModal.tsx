@@ -1,8 +1,6 @@
 "use client";
 
-import { Button } from "@/components/common/button";
 import Form from "@/components/common/form";
-import { Icon } from "@/components/common/icon";
 import { Input } from "@/components/common/input";
 import { useModal } from "@/components/common/modal";
 import { LAB_PAGE } from "@/constants/ui";
@@ -60,23 +58,11 @@ export function useLabModal() {
 
     const LabModal = useCallback(
         ({ onSubmit }: LabModalProps) => (
-            <Modal>
-                <div className="relative w-full max-w-[450px] bg-white rounded-lg px-8 py-6 flex flex-col gap-6">
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="absolute left-4 top-4 h-8 w-8 rounded-full border border-gray-300 text-gray-500 hover:bg-gray-100"
-                        onClick={close}
-                        aria-label="بستن"
-                    >
-                        <Icon size="sm">x</Icon>
-                    </Button>
-
-                    <h2 className="text-lg font-bold text-center pt-2">
-                        {options.title ?? LAB_PAGE.MODAL_TITLE}
-                    </h2>
-
+            <Modal
+                title={options.title ?? LAB_PAGE.MODAL_TITLE}
+                panelClassName="max-w-[450px] rounded-lg bg-white"
+                bodyClassName="flex flex-col gap-6"
+            >
                     <Form
                         key={formKey}
                         className="space-y-6 bg-white"
@@ -107,7 +93,6 @@ export function useLabModal() {
                             disabled={isEditing}
                         />
                     </Form>
-                </div>
             </Modal>
         ),
         [Modal, close, options, formKey, defaultValues, isEditing]
