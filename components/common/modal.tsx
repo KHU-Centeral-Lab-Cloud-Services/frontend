@@ -1,15 +1,29 @@
 import * as React from 'react';
+import { Button } from '@/components/common/button';
+import { Icon } from '@/components/common/icon';
 import { cn } from '@/src/lib/utils';
 
-export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   close: () => void;
   isOpen: boolean;
   children: React.ReactNode;
+  title?: React.ReactNode;
+  titleClassName?: string;
   closeOnOverlayClick?: boolean;
   relativeToParent?: boolean;
   className?: string;
   overlayClassName?: string;
   contentClassName?: string;
+  panelClassName?: string;
+  bodyClassName?: string;
+}
+
+export interface ModalContentProps {
+  children: React.ReactNode;
+  title?: React.ReactNode;
+  titleClassName?: string;
+  panelClassName?: string;
+  bodyClassName?: string;
 }
 
 export interface UseModalOptions {
@@ -25,7 +39,7 @@ export interface UseModalReturn {
   open: () => void;
   close: () => void;
   toggle: () => void;
-  Modal: React.FC<{ children: React.ReactNode }>;
+  Modal: React.FC<ModalContentProps>;
 }
 
 const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
@@ -34,11 +48,15 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
       close,
       isOpen,
       children,
+      title,
+      titleClassName,
       closeOnOverlayClick = true,
       relativeToParent = false,
       className,
       overlayClassName,
       contentClassName,
+      panelClassName,
+      bodyClassName,
       ...props
     },
     ref
@@ -47,16 +65,14 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
 
     const closeModal = () => {
       setIsClosing(true);
-    }
+    };
 
     React.useEffect(() => {
       if (isOpen) {
-        // Prevent body scroll when modal is open
         if (!relativeToParent) {
           document.body.style.overflow = 'hidden';
         }
       } else if (isClosing) {
-        // Re-enable body scroll when modal closes
         if (!relativeToParent) {
           document.body.style.overflow = 'unset';
         }
@@ -93,29 +109,41 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
 
     const handleTransitionEnd = () => {
       if (isClosing) {
-        setIsClosing(false); // Reset closing state after animation
+        setIsClosing(false);
         close();
       }
     };
 
-    // Don't render anything if modal is not open and not in closing state
     if (!isOpen && !isClosing) {
       return null;
     }
+
+    const renderTitle = () => {
+      if (!title) {
+        return null;
+      }
+
+      if (typeof title === 'string') {
+        return (
+          <h2 className={cn('pt-2 text-lg font-bold text-center', titleClassName)}>
+            {title}
+          </h2>
+        );
+      }
+
+      return title;
+    };
 
     return (
       <div
         ref={ref}
         className={cn(
           'bg-transparent flex items-center justify-center',
-          relativeToParent
-            ? 'absolute inset-0'
-            : 'fixed inset-0 z-50',
+          relativeToParent ? 'absolute inset-0' : 'fixed inset-0 z-50',
           className
         )}
         {...props}
       >
-        {/* Overlay */}
         <div
           className={cn(
             'absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-200',
@@ -125,7 +153,6 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
           onClick={handleOverlayClick}
         />
 
-        {/* Content */}
         <div
           className={cn(
             'relative z-10 w-full transform transition-all duration-200',
@@ -134,7 +161,30 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
           )}
           onTransitionEnd={handleTransitionEnd}
         >
-          {children}
+          <div
+            className={cn(
+              'relative flex w-full max-h-[calc(100vh-2rem)] flex-col overflow-hidden',
+              panelClassName
+            )}
+          >
+            <div className="relative shrink-0 px-8 py-7">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="absolute left-4 top-4 h-8 w-8 rounded-full border border-gray-300 text-gray-500 hover:bg-gray-100"
+                onClick={closeModal}
+                aria-label="بستن"
+              >
+                <Icon size="sm">x</Icon>
+              </Button>
+              {renderTitle()}
+            </div>
+
+            <div className={cn('flex-1 overflow-y-auto px-8 pb-7', bodyClassName)}>
+              {children}
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -165,16 +215,20 @@ export const useModal = (options: UseModalOptions = {}): UseModalReturn => {
     setIsOpen(prev => !prev);
   }, []);
 
-  const ModalComponent: React.FC<{ children: React.ReactNode }> = React.useCallback(
-    ({ children }) => (
+  const ModalComponent: React.FC<ModalContentProps> = React.useCallback(
+    ({ children, title, titleClassName, panelClassName, bodyClassName }) => (
       <Modal
         close={close}
         isOpen={isOpen}
+        title={title}
+        titleClassName={titleClassName}
         closeOnOverlayClick={closeOnOverlayClick}
         relativeToParent={relativeToParent}
         className={className}
         overlayClassName={overlayClassName}
         contentClassName={contentClassName}
+        panelClassName={panelClassName}
+        bodyClassName={bodyClassName}
       >
         {children}
       </Modal>
