@@ -19,6 +19,7 @@ export interface InputPropsBase {
   iconNode?: React.ReactNode;
   /** Leading icon from an image source (used by other screens from master). */
   iconSrc?: StaticImageData | string;
+  iconElement?: React.ReactNode;
   validation?: AnySchema;
   errormessage?: string;
   noErrorMessage?: boolean;
@@ -53,6 +54,7 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     icon,
     iconNode,
     iconSrc,
+    iconElement,
     noErrorMessage,
     errormessage,
     disabled = false,
@@ -165,6 +167,12 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
           </span>
         ) : iconNode ? (
           <span className={iconPositionClasses}>{iconNode}</span>
+        ) : iconElement ? (
+          <span
+            className={`${backgroundColorToUse} absolute left-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center pointer-events-none`}
+          >
+            {iconElement}
+          </span>
         ) : iconSrc ? (
           <Image
             src={iconSrc}

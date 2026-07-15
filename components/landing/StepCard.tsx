@@ -1,15 +1,14 @@
-import Image from 'next/image';
 import { cn } from '@/src/lib/utils';
-import formIcon from '@/public/icons/landing/form.svg';
-import sendIcon from '@/public/icons/landing/send.svg';
-import doneRingIcon from '@/public/icons/landing/done-ring.svg';
-import archiveIcon from '@/public/icons/landing/archive.svg';
+import FormIcon from '@/public/icons/landing/form.svg';
+import SendIcon from '@/public/icons/landing/send.svg';
+import DoneRingIcon from '@/public/icons/landing/done-ring.svg';
+import ArchiveIcon from '@/public/icons/landing/archive.svg';
 
 const iconMap = {
-  form: formIcon,
-  send: sendIcon,
-  done: doneRingIcon,
-  archive: archiveIcon,
+  form: FormIcon,
+  send: SendIcon,
+  done: DoneRingIcon,
+  archive: ArchiveIcon,
 } as const;
 
 type StepCardProps = {
@@ -20,7 +19,7 @@ type StepCardProps = {
 };
 
 export function StepCard({ step, title, icon, className }: StepCardProps) {
-  const iconImage = iconMap[icon];
+  const Icon = iconMap[icon];
 
   return (
     <div
@@ -31,7 +30,7 @@ export function StepCard({ step, title, icon, className }: StepCardProps) {
     >
       <div className=' flex flex-col items-center gap-2.5 p-[10px]'>
         <div className="w-20 h-20 rounded-full bg-[#d2e8ff] flex items-center justify-center text-sky-08">
-          <Image src={iconImage} alt={title} width={48} height={48} />
+          <Icon className="h-12 w-12" aria-hidden />
         </div>
         <div className="flex flex-col items-center gap-1.5 text-center">
           <div className="p-[10px]">
