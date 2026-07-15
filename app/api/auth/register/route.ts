@@ -3,10 +3,10 @@ import { MOCK_AUTH, makeMockToken, tokenResponse } from "@/src/lib/auth/mock";
 import { sendApiRequest } from "@/src/lib/requestHelper";
 import { SignInResponse, SignUpRequest } from "@/types/api/auth";
 
-// Registration (no OTP). Forwards the sign-up payload to the backend and, on
-// success, sets the auth cookie so middleware treats the user as logged in.
-// Falls back to a mock success when MOCK_AUTH is on and the real call fails
-// (see lib/auth/mock.ts). Endpoint/payload are provisional — confirm with API docs.
+// Registration (no OTP). Payload matches the API RegisterDto (see SignUpRequest).
+// Forwards to the backend and, on success, sets the auth cookie so middleware
+// treats the user as logged in. Falls back to a mock success when MOCK_AUTH is on
+// and the real call fails (see lib/auth/mock.ts).
 export async function POST(req: Request) {
   const body = (await req.json()) as SignUpRequest;
 
