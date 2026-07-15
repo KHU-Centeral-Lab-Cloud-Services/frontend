@@ -56,6 +56,15 @@ const DYNAMIC_FIELDS: Record<string, string[]> = {
     [CustomerType.LEGAL]: ["companyName", "representativeNationalId"],
 };
 
+// UI type -> API `customerType` string. The spec does not enumerate these; values
+// are inferred from the RegisterDto field prefixes and should be confirmed with the backend.
+const API_CUSTOMER_TYPE: Record<string, string> = {
+    [CustomerType.FACULTY]: "professor",
+    [CustomerType.STUDENT]: "student",
+    [CustomerType.INDIVIDUAL]: "real",
+    [CustomerType.LEGAL]: "legal",
+};
+
 function renderField(key: string) {
     const f = FIELD[key];
     return (
@@ -89,27 +98,42 @@ export default function SignUpPage() {
         const parts = String(s2.fullName ?? "").trim().split(/\s+/);
         const firstName = parts[0] ?? "";
         const lastName = parts.length > 1 ? parts.slice(1).join(" ") : parts[0] ?? "";
+        const phone = s2.phoneNumber || undefined;
 
         const base: SignUpRequest = {
-            customerType,
-            email: s2.email, // collected on step 2
-            firstName,
-            lastName,
+            customerType: API_CUSTOMER_TYPE[customerType] ?? customerType,
+            email: s2.email,
             password: s2.password,
-            phoneNumber: s2.phoneNumber || undefined,
+            nationalId: step1Data.nationalId ?? "",
         };
-        if (customerType === CustomerType.LEGAL) {
-            return {
-                ...base,
-                companyNationalId: step1Data.companyNationalId,
-                companyName: step1Data.companyName,
-                representativeNationalId: step1Data.representativeNationalId,
-            };
+
+        switch (customerType) {
+            case CustomerType.FACULTY:
+                return { ...base, professorId: step1Data.facultyId, professorFirstName: firstName, professorLastName: lastName };
+            case CustomerType.STUDENT:
+                return { ...base, studentId: step1Data.studentId, studentFirstName: firstName, studentLastName: lastName };
+            case CustomerType.INDIVIDUAL:
+                return {
+                    ...base,
+                    realExternalFirstName: firstName,
+                    realExternalLastName: lastName,
+                    realExternalEmail: s2.email,
+                    realExternalNationalId: step1Data.nationalId,
+                    realExternalPhoneNumber: phone,
+                };
+            case CustomerType.LEGAL:
+                return {
+                    ...base,
+                    // For a company the primary national id is the representative's.
+                    nationalId: step1Data.representativeNationalId ?? "",
+                    legalExternalId: step1Data.companyNationalId,
+                    legalExternalName: step1Data.companyName,
+                    legalExternalPersonName: `${firstName} ${lastName}`.trim(),
+                    legalExternalPhoneNumber: phone,
+                };
+            default:
+                return base;
         }
-        const withNationalId: SignUpRequest = { ...base, nationalId: step1Data.nationalId };
-        if (customerType === CustomerType.FACULTY) withNationalId.facultyId = step1Data.facultyId;
-        if (customerType === CustomerType.STUDENT) withNationalId.studentId = step1Data.studentId;
-        return withNationalId;
     };
 
     // Step 2 — collect name + email + password and register.
