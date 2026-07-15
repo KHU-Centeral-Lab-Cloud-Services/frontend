@@ -15,6 +15,7 @@ export interface InputPropsBase {
   label: string;
   icon?: string;
   iconSrc?: StaticImageData | string;
+  iconElement?: React.ReactNode;
   validation?: AnySchema;
   errormessage?: string;
   noErrorMessage?: boolean;
@@ -48,6 +49,7 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
     label,
     icon,
     iconSrc,
+    iconElement,
     noErrorMessage,
     errormessage,
     disabled = false,
@@ -149,7 +151,13 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
         {inputJSX}
 
         {
-          iconSrc ? (
+          iconElement ? (
+            <span
+              className={`${backgroundColorToUse} absolute left-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center pointer-events-none`}
+            >
+              {iconElement}
+            </span>
+          ) : iconSrc ? (
             <Image
               src={iconSrc}
               alt=""
