@@ -238,7 +238,7 @@ export default function CreateServicePage() {
                                     <Button
                                         type="button"
                                         variant="outline"
-                                        className="w-[104px] rounded-2xl"
+                                        className="w-[104px] rounded-2xl border-gray-300 text-gray-600 hover:bg-gray-100 hover:border-gray-400 hover:text-gray-700 focus:ring-gray-300"
                                         onClick={() => router.push(ROUTES.ADMIN_DASHBOARD.SERVICES)}
                                     >
                                         {SERVICE_CREATE_PAGE.CANCEL_BUTTON}
