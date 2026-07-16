@@ -59,6 +59,7 @@ export default function CreateServicePage() {
 
     const [labs, setLabs] = useState<Lab[]>([]);
     const [coverImage, setCoverImage] = useState<File | null>(null);
+    const [preview, setPreview] = useState<string | null>(null);
     const [calculationBasis, setCalculationBasis] = useState(CALCULATION_BASIS_DEFAULT);
     const [description, setDescription] = useState("");
 
@@ -81,8 +82,11 @@ export default function CreateServicePage() {
     }, []);
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files?.[0]) setCoverImage(e.target.files[0]);
-    };
+        const file = e.target.files?.[0];
+            if (!file) return;
+            setCoverImage(file);
+            setPreview(URL.createObjectURL(file));
+                };
 
     const handleGoToBuilder = (data: FieldValues) => {
         setDraft({
@@ -200,16 +204,23 @@ export default function CreateServicePage() {
                     {/* ستون ۲ (وسط): آپلود عکس */}
                     <label className="relative w-[250px] h-[150px] rounded-xl bg-white shadow-e7 cursor-pointer flex-shrink-0">
                         <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
-                        <div className="absolute inset-[13px] flex items-center justify-center rounded-xl border border-dashed border-sky-09 text-center">
-                            {coverImage ? (
-                                <span className="text-xs text-sky-10">{coverImage.name}</span>
+                        <div className="absolute inset-[13px] flex flex-col  items-center justify-center rounded-xl border border-dashed border-sky-09 text-center">
+                            {preview ? (
+                                <Image
+                                    src={preview}
+                                    alt="Preview"
+                                    width={250}
+                                    height={150}
+                                    unoptimized
+                                    className="w-full h-full object-cover rounded-xl"
+                                />
                             ) : (
-                                <div className="flex flex-col items-center gap-6">
-                                    <span className="max-w-[120px] text-[12px] text-sky-10">
+                                <>
+                                    <span className="text-xs text-sky-10 pb-3">
                                         {SERVICE_CREATE_PAGE.UPLOAD_TEXT}
                                     </span>
-                                    <Image src={LoadList} alt="Upload" width={46} height={24} />
-                                </div>
+                                    <Image src={LoadList} alt="" />
+                                </>
                             )}
                         </div>
                     </label>
