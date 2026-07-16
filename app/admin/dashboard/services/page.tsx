@@ -78,8 +78,8 @@ export default function AdminServicesPage() {
                     requestCount: service.request_count,
                     createdAt: service.created_at,
                     actions: (
-                        <Button variant="outline" size="sm" className="rounded-3xl">
-                            مدیریت
+                        <Button variant="outline" className="rounded-3xl">
+                            ویرایش
                         </Button>
                     ),
                 }))}
