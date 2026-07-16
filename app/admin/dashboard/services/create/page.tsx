@@ -27,9 +27,9 @@ import { getToken } from "@/src/lib/auth/token";
 import { FieldValues } from "react-hook-form";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { FieldTypeSpecificSettings } from "@/components/common/formBuilder/fieldTypeSettings";
 
 const CALCULATION_BASIS_DEFAULT = "hour";
-
 
 interface CanvasItem {
     id: string;
@@ -40,6 +40,8 @@ interface CanvasItem {
     required: boolean;
     min?: number;
     max?: number;
+    options?: string[];     
+    placeholder?: string; 
 }
 
 interface ServiceDraft {
@@ -108,23 +110,26 @@ export default function CreateServicePage() {
     };
 
     const handleDrop = (e: React.DragEvent) => {
-        e.preventDefault();
-        setIsDraggingOver(false);
-        const index = Number(e.dataTransfer.getData("text/plain"));
-        const questionType = FORM_BUILDER_QUESTION_TYPES[index];
-        if (!questionType) return;
-        const newField: CanvasItem = {
-            id: `${Date.now()}-${canvasItems.length}`,
-            label: questionType.label,
-            type: questionType.type,
-            question: "",
-            description: "",
-            required: false,
-        };
-        setCanvasItems((prev) => [...prev, newField]);
-        setActiveFieldId(newField.id);
-        openFieldModal();
+    e.preventDefault();
+    setIsDraggingOver(false);
+    const index = Number(e.dataTransfer.getData("text/plain"));
+    const questionType = FORM_BUILDER_QUESTION_TYPES[index];
+    if (!questionType) return;
+    const newField: CanvasItem = {
+        id: `${Date.now()}-${canvasItems.length}`,
+        label: questionType.label,
+        type: questionType.type,
+        question: "",
+        description: "",
+        required: false,
+        ...(questionType.type === "radiobutton" || questionType.type === "checkbox"
+            ? { options: [""] }
+            : {}),
     };
+    setCanvasItems((prev) => [...prev, newField]);
+    setActiveFieldId(newField.id);
+    openFieldModal();
+};
 
     const handleRemoveItem = (id: string) => {
         setCanvasItems((prev) => prev.filter((item) => item.id !== id));
@@ -156,6 +161,12 @@ export default function CreateServicePage() {
             description: item.description,
             required: item.required,
             ...(item.type === "range" ? { min: item.min, max: item.max } : {}),
+    ...(item.type === "radiobutton" || item.type === "checkbox"
+        ? { options: (item.options ?? []).filter(Boolean) }
+        : {}),
+    ...(item.type === "text" || item.type === "textarea" || item.type === "number"
+        ? { placeholder: item.placeholder ?? "" }
+        : {}),
         }));
 
         const formData = new FormData();
@@ -341,7 +352,7 @@ export default function CreateServicePage() {
                                 key={item.label}
                                 draggable
                                 onDragStart={(e) => handleDragStart(e, index)}
-                                className="flex items-center gap-2 bg-white border border-gray-100 rounded-xl p-2 text-sm cursor-grab active:cursor-grabbing hover:shadow-md transition"
+                                className="flex items-center gap-2 bg-white border border-gray-100 rounded-xl p-3 cursor-grab active:cursor-grabbing hover:shadow-md transition"
                             >
                                 <Image src={item.icon} alt={item.label} width={20} height={20} draggable={false} />
                                 {item.label}
@@ -374,6 +385,16 @@ export default function CreateServicePage() {
                                     {index + 1}
                                 </span>
                                 <span className="text-sm">{item.question || item.label}</span>
+
+                                {item.type === "range" && item.min !== undefined && item.max !== undefined && (
+                                    <span className="text-xs text-gray-400">({item.min} تا {item.max})</span>
+                                )}
+                                {(item.type === "radiobutton" || item.type === "checkbox") && item.options?.length ? (
+                                    <span className="text-xs text-gray-400">
+                                        {item.options.filter(Boolean).length} گزینه
+                                    </span>
+                                ) : null}
+
                                 <button
                                     onClick={(e) => { e.stopPropagation(); handleRemoveItem(item.id); }}
                                     className="mr-auto text-gray-400 hover:text-destructive text-xs"
@@ -410,38 +431,25 @@ export default function CreateServicePage() {
                             />
                         </div>
 
-                        <div className="flex flex-col gap-1">
-                            <label className="text-xs font-bold pr-1">{FIELD_MODAL.DESCRIPTION_LABEL}</label>
-                            <textarea
-                                value={activeField.description}
-                                onChange={(e) => handleUpdateActiveField({ description: e.target.value })}
-                                placeholder={FIELD_MODAL.DESCRIPTION_PLACEHOLDER}
-                                className="w-full h-20 border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
-                            />
-                        </div>
+                        {activeField.type !== "checkbox" &&
+                            activeField.type !== "radiobutton" && (
+                                <div className="flex flex-col gap-1">
+                                    <label className="text-xs font-bold pr-1">
+                                        {FIELD_MODAL.DESCRIPTION_LABEL}
+                                    </label>
 
-                        {activeField.type === "range" && (
-                            <div className="flex items-center gap-4">
-                                <div className="flex flex-col gap-1 flex-1">
-                                    <label className="text-xs font-bold pr-1">حداقل (Min)</label>
-                                    <input
-                                        type="number"
-                                        value={activeField.min ?? ""}
-                                        onChange={(e) => handleUpdateActiveField({ min: Number(e.target.value) })}
-                                        className="w-full h-10 border border-gray-300 rounded-xl px-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
+                                    <textarea
+                                        value={activeField.description}
+                                        onChange={(e) =>
+                                            handleUpdateActiveField({ description: e.target.value })
+                                        }
+                                        placeholder={FIELD_MODAL.DESCRIPTION_PLACEHOLDER}
+                                        className="w-full h-20 border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1 flex-1">
-                                    <label className="text-xs font-bold pr-1">حداکثر (Max)</label>
-                                    <input
-                                        type="number"
-                                        value={activeField.max ?? ""}
-                                        onChange={(e) => handleUpdateActiveField({ max: Number(e.target.value) })}
-                                        className="w-full h-10 border border-gray-300 rounded-xl px-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
-                                    />
-                                </div>
-                            </div>
-                        )}
+                            )}
+
+                        <FieldTypeSpecificSettings field={activeField} onUpdate={handleUpdateActiveField} />
 
                         <label className="flex items-center justify-between cursor-pointer">
                             <span className="text-sm">{FIELD_MODAL.REQUIRED_LABEL}</span>
