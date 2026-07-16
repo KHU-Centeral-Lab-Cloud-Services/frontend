@@ -21,7 +21,7 @@ import {
     FORM_BUILDER_QUESTION_TYPES,
 } from "@/constants/ui";
 import { API_URLS, ROUTES } from "@/constants/config";
-import { serviceNameValidator, baseCostValidator, deviceCodeValidator } from "@/src/lib/validation";
+import { serviceNameValidator, baseCostValidator, deviceCodeValidator, serviceLabValidator, } from "@/src/lib/validation";
 import axiosClient from "@/src/lib/axiosClient";
 import { getToken } from "@/src/lib/auth/token";
 import { FieldValues } from "react-hook-form";
@@ -262,6 +262,7 @@ export default function CreateServicePage() {
                                     name="labCode"
                                     label="آزمایشگاه"
                                     iconSrc={FlaskLight}
+                                    validation={serviceLabValidator}
                                     options={[
                                         {
                                             label: "یک آزمایشگاه انتخاب کنید",
