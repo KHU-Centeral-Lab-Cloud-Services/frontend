@@ -8,6 +8,7 @@ import { Lab } from "@/types/lab";
 import { useModal } from "@/components/common/modal";
 import LoadList from "@/public/icons/server/create/Load_list.svg";
 import ServerLight from "@/public/icons/server/create/Server_light.svg";
+import FlaskLight from "@/public/icons/server/create/Flask_light.svg";
 import MoneyLight from "@/public/icons/server/create/Money_light.svg";
 import desktopLight from "@/public/icons/server/create/desktop_light.svg";
 import DeskDuotone from "@/public/icons/server/create/Desk_duotone.svg";
@@ -29,10 +30,10 @@ import { useRouter } from "next/navigation";
 
 const CALCULATION_BASIS_DEFAULT = "hour";
 
+
 interface CanvasItem {
     id: string;
     label: string;
-    color: string;
     type: string;
     question: string;
     description: string;
@@ -57,7 +58,6 @@ export default function CreateServicePage() {
     const [draft, setDraft] = useState<ServiceDraft | null>(null);
 
     const [labs, setLabs] = useState<Lab[]>([]);
-    const [selectedLabCode, setSelectedLabCode] = useState("");
     const [coverImage, setCoverImage] = useState<File | null>(null);
     const [calculationBasis, setCalculationBasis] = useState(CALCULATION_BASIS_DEFAULT);
     const [description, setDescription] = useState("");
@@ -89,7 +89,7 @@ export default function CreateServicePage() {
             name: data.name,
             baseCost: data.baseCost,
             deviceCode: data.deviceCode,
-            labCode: selectedLabCode,
+            labCode: data.labCode,
             calculationBasis,
             description,
             coverImage,
@@ -99,7 +99,6 @@ export default function CreateServicePage() {
 
     // Drag & Drop
     const handleDragStart = (e: React.DragEvent, index: number) => {
-        console.log("drag start", index);
         e.dataTransfer.effectAllowed = "move";
         e.dataTransfer.setData("text/plain", index.toString());
     };
@@ -108,13 +107,11 @@ export default function CreateServicePage() {
         e.preventDefault();
         setIsDraggingOver(false);
         const index = Number(e.dataTransfer.getData("text/plain"));
-        console.log("drag start", index);
         const questionType = FORM_BUILDER_QUESTION_TYPES[index];
         if (!questionType) return;
         const newField: CanvasItem = {
             id: `${Date.now()}-${canvasItems.length}`,
             label: questionType.label,
-            color: questionType.color,
             type: questionType.type,
             question: "",
             description: "",
@@ -260,19 +257,22 @@ export default function CreateServicePage() {
                                     iconSrc={desktopLight}
                                     validation={deviceCodeValidator}
                                 />
-                                <div className="flex flex-col gap-1">
-                                    <select
-                                        value={selectedLabCode}
-                                        onChange={(e) => setSelectedLabCode(e.target.value)}
-                                        required
-                                        className="w-full h-[38px] border border-gray-300 rounded-xl px-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
-                                    >
-                                        <option value="" disabled>یک آزمایشگاه انتخاب کنید</option>
-                                        {labs.map((lab) => (
-                                            <option key={lab.code} value={lab.code}>{lab.name}</option>
-                                        ))}
-                                    </select>
-                                </div>
+                                <Input
+                                    type="select"
+                                    name="labCode"
+                                    label="آزمایشگاه"
+                                    iconSrc={FlaskLight}
+                                    options={[
+                                        {
+                                            label: "یک آزمایشگاه انتخاب کنید",
+                                            value: "",
+                                        },
+                                        ...labs.map((lab) => ({
+                                            label: lab.name,
+                                            value: lab.code,
+                                        })),
+                                    ]}
+                                />
                             </div>
 
                             {/* محاسبه بر اساس */}
@@ -303,7 +303,7 @@ export default function CreateServicePage() {
                             </div>
 
                             <p className="flex items-center gap-2 text-[10px] font-bold text-destructive">
-                                <Image src={AlarmFill} alt="" width={16} height={16} />
+                                <Image src={AlarmFill} alt="" width={16} height={16} className="pb-1" />
                                 {SERVICE_CREATE_PAGE.FORM_BUILDER_NOTICE}
                             </p>
                         </Form>
@@ -339,7 +339,8 @@ export default function CreateServicePage() {
                 </div>
 
                 <div
-                    onDragOver={(e) => { e.preventDefault(); setIsDraggingOver(true); }}
+                    onDragOver={(e) => { e.preventDefault(); setIsDraggingOver(true);}}
+
                     onDragLeave={() => setIsDraggingOver(false)}
                     onDrop={handleDrop}
                     className={`flex-1 min-h-[400px] rounded-xl border-2 border-dashed p-4 flex flex-col gap-3 transition ${isDraggingOver ? "border-sky-09 bg-sky-01" : "border-gray-200"}`}
@@ -357,7 +358,7 @@ export default function CreateServicePage() {
                                 onClick={() => handleFieldClick(item.id)}
                                 className="flex items-center gap-3 bg-white rounded-xl p-3 shadow-e7 cursor-pointer hover:ring-2 hover:ring-sky-06 transition"
                             >
-                                <span className="flex items-center justify-center w-6 h-6 rounded-full text-white text-xs font-bold flex-shrink-0" style={{ backgroundColor: item.color }}>
+                                <span className="flex items-center justify-center w-6 h-6 rounded-full text-white text-xs font-bold flex-shrink-0">
                                     {index + 1}
                                 </span>
                                 <span className="text-sm">{item.question || item.label}</span>

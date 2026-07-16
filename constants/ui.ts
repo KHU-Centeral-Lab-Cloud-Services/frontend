@@ -312,7 +312,7 @@ export const SERVICE_CREATE_PAGE = {
   DESCRIPTION_PLACEHOLDER: "توضیحات خدمت را وارد کنید",
   LAB_LABEL : "آزمایشگاه",
   LAB_PLACEHOLDER: "توضیحات خدمت را وارد کنید",
-  NEXT_BUTTON: "بعدی",
+  NEXT_BUTTON: "ذخیره جزئیات",
   CALCULATION_BASIS_LABEL: "محاسبه بر اساس:",
   CALCULATION_BASIS_OPTIONS: [    
     { value: "minute", label: "دقیقه" },
