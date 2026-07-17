@@ -25,20 +25,18 @@ export default function AdminServicesPage() {
     const [services, setServices] = useState<Service[]>([]);
 
     // const fetchServices = async () => {
-    //     const token = await getToken();
+    //     //const token = await getToken();
     //     const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL, {
     //         // headers: { Authorization: `Bearer ${token}` },
     //     });
     //     setServices(res.data.results);
     // };
     const fetchServices = async () => {
-    const token = await getToken();
     const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
     });
-
     setServices(res.data.results);
 };
 
@@ -70,19 +68,39 @@ export default function AdminServicesPage() {
 
             <DataTable
                 columns={SERVICE_PAGE_DATA_TABLE_COLUMNS}
-                data={services.map((service) => ({
-                    key: service.url,
-                    serviceName: service.name,
-                    lab: service.lab,
-                    creator: service.creator,
-                    requestCount: service.request_count,
-                    createdAt: service.created_at,
-                    actions: (
-                        <Button variant="outline" className="rounded-3xl">
-                            ویرایش
-                        </Button>
-                    ),
-                }))}
+                data={services.map((service) => {
+                    const code = service.url.split("/").filter(Boolean).pop();
+
+                    return {
+                        key: code ?? service.url,
+
+                        serviceName: (
+                            <Link
+                                href={`/admin/dashboard/services/${code}`}
+                                className="text-sky-09 hover:underline cursor-pointer"
+                            >
+                                {service.name}
+                            </Link>
+                        ),
+
+                        lab: service.lab,
+
+                        creator: service.creator,
+
+                        requestCount: service.request_count,
+
+                        createdAt: service.created_at,
+
+                        actions: (
+                            <Button
+                                variant="outline"
+                                className="rounded-3xl"
+                            >
+                                ویرایش
+                            </Button>
+                        ),
+                    };
+                })}
                 pagination={true}
                 pageSize={7}
             />
