@@ -103,9 +103,6 @@ export default function ServiceDetailPage() {
               <span className="font-semibold">کارشناس:</span>
               <span>-</span>
 
-              <span className="font-semibold">ایمیل کارشناس:</span>
-              <span>-</span>
-
               <span className="font-semibold">تاریخ ساخت:</span>
               <span>-</span>
 
@@ -113,11 +110,11 @@ export default function ServiceDetailPage() {
               <span>{service.lab}</span>
 
               <span className="font-semibold">محاسبه بر اساس:</span>
-              <span>واحد نمونه</span>
+              <span>{service.price.measurement_unit}</span>
 
               <span className="font-semibold">هزینه پایه:</span>
               <span>
-                {service.price.base_price} {service.price.measurement_unit}
+                {service.price.base_price} 
               </span>
             </div>
           </div>
