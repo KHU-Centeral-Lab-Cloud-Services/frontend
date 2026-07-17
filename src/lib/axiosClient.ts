@@ -1,7 +1,8 @@
 import axios, { InternalAxiosRequestConfig } from "axios";
+import { getToken } from "@/src/lib/auth/token";
 
 const axiosClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL, // Base URL for all API calls
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
   headers: {
     "Cache-Control": "no-cache, no-store, must-revalidate",
     Pragma: "no-cache",
@@ -9,14 +10,19 @@ const axiosClient = axios.create({
   },
 });
 
-// Add a request interceptor to customize caching for specific requests
-axiosClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+axiosClient.interceptors.request.use(async (config: InternalAxiosRequestConfig) => {
   if (config.headers?.["use-cache"]) {
-    // Enable caching for this request
     delete config.headers["Cache-Control"];
     delete config.headers["Pragma"];
     delete config.headers["Expires"];
   }
+
+  const token = (await getToken()) || process.env.NEXT_PUBLIC_DEV_JWT;
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
   return config;
 });
 
