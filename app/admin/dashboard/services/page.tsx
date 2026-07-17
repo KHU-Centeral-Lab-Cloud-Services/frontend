@@ -67,7 +67,6 @@ export default function AdminServicesPage() {
         try {
             setIsDeleting(true);
 
-            // اندپوینت bulk نداریم، پس برای هر code جدا PATCH میزنیم
             await Promise.all(
                 Array.from(selectedKeys).map((code) =>
                     axiosClient.patch(`${API_URLS.ADMIN.SERVICES.UPDATE_BASE}${code}/`, {
@@ -100,7 +99,7 @@ export default function AdminServicesPage() {
             </div>
 
             {/* تب فعال / غیرفعال */}
-            <div className="flex items-center gap-2 border-b border-gray-200">
+            <div className="flex items-center gap-2">
                 {tabs.map((tab) => (
                     <button
                         key={tab.key}
@@ -116,23 +115,23 @@ export default function AdminServicesPage() {
                 ))}
             </div>
 
-            {/* دکمه‌های حذف و انصراف - فقط وقتی row ای سلکت شده */}
             {selectedKeys.size > 0 && (
-                <div className="flex items-center gap-2">
-                    <Button
-                        className="rounded-3xl bg-red-500 hover:bg-red-600 text-white"
-                        onClick={handleDeleteSelected}
-                        disabled={isDeleting}
-                    >
-                        {isDeleting ? "در حال حذف..." : `حذف (${selectedKeys.size})`}
-                    </Button>
+                <div className="flex items-center justify-end gap-6">
                     <Button
                         variant="outline"
-                        className="rounded-3xl"
+                        className="w-[110px] h-[30px] rounded-full border-[#8B8B8B] text-[#8B8B8B] bg-white hover:bg-gray-50 hover:text-[#8B8B8B]"
                         onClick={handleCancelSelection}
                         disabled={isDeleting}
                     >
-                        انصراف
+                        لغو
+                    </Button>
+
+                    <Button
+                        className="w-[110px] h-[30px] rounded-full border border-[#FF3B3B] text-[#FF3B3B] bg-white hover:bg-red-50"
+                        onClick={handleDeleteSelected}
+                        disabled={isDeleting}
+                    >
+                        {isDeleting ? "در حال غیرفعال کردن..." : `غیرفعال کردن`}
                     </Button>
                 </div>
             )}
