@@ -77,6 +77,37 @@ export function FieldTypeSpecificSettings<T extends CanvasItemFieldSettings>({
                     </div>
                 </div>
             );
+            case "number":
+            return (
+                <div className="flex items-center gap-4">
+                    <div className="flex flex-col gap-1 flex-1">
+                        <label className="text-xs font-bold pr-1">حداقل (Min)</label>
+                        <input
+                            type="number"
+                            value={field.min ?? ""}
+                            onChange={(e) =>
+                                onUpdate({
+                                    min: e.target.value ? Number(e.target.value) : undefined,
+                                } as Partial<T>)
+                            }
+                            className="w-full h-10 border border-gray-300 rounded-xl px-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
+                        />
+                    </div>
+                    <div className="flex flex-col gap-1 flex-1">
+                        <label className="text-xs font-bold pr-1">حداکثر (Max)</label>
+                        <input
+                            type="number"
+                            value={field.max ?? ""}
+                            onChange={(e) =>
+                                onUpdate({
+                                    max: e.target.value ? Number(e.target.value) : undefined,
+                                } as Partial<T>)
+                            }
+                            className="w-full h-10 border border-gray-300 rounded-xl px-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
+                        />
+                    </div>
+                </div>
+            );
         case "range":
             return (
                 <div className="flex items-center gap-4">

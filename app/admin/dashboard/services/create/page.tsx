@@ -168,8 +168,11 @@ export default function CreateServicePage() {
             regex: item.regex ?? "",
         }
         : {}),
-    ...(item.type === "number"
-        ? { placeholder: item.placeholder ?? "" }
+     ...(item.type === "number"
+        ? {
+            min: item.min,
+            max: item.max,
+        }
         : {}),
     ...(item.type === "radiobutton" || item.type === "checkbox"
         ? { options: (item.options ?? []).filter(Boolean) }
