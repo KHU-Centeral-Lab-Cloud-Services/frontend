@@ -25,6 +25,13 @@ interface FormProps<T extends FieldValues> {
   children: ReactNode;
   defaultValues?: FieldValues;
   className?: string;
+  /**
+   * When validation runs. Defaults to "onSubmit": nothing is flagged as invalid
+   * until the user actually submits, so empty/untouched fields don't show errors
+   * the moment the form opens. After the first submit we re-validate on change so
+   * errors clear as the user fixes them.
+   */
+  mode?: "onSubmit" | "onBlur" | "onChange" | "onTouched" | "all";
 }
 
 interface ChildProps {
@@ -47,6 +54,7 @@ function Form({
   customSubmitButton,
   defaultValues,
   className,
+  mode = 'onSubmit',
 }: FormProps<FieldValues>) {
   const validationSchema = useMemo(() => {
     return extractValidationSchemaFromFields(children);
@@ -56,13 +64,15 @@ function Form({
 
   const methods = useForm<FieldValues>({
     resolver: yupResolver(schema),
-    mode: 'all',
+    mode,
+    // Once the user has submitted once, re-check as they type so errors clear.
+    reValidateMode: 'onChange',
     defaultValues,
   });
 
   const {
     handleSubmit,
-    formState: { isValid, isSubmitting },
+    formState: { isSubmitting },
     trigger,
   } = methods;
 
@@ -86,7 +96,10 @@ function Form({
     variant: "default" as const,
     type: "submit" as const,
     size: (hasCancelButton ? "default" : "icon") as ButtonProps["size"],
-    disabled: !isValid || isSubmitting || customSubmitButton?.props.disabled,
+    // Keep the button clickable so submitting is what surfaces validation
+    // errors (we no longer block on isValid, which would stay false until the
+    // first submit in onSubmit mode). Only block while a submit is in flight.
+    disabled: isSubmitting || customSubmitButton?.props.disabled,
     children: isSubmitting ? <Loading /> : customSubmitButton ?
       (customSubmitButton.props.children instanceof Array ? customSubmitButton.props.children.map((v) => React.cloneElement(v, { key: `fcb-${v.i}-${Math.random().toString()}` })) : customSubmitButton.props.children)
       : submitText
@@ -153,7 +166,6 @@ const extractValidationSchemaFromFields = (
   };
 
   traverse(children);
-  console.log('schema ', schema);
   return schema;
 };
 

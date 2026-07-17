@@ -22,6 +22,9 @@ import {
     facultyOrStudentIdValidator,
     fullNameValidator,
     nationalIdValidator,
+    normalizeIranPhone,
+    toLatinDigits,
+    optionalCompanyPhoneValidator,
     optionalPhoneValidator,
     passwordRepeatValidator,
     strongPasswordValidator,
@@ -30,30 +33,31 @@ import {
 import { useRouter } from "next/navigation";
 import { CustomerType } from "@/types/api/user";
 
-type FieldMeta = { name: string; label: string; validation: AnySchema; iconNode?: ReactNode; note?: string };
+type FieldMeta = { name: string; label: string; validation: AnySchema; iconNode?: ReactNode; note?: string; numeric?: boolean; ltr?: boolean; placeholder?: string };
 
 const FIELD: Record<string, FieldMeta> = {
-    nationalId: { name: "nationalId", label: SIGNUP_FORM.NATIONAL_ID_LABEL, validation: nationalIdValidator, iconNode: <IdCardIcon /> },
-    companyNationalId: { name: "companyNationalId", label: SIGNUP_FORM.COMPANY_NATIONAL_ID_LABEL, validation: companyNationalIdValidator, iconNode: <IdCardIcon /> },
-    facultyId: { name: "facultyId", label: SIGNUP_FORM.FACULTY_ID_LABEL, validation: facultyOrStudentIdValidator, note: SIGNUP_FORM.FACULTY_ID_NOTE },
-    studentId: { name: "studentId", label: SIGNUP_FORM.STUDENT_ID_LABEL, validation: studentIdValidator, note: SIGNUP_FORM.STUDENT_ID_NOTE },
+    nationalId: { name: "nationalId", label: SIGNUP_FORM.NATIONAL_ID_LABEL, validation: nationalIdValidator, iconNode: <IdCardIcon />, numeric: true },
+    companyNationalId: { name: "companyNationalId", label: SIGNUP_FORM.COMPANY_NATIONAL_ID_LABEL, validation: companyNationalIdValidator, iconNode: <IdCardIcon />, numeric: true },
+    facultyId: { name: "facultyId", label: SIGNUP_FORM.FACULTY_ID_LABEL, validation: facultyOrStudentIdValidator, note: SIGNUP_FORM.FACULTY_ID_NOTE, numeric: true },
+    studentId: { name: "studentId", label: SIGNUP_FORM.STUDENT_ID_LABEL, validation: studentIdValidator, note: SIGNUP_FORM.STUDENT_ID_NOTE, numeric: true },
     companyName: { name: "companyName", label: SIGNUP_FORM.COMPANY_NAME_LABEL, validation: companyNameValidator, iconNode: <BuildingIcon /> },
-    representativeNationalId: { name: "representativeNationalId", label: SIGNUP_FORM.REP_NATIONAL_ID_LABEL, validation: nationalIdValidator, iconNode: <IdCardIcon /> },
+    companyPhone: { name: "companyPhone", label: SIGNUP_FORM.COMPANY_PHONE_LABEL, validation: optionalCompanyPhoneValidator, iconNode: <PhoneIcon />, ltr: true, placeholder: "02112345678" },
 };
 
-// Step 1: the top "primary id" field per type, and the dynamic fields shown below the role radios.
-const PRIMARY_ID_FIELD: Record<string, string> = {
-    [CustomerType.FACULTY]: "nationalId",
-    [CustomerType.STUDENT]: "nationalId",
-    [CustomerType.INDIVIDUAL]: "nationalId",
-    [CustomerType.LEGAL]: "companyNationalId",
-};
+// The top "primary id" field is ALWAYS `nationalId` (same field name for every
+// customer type) so its value persists when the user switches type and its
+// position never shifts. For a legal entity it's the representative's national
+// id — only the label changes (see primaryIdLabel below).
+const primaryIdLabel = (type: string) =>
+    type === CustomerType.LEGAL ? SIGNUP_FORM.REP_NATIONAL_ID_LABEL : SIGNUP_FORM.NATIONAL_ID_LABEL;
 
+// Fields shown below the role radios, per type. For legal: company name, the
+// company's national id, and the (optional) company phone.
 const DYNAMIC_FIELDS: Record<string, string[]> = {
     [CustomerType.FACULTY]: ["facultyId"],
     [CustomerType.STUDENT]: ["studentId"],
     [CustomerType.INDIVIDUAL]: [],
-    [CustomerType.LEGAL]: ["companyName", "representativeNationalId"],
+    [CustomerType.LEGAL]: ["companyName", "companyNationalId", "companyPhone"],
 };
 
 // UI type -> API `customerType` string. The spec does not enumerate these; values
@@ -65,12 +69,24 @@ const API_CUSTOMER_TYPE: Record<string, string> = {
     [CustomerType.LEGAL]: "legal",
 };
 
-function renderField(key: string) {
+function renderField(key: string, labelOverride?: string) {
     const f = FIELD[key];
+    // Note is a gray helper hint shown BELOW the field's own error message, so
+    // the two never overlap and a wrong value still surfaces a real error.
     return (
         <div key={f.name} className="space-y-1">
-            <Input name={f.name} type="text" label={f.label} iconNode={f.iconNode} validation={f.validation} noErrorMessage={Boolean(f.note)} />
-            {f.note && <p className="text-destructive text-[10px] font-semibold leading-5 px-1 text-center">{f.note}</p>}
+            <Input
+                name={f.name}
+                type="text"
+                inputMode={f.numeric ? "numeric" : undefined}
+                dir={f.ltr ? "ltr" : undefined}
+                className={f.ltr ? "text-left" : undefined}
+                placeholder={f.placeholder}
+                label={labelOverride ?? f.label}
+                iconNode={f.iconNode}
+                validation={f.validation}
+            />
+            {f.note && <p className="text-gray-400 text-[10px] leading-5 px-1 text-center">{f.note}</p>}
         </div>
     );
 }
@@ -98,38 +114,45 @@ export default function SignUpPage() {
         const parts = String(s2.fullName ?? "").trim().split(/\s+/);
         const firstName = parts[0] ?? "";
         const lastName = parts.length > 1 ? parts.slice(1).join(" ") : parts[0] ?? "";
-        const phone = s2.phoneNumber || undefined;
+        // Normalise phones to +98XXXXXXXXXX before sending (tolerant of 09…, 9…,
+        // +98…, Persian digits, etc.).
+        const phone = normalizeIranPhone(s2.phoneNumber);
+        const companyPhone = normalizeIranPhone(step1Data.companyPhone);
+        // Convert any Persian/Arabic digits to Latin before sending.
+        const toLatin = (v: unknown) => (v ? toLatinDigits(String(v)) : v);
+        const nationalId = String(toLatin(step1Data.nationalId) ?? "");
 
         const base: SignUpRequest = {
             customerType: API_CUSTOMER_TYPE[customerType] ?? customerType,
             email: s2.email,
             password: s2.password,
-            nationalId: step1Data.nationalId ?? "",
+            nationalId,
         };
 
         switch (customerType) {
             case CustomerType.FACULTY:
-                return { ...base, professorId: step1Data.facultyId, professorFirstName: firstName, professorLastName: lastName };
+                return { ...base, professorId: toLatin(step1Data.facultyId) as string, professorFirstName: firstName, professorLastName: lastName };
             case CustomerType.STUDENT:
-                return { ...base, studentId: step1Data.studentId, studentFirstName: firstName, studentLastName: lastName };
+                return { ...base, studentId: toLatin(step1Data.studentId) as string, studentFirstName: firstName, studentLastName: lastName };
             case CustomerType.INDIVIDUAL:
                 return {
                     ...base,
                     realExternalFirstName: firstName,
                     realExternalLastName: lastName,
                     realExternalEmail: s2.email,
-                    realExternalNationalId: step1Data.nationalId,
+                    realExternalNationalId: nationalId,
                     realExternalPhoneNumber: phone,
                 };
             case CustomerType.LEGAL:
                 return {
                     ...base,
-                    // For a company the primary national id is the representative's.
-                    nationalId: step1Data.representativeNationalId ?? "",
-                    legalExternalId: step1Data.companyNationalId,
+                    // For a company the primary national id (top field) is the
+                    // representative's; the company's own id goes in legalExternalId.
+                    nationalId,
+                    legalExternalId: toLatin(step1Data.companyNationalId) as string,
                     legalExternalName: step1Data.companyName,
                     legalExternalPersonName: `${firstName} ${lastName}`.trim(),
-                    legalExternalPhoneNumber: phone,
+                    legalExternalPhoneNumber: companyPhone,
                 };
             default:
                 return base;
@@ -140,8 +163,10 @@ export default function SignUpPage() {
     const handleStep2Submit = async (data: FieldValues) => {
         await sendApiRequest<SignUpRequest, SignInResponse>(
             {
-                baseURL: process.env.NEXT_PUBLIC_BASE_URL,
-                url: API_URLS.AUTH.NEXT_SIGNUP,
+                // Call the backend directly (NEXT_PUBLIC_API_BASE_URL), using the
+                // real /auth/register route from the OpenAPI schema.
+                baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
+                url: API_URLS.AUTH.REGISTER,
                 method: "POST",
                 data: buildPayload(data),
             },
@@ -167,7 +192,7 @@ export default function SignUpPage() {
                         <Input type="text" name="email" label={SIGNUP_COMPLETE_FORM.EMAIL} validation={emailValidator} iconNode={<EmailIcon />} placeholder="ایمیل خود را وارد کنید" />
                         <Input type="password" name="password" label={SIGNUP_COMPLETE_FORM.PASSWORD} validation={strongPasswordValidator} />
                         <Input type="password" name="confirmPassword" label={SIGNUP_COMPLETE_FORM.CONFIRM_PASSWORD} validation={passwordRepeatValidator} />
-                        <Input type="text" name="phoneNumber" label={SIGNUP_COMPLETE_FORM.PHONE_OPTIONAL} validation={optionalPhoneValidator} iconNode={<PhoneIcon />} />
+                        <Input type="tel" name="phoneNumber" dir="ltr" className="text-left" placeholder="09123456789" label={SIGNUP_COMPLETE_FORM.PHONE_OPTIONAL} validation={optionalPhoneValidator} iconNode={<PhoneIcon />} />
                     </Form>
                     <Button type="button" variant="link" className="m-0 p-0" onClick={() => setStep(1)}>
                         {SIGNUP_COMPLETE_FORM.BACK_BUTTON}
@@ -181,7 +206,7 @@ export default function SignUpPage() {
                         </div>
 
                         <Form onSubmit={handleStep1Submit} className="space-y-5" submitText={SIGNUP_FORM.NEXT_BUTTON} defaultValues={step1Data}>
-                            {renderField(PRIMARY_ID_FIELD[customerType])}
+                            {renderField("nationalId", primaryIdLabel(customerType))}
 
                             <RadioGroup
                                 name="userType"

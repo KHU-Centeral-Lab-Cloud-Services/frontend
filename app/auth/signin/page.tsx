@@ -3,10 +3,10 @@
 import { Button } from "@/components/common/button";
 import Form from "@/components/common/form";
 import { Input } from "@/components/common/input";
-import { IdCardIcon } from "@/components/common/icons/authIcons";
+import { EmailIcon, IdCardIcon } from "@/components/common/icons/authIcons";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { SIGNIN_FORM, TOAST_MESSAGES } from "@/constants/ui";
-import { nationalIdValidator, passwordValidator } from "@/src/lib/validation";
+import { emailValidator, nationalIdValidator, passwordValidator, toLatinDigits } from "@/src/lib/validation";
 import { useRouter } from "next/navigation";
 import { FieldValues } from "react-hook-form";
 import { useAuth } from "@/src/lib/auth/AuthContext";
@@ -23,10 +23,12 @@ export default function SignInPage() {
 
     const handleSignInSubmit = async (data: FieldValues) => {
         await sendApiRequest<PasswordSignInRequest, SignInResponse>({
-            baseURL: process.env.NEXT_PUBLIC_BASE_URL,
-            url: API_URLS.AUTH.NEXT_SIGNIN,
+            // Call the backend directly (NEXT_PUBLIC_API_BASE_URL), using the
+            // real /auth/login route from the OpenAPI schema.
+            baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
+            url: API_URLS.AUTH.LOGIN,
             method: "POST",
-            data: data as PasswordSignInRequest
+            data: { ...data, nationalId: toLatinDigits(String(data.nationalId ?? "")) } as PasswordSignInRequest
         }, ({ message }) => showToast(message, 'error'),
             async ({ responseData }) => {
                 await login({ token: responseData.token });
@@ -43,12 +45,9 @@ export default function SignInPage() {
                 <h3 className="text-gray-500 text-sm">{SIGNIN_FORM.DESCRIPTION}</h3>
             </div>
             <Form className='space-y-6' onSubmit={handleSignInSubmit} submitText={SIGNIN_FORM.SUBMIT_BUTTON}>
-                <Input name='nationalId' type='text' label={SIGNIN_FORM.NATIONAL_ID_LABEL} iconNode={<IdCardIcon />} validation={nationalIdValidator} />
+                <Input name='nationalId' type='text' inputMode='numeric' label={SIGNIN_FORM.NATIONAL_ID_LABEL} iconNode={<IdCardIcon />} validation={nationalIdValidator} />
+                <Input name='email' type='text' label={SIGNIN_FORM.EMAIL_LABEL} iconNode={<EmailIcon />} validation={emailValidator} />
                 <Input name='password' type='password' label={SIGNIN_FORM.PASSWORD_LABEL} validation={passwordValidator} />
-                <div className="w-full flex justify-between items-center">
-                    <Button className='m-0 -translate-y-1' type='button' variant="link">{SIGNIN_FORM.FORGOT_PASSWORD_LINK_TEXT}</Button>
-                    <div className="px-2 flex flex-row gap-2"><Input name="remember" label="" type="checkbox"></Input><span className="text-nowrap">{SIGNIN_FORM.REMEMBER_ME_TEXT}</span></div>
-                </div>
             </Form>
             <div className='w-full flex flex-row justify-center items-center pt-8'>
                 <div className='flex flex-row justify-start items-center gap-1'>

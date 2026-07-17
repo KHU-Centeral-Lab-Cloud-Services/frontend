@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { cn } from '@/src/lib/utils';
 import RichTextEditor, { RichTextEditorProps } from './inputs/richtext';
@@ -70,7 +70,21 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
 
   const backgroundColorToUse = "bg-inherit";
 
-  const hasError = !disabled && Boolean(errors[name]);
+  // Debounce showing the error: when validation flags this field, wait ~300ms
+  // before surfacing the red border/message so the user isn't nagged mid-typing.
+  // Clearing an error is immediate (feels responsive once they fix it).
+  const ERROR_DEBOUNCE_MS = 300;
+  const rawHasError = !disabled && Boolean(errors[name]);
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    if (!rawHasError) {
+      setHasError(false);
+      return;
+    }
+    const timer = setTimeout(() => setHasError(true), ERROR_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [rawHasError]);
 
   const defaultClassNames =
     'bg-inherit w-full px-3 pt-3.5 pb-2 border border-foreground rounded-[.85rem] focus:outline-none focus:ring-2 focus:ring-secondary text-right text-sm';
@@ -188,7 +202,7 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
         )}
       </div>
 
-      {(shouldShowErrorMessage) && (errormessage || errors[name]) && (
+      {shouldShowErrorMessage && (errormessage || (hasError && errors[name])) && (
         <div className="text-destructive pt-1 pr-1 text-[10px] font-semibold leading-5">
           {errormessage ||
             (errors[name] instanceof Array && errors[name][0].message) ||

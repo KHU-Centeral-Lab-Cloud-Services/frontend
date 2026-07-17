@@ -184,8 +184,9 @@ export const SIGNIN_FORM = {
   TITLE: "خوش آمدید!",
   DESCRIPTION: "لطفا اطلاعات خود را وارد کنید",
   SUBMIT_BUTTON: "ورود",
-  // Login is by National ID + Password (email is not used to log in).
+  // Login per OpenAPI LoginDto: nationalId + email required, password optional.
   NATIONAL_ID_LABEL: "کد ملی",
+  EMAIL_LABEL: "ایمیل",
   PASSWORD_LABEL: "رمز عبور",
   SWITCH_SIGN_UP_TEXT: "حساب کاربری ندارید؟",
   SWITCH_SIGNUP_LINK_TEXT: "ساخت حساب کاربری",
@@ -211,6 +212,7 @@ export const SIGNUP_FORM = {
   STUDENT_ID_LABEL: "شماره دانشجویی",
   COMPANY_NATIONAL_ID_LABEL: "شناسه ملی شرکت",
   COMPANY_NAME_LABEL: "نام شرکت",
+  COMPANY_PHONE_LABEL: "شماره تماس شرکت (اختیاری)",
   REP_NATIONAL_ID_LABEL: "کد ملی نماینده",
   FACULTY_ID_NOTE:
     "این فیلد مخصوص هیات علمی دانشگاه خوارزمی میباشد؛ درصورتی که عضو هیات علمی سایر دانشگاه ها میباشید گزینه ی حقیقی را انتخاب کنید",
@@ -352,7 +354,7 @@ export const ERROR_MESSAGES = {
   UNI_ID_INVALID: "شماره دانشجویی / استادی اشتباه می باشد",
   STUDENT_ID_REQUIRED: "وارد کردن شماره دانشجویی اجباری است",
   STUDENT_ID_INVALID: "شماره دانشجویی باید ۱۰ رقم باشد",
-  PHONE_INTL_INVALID: "شماره موبایل باید با +98 شروع شود و ۱۳ رقم باشد",
+  PHONE_INTL_INVALID: "شماره موبایل معتبر نیست (مثال: 09123456789)",
   FIELD_CANT_BE_EMPTY: "مقدار وارد شده نمیتواند خالی باشد",
   LAB_ABBREVIATION_INVALID: "کد اختصاری باید دو حرف انگلیسی بزرگ باشد",
 };
