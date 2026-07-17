@@ -132,8 +132,7 @@ export function FieldTypeSpecificSettings<T extends CanvasItemFieldSettings>({
                 </div>
             );
 
-        case "radiobutton":
-        case "checkbox": {
+        case "radiobutton": {
             const options = field.options ?? [];
             return (
                 <div className="flex flex-col gap-2">

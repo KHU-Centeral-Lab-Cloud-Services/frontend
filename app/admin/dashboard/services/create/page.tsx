@@ -121,7 +121,7 @@ export default function CreateServicePage() {
         question: "",
         description: "",
         required: false,
-        ...(questionType.type === "radiobutton" || questionType.type === "checkbox"
+        ...(questionType.type === "radiobutton"
             ? { options: [""] }
             : {}),
     };
@@ -174,7 +174,7 @@ export default function CreateServicePage() {
             max: item.max,
         }
         : {}),
-    ...(item.type === "radiobutton" || item.type === "checkbox"
+    ...(item.type === "radiobutton"
         ? { options: (item.options ?? []).filter(Boolean) }
         : {}),
 }));
@@ -397,7 +397,7 @@ export default function CreateServicePage() {
                                 {item.type === "range" && item.min !== undefined && item.max !== undefined && (
                                     <span className="text-xs text-gray-400">({item.min} تا {item.max})</span>
                                 )}
-                                {(item.type === "radiobutton" || item.type === "checkbox") && item.options?.length ? (
+                                {(item.type === "radiobutton") && item.options?.length ? (
                                     <span className="text-xs text-gray-400">
                                         {item.options.filter(Boolean).length} گزینه
                                     </span>

@@ -327,7 +327,7 @@ export const FORM_BUILDER_QUESTION_TYPES = [
   { label:"متن بلند ", icon: FileDuotone, type : "textarea" },
   { label: "عدد", icon: Chart, type : "number"  },
   { label: "چند گزینه ای",icon: BubbleLight, type: "radiobutton"  },
-  { label: " چک باکس",icon: darhboard,type: "checkbox"  },
+  { label: " تائیدیه ",icon: darhboard,type: "checkbox"  },
   { label: "طیفی", icon: ChartAlt, type: "range" },
 ];
 
