@@ -28,7 +28,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { FieldTypeSpecificSettings } from "@/components/common/formBuilder/fieldTypeSettings";
 
-const CALCULATION_BASIS_DEFAULT = "hour";
+const MEASUREMENT_UNIT_DEFAULT = "DURATION_HOUR";
 
 interface CanvasItem {
     id: string;
@@ -46,9 +46,9 @@ interface CanvasItem {
 interface ServiceDraft {
     name: string;
     baseCost: string;
+    measurementUnit: string;
     deviceCode: string;
     labCode: string;
-    calculationBasis: string;
     description: string;
     coverImage: File | null;
 }
@@ -61,7 +61,7 @@ export default function CreateServicePage() {
     const [labs, setLabs] = useState<Lab[]>([]);
     const [coverImage, setCoverImage] = useState<File | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
-    const [calculationBasis, setCalculationBasis] = useState(CALCULATION_BASIS_DEFAULT);
+    const [measurementUnit, setMeasurementUnit] = useState(MEASUREMENT_UNIT_DEFAULT);
     const [description, setDescription] = useState("");
 
     const [canvasItems, setCanvasItems] = useState<CanvasItem[]>([]);
@@ -92,7 +92,7 @@ export default function CreateServicePage() {
             baseCost: data.baseCost,
             deviceCode: data.deviceCode,
             labCode: data.labCode,
-            calculationBasis,
+            measurementUnit,
             description,
             coverImage,
         });
@@ -170,10 +170,9 @@ export default function CreateServicePage() {
         formData.append("deviceCode", draft.deviceCode);
         formData.append("lab", draft.labCode);
         formData.append("description", draft.description);
-        formData.append("calculationBasis", draft.calculationBasis);
         formData.append("schema", JSON.stringify(schema));
         formData.append("price.base_price", draft.baseCost);
-        formData.append("price.measurement_unit", "SAMPLE_COUNT");
+        formData.append("price.measurement_unit", draft.measurementUnit);
         if (draft.coverImage) formData.append("image", draft.coverImage);
 
          await axiosClient.post(API_URLS.ADMIN.SERVICES.CREATE, formData);
@@ -291,19 +290,22 @@ export default function CreateServicePage() {
 
                             {/* محاسبه بر اساس */}
                             <div className="flex items-center gap-4">
-                                <span className="text-xs font-bold pr-3">{SERVICE_CREATE_PAGE.CALCULATION_BASIS_LABEL}</span>
-                                {SERVICE_CREATE_PAGE.CALCULATION_BASIS_OPTIONS.map((option) => (
-                                    <label key={option.value} className="flex flex-row-reverse items-center gap-2 text-xs cursor-pointer">
-                                        <input
-                                            type="radio"
-                                            name="calculationBasis"
-                                            checked={calculationBasis === option.value}
-                                            onChange={() => setCalculationBasis(option.value)}
-                                            className="accent-primary"
-                                        />
-                                        {option.label}
-                                    </label>
-                                ))}
+                                <span className="text-xs font-bold pr-3">{SERVICE_CREATE_PAGE.MEASUREMENT_UNIT_LABEL}</span>
+                                {SERVICE_CREATE_PAGE.MEASUREMENT_UNIT_OPTIONS.map((option) => (
+                                <label
+                                    key={option.value}
+                                    className="flex flex-row-reverse items-center gap-2 text-xs cursor-pointer"
+                                >
+                                    <input
+                                        type="radio"
+                                        name="measurementUnit"
+                                        checked={measurementUnit === option.value}
+                                        onChange={() => setMeasurementUnit(option.value)}
+                                        className="accent-primary"
+                                    />
+                                    {option.label}
+                                </label>
+                            ))}
                             </div>
 
                             <div className="relative">

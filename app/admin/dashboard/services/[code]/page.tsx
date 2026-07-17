@@ -8,10 +8,16 @@ import { Button } from "@/components/common/button";
 import EditFill from "@/public/icons/server/Edit_fill.svg";
 
 interface ServiceDetail {
+  code: string;
   name: string;
   lab: string;
   description: string;
   image: string;
+  creator: string;
+  created_at: string;
+  updated_at: string;
+  request_count: number;
+  is_deleted: boolean;
   price: {
     base_price: string;
     measurement_unit: string;
@@ -23,6 +29,13 @@ export default function ServiceDetailPage() {
 
   const [service, setService] = useState<ServiceDetail | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const measurementUnitLabels: Record<string, string> = {
+  SAMPLE_UNIT: "نمونه",
+  DURATION_MINUTE: "دقیقه",
+  DURATION_HOUR: "ساعت",
+  DURATION_DAY: "روز",
+};
 
   useEffect(() => {
     const fetchService = async () => {
@@ -101,16 +114,17 @@ export default function ServiceDetailPage() {
               <span>{service.name}</span>
 
               <span className="font-semibold">کارشناس:</span>
-              <span>-</span>
+              <span>{service.creator}</span>
 
               <span className="font-semibold">تاریخ ساخت:</span>
-              <span>-</span>
+              <span>{service.created_at}</span>
 
               <span className="font-semibold">کد اختصاری آزمایشگاه:</span>
               <span>{service.lab}</span>
 
               <span className="font-semibold">محاسبه بر اساس:</span>
-              <span>{service.price.measurement_unit}</span>
+              <span>{measurementUnitLabels[service.price.measurement_unit] ??
+               service.price.measurement_unit}</span>
 
               <span className="font-semibold">هزینه پایه:</span>
               <span>

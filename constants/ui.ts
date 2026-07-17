@@ -285,19 +285,13 @@ export const SERVICE_PAGE = {
 };
 
 export const SERVICE_PAGE_DATA_TABLE_COLUMNS = [
+  { key: "select", label: "" },
   { key: "serviceName", label: "نام خدمت" },
   { key: "lab", label: "آزمایشگاه", filterable: "search" as const },
   { key: "creator", label: "ایجاد کننده", filterable: "search" as const },
   { key: "requestCount", label: "تعداد درخواست" },
   { key: "createdAt", label: "تاریخ ساخت" },
   { key: "actions", label: "اقدامات" },
-];
-
-//TODO (mock data)
-export const SERVICE_PAGE_MOCK_DATA = [
-  { id: 1, serviceName: "کشت سلولی", labName: "مرکزی", creatorName: "هاشمی", requestCount: 10, time: "۱۴:۲۵", date: "۱۴۰۰/۰۵/۱۰", isActive: true },
-  { id: 2, serviceName: "آنالیز شیمیایی", labName: "شیمی", creatorName: "هاشمی", requestCount: 10, time: "۱۴:۲۵", date: "۱۴۰۰/۰۵/۱۰", isActive: true },
-  { id: 3, serviceName: "میکروسکوپ الکترونی", labName: "فیزیک", creatorName: "هاشمی", requestCount: 10, time: "۱۴:۲۵", date: "۱۴۰۰/۰۵/۱۰", isActive: true },
 ];
 
 export const SERVICE_CREATE_PAGE = {
@@ -313,12 +307,12 @@ export const SERVICE_CREATE_PAGE = {
   LAB_LABEL : "آزمایشگاه",
   LAB_PLACEHOLDER: "توضیحات خدمت را وارد کنید",
   NEXT_BUTTON: "ذخیره جزئیات",
-  CALCULATION_BASIS_LABEL: "محاسبه بر اساس:",
-  CALCULATION_BASIS_OPTIONS: [    
-    { value: "minute", label: "دقیقه" },
-    { value: "hour", label: "ساعت" },
-    { value: "day", label: "روز" },
-    { value: "sample", label: "تعداد نمونه" },
+  MEASUREMENT_UNIT_LABEL: "محاسبه بر اساس:",
+  MEASUREMENT_UNIT_OPTIONS: [    
+    { value: "DURATION_MINUTE", label: "دقیقه" },
+    { value: "DURATION_HOUR", label: "ساعت" },
+    { value: "DURATION_DAY", label: "روز" },
+    { value: "SAMPLE_UNIT", label: "تعداد نمونه" },
     
   ],
   UPLOAD_TEXT: "برای آپلود کلیک کنید و یا عکس خدمت بارگذاری کنید.",
