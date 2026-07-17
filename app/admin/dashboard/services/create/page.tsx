@@ -32,6 +32,7 @@ const MEASUREMENT_UNIT_DEFAULT = "DURATION_HOUR";
 
 interface CanvasItem {
     id: string;
+    fieldKey: string;
     label: string;
     type: string;
     question: string;
@@ -113,6 +114,7 @@ export default function CreateServicePage() {
     if (!questionType) return;
     const newField: CanvasItem = {
         id: `${Date.now()}-${canvasItems.length}`,
+        fieldKey: `field_${Date.now()}${Math.floor(Math.random() * 10)}`,
         label: questionType.label,
         type: questionType.type,
         question: "",
@@ -150,6 +152,7 @@ export default function CreateServicePage() {
         
         const schema = canvasItems.map((item, index) => ({
             order: index + 1,
+            fieldKey: item.fieldKey,
             type: item.type,
             label: item.label,
             question: item.question,
