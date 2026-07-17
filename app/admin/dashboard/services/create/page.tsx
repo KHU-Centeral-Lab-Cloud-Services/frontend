@@ -23,7 +23,6 @@ import {
 import { API_URLS, ROUTES } from "@/constants/config";
 import { serviceNameValidator, baseCostValidator, deviceCodeValidator, serviceLabValidator, } from "@/src/lib/validation";
 import axiosClient from "@/src/lib/axiosClient";
-import { getToken } from "@/src/lib/auth/token";
 import { FieldValues } from "react-hook-form";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -73,14 +72,11 @@ export default function CreateServicePage() {
     });
 
     useEffect(() => {
-        const fetchLabs = async () => {
-            const token = await getToken();
-            const res = await axiosClient.get(API_URLS.ADMIN.LABS.GET_ALL, {
-                headers: { Authorization: `Bearer ${token}` },
-            });
-            setLabs(res.data.results);
-        };
-        fetchLabs();
+    const fetchLabs = async () => {
+        const res = await axiosClient.get(API_URLS.ADMIN.LABS.GET_ALL);
+        setLabs(res.data.results);
+    };
+    fetchLabs();
     }, []);
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -151,8 +147,7 @@ export default function CreateServicePage() {
     // final post
     const handleFinalSubmit = async () => {
         if (!draft) return;
-        const token = await getToken();
-
+        
         const schema = canvasItems.map((item, index) => ({
             order: index + 1,
             type: item.type,
@@ -181,11 +176,7 @@ export default function CreateServicePage() {
         formData.append("price.measurement_unit", "SAMPLE_COUNT");
         if (draft.coverImage) formData.append("image", draft.coverImage);
 
-        await axiosClient.post(API_URLS.ADMIN.SERVICES.CREATE, formData, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        });
+         await axiosClient.post(API_URLS.ADMIN.SERVICES.CREATE, formData);
 
         router.push(ROUTES.ADMIN_DASHBOARD.SERVICES);
     };

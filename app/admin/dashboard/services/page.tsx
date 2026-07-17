@@ -4,10 +4,8 @@ import DataTable from "@/components/common/datatable";
 import { Button } from "@/components/common/button";
 import { Icon } from "@/components/common/icon";
 import { SERVICE_PAGE, SERVICE_PAGE_DATA_TABLE_COLUMNS } from "@/constants/ui";
-import { API_URLS,ROUTES } from "@/constants/config";
+import { API_URLS, ROUTES } from "@/constants/config";
 import axiosClient from "@/src/lib/axiosClient";
-import { getToken } from "@/src/lib/auth/token";
-//import { FieldValues } from "react-hook-form";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -24,36 +22,14 @@ export default function AdminServicesPage() {
 
     const [services, setServices] = useState<Service[]>([]);
 
-    // const fetchServices = async () => {
-    //     //const token = await getToken();
-    //     const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL, {
-    //         // headers: { Authorization: `Bearer ${token}` },
-    //     });
-    //     setServices(res.data.results);
-    // };
     const fetchServices = async () => {
-    const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL, {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
-    setServices(res.data.results);
-};
+        const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL);
+        setServices(res.data.results);
+    };
 
     useEffect(() => {
         fetchServices();
     }, []);
-
-    // const handleAddServiceSubmit = async (data: FieldValues) => {
-    //     //const token = await getToken();
-    //     await axiosClient.post(
-    //         API_URLS.ADMIN.SERVICES.CREATE,
-    //         { name: data.name, lab: data.lab },
-    //         //{ headers: { Authorization: `Bearer ${token}` } }
-    //     );
-    //     closeModal();
-    //     fetchServices();
-    // };
 
     return (
         <div className="flex flex-col gap-6 pr-40">
