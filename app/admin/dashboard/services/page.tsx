@@ -21,6 +21,7 @@ interface Service {
 export default function AdminServicesPage() {
 
     const [services, setServices] = useState<Service[]>([]);
+    const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
     const fetchServices = async () => {
         const res = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL);
@@ -30,6 +31,19 @@ export default function AdminServicesPage() {
     useEffect(() => {
         fetchServices();
     }, []);
+
+    const handleOnToggleSelect = (key: string) => {
+        setSelectedKeys((prevKeys) => {
+            const nextKeys = new Set(prevKeys);
+
+            if (nextKeys.has(key)) {
+                nextKeys.delete(key);
+            } else {
+                nextKeys.add(key);
+            }
+            return nextKeys;
+        });
+    };
 
     return (
         <div className="flex flex-col gap-6 pr-40">
@@ -43,6 +57,9 @@ export default function AdminServicesPage() {
             </div>
 
             <DataTable
+                selectionMode="multiple"
+                selectedKeys={selectedKeys}
+                onToggleSelect={handleOnToggleSelect}
                 columns={SERVICE_PAGE_DATA_TABLE_COLUMNS}
                 data={services.map((service) => {
                     const code = service.url.split("/").filter(Boolean).pop();
