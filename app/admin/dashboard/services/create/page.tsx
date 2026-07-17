@@ -40,6 +40,7 @@ interface CanvasItem {
     required: boolean;
     min?: number;
     max?: number;
+    regex?: string;
     options?: string[];     
     placeholder?: string; 
 }
@@ -151,21 +152,29 @@ export default function CreateServicePage() {
         if (!draft) return;
         
         const schema = canvasItems.map((item, index) => ({
-            order: index + 1,
-            fieldKey: item.fieldKey,
-            type: item.type,
-            label: item.label,
-            question: item.question,
-            description: item.description,
-            required: item.required,
-            ...(item.type === "range" ? { min: item.min, max: item.max } : {}),
+    order: index + 1,
+    fieldKey: item.fieldKey,
+    type: item.type,
+    label: item.label,
+    question: item.question,
+    description: item.description,
+    required: item.required,
+    ...(item.type === "range" ? { min: item.min, max: item.max } : {}),
+    ...(item.type === "text" || item.type === "textarea"
+        ? {
+            placeholder: item.placeholder ?? "",
+            min: item.min,   
+            max: item.max,    
+            regex: item.regex ?? "",
+        }
+        : {}),
+    ...(item.type === "number"
+        ? { placeholder: item.placeholder ?? "" }
+        : {}),
     ...(item.type === "radiobutton" || item.type === "checkbox"
         ? { options: (item.options ?? []).filter(Boolean) }
         : {}),
-    ...(item.type === "text" || item.type === "textarea" || item.type === "number"
-        ? { placeholder: item.placeholder ?? "" }
-        : {}),
-        }));
+}));
 
         const formData = new FormData();
         formData.append("name", draft.name);
