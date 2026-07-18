@@ -62,25 +62,25 @@ export default function AdminServicesPage() {
     };
 
     const handleDeleteSelected = async () => {
-        if (selectedKeys.size === 0) return;
+    if (selectedKeys.size === 0) return;
 
-        try {
-            setIsDeleting(true);
+    try {
+        setIsDeleting(true);
 
-            await Promise.all(
-                Array.from(selectedKeys).map((code) =>
-                    axiosClient.patch(`${API_URLS.ADMIN.SERVICES.UPDATE_BASE}${code}/`, {
-                        is_deleted: true,
-                    })
-                )
-            );
+        await Promise.all(
+            Array.from(selectedKeys).map((code) =>
+                axiosClient.delete(`${API_URLS.ADMIN.SERVICES.UPDATE_BASE}${code}/`)
+            )
+        );
 
-            setSelectedKeys(new Set());
-            await fetchServices(activeTab);
-        } finally {
-            setIsDeleting(false);
-        }
-    };
+        setSelectedKeys(new Set());
+        await fetchServices(activeTab);
+    } catch (err) {
+        console.error("خطا در حذف:", err);
+    } finally {
+        setIsDeleting(false);
+    }
+};
 
     const tabs: { key: ServiceTab; label: string }[] = [
         { key: "active", label: "فعال" },
