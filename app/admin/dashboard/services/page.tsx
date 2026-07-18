@@ -159,7 +159,14 @@ export default function AdminServicesPage() {
                         lab: service.lab,
                         creator: service.creator,
                         requestCount: service.request_count,
-                        createdAt: service.created_at,
+                        createdAt: (
+                            <div className="flex flex-col items-center leading-5">
+                                <span>
+                                    -{service.created_at?.split(" ")[1]}
+                                </span>
+                                <span>{service.created_at?.split(" ")[0]}</span>
+                            </div>
+                        ),
 
                         actions: (
                             <Button variant="outline" className="rounded-3xl">

@@ -136,7 +136,7 @@ export default function ServiceDetailPage() {
               <span>{service.creator}</span>
 
               <span className="font-semibold">تاریخ ساخت:</span>
-              <span>{service.created_at}</span>
+              <span>{service.created_at?.split(" ")[0]}</span>
 
               <span className="font-semibold">کد اختصاری خدمت:</span>
               <span>{service.code}</span>
