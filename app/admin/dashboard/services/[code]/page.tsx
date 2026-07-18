@@ -113,14 +113,14 @@ export default function ServiceDetailPage() {
               <span className="font-semibold">نام:</span>
               <span>{service.name}</span>
 
-              <span className="font-semibold">کارشناس:</span>
+              <span className="font-semibold">ایجاد کننده:</span>
               <span>{service.creator}</span>
 
               <span className="font-semibold">تاریخ ساخت:</span>
               <span>{service.created_at}</span>
 
-              <span className="font-semibold">کد اختصاری آزمایشگاه:</span>
-              <span>{service.lab}</span>
+              <span className="font-semibold">کد اختصاری خدمت:</span>
+              <span>{service.code}</span>
 
               <span className="font-semibold">محاسبه بر اساس:</span>
               <span>{measurementUnitLabels[service.price.measurement_unit] ??
