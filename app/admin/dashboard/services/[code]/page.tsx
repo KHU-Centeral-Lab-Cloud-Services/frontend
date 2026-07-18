@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import axiosClient from "@/src/lib/axiosClient";
-import { API_URLS } from "@/constants/config";
+import { API_URLS, ROUTES } from "@/constants/config";
 import { Button } from "@/components/common/button";
 import EditFill from "@/public/icons/server/Edit_fill.svg";
 
@@ -29,6 +29,8 @@ export default function ServiceDetailPage() {
 
   const [service, setService] = useState<ServiceDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
 
   const measurementUnitLabels: Record<string, string> = {
   SAMPLE_UNIT: "نمونه",
@@ -36,6 +38,23 @@ export default function ServiceDetailPage() {
   DURATION_HOUR: "ساعت",
   DURATION_DAY: "روز",
 };
+  const handleDeactivate = async () => {
+  try {
+    setIsDeleting(true);
+
+    await axiosClient.delete(
+      `${API_URLS.ADMIN.SERVICES.UPDATE_BASE}${code}/`
+    );
+
+    router.push(ROUTES.ADMIN_DASHBOARD.SERVICES);
+
+  } catch (err) {
+    console.error("خطا در غیرفعال کردن:", err);
+  } finally {
+    setIsDeleting(false);
+  }
+};
+
 
   useEffect(() => {
     const fetchService = async () => {
@@ -145,10 +164,11 @@ export default function ServiceDetailPage() {
             <div className="bg-white rounded-2xl shadow-md p-6 flex items-center justify-between">
               <span className="font-semibold">تغییر وضعیت خدمت:</span>
               <Button
-                variant="outline"
-                className="rounded-full border-red-500 text-red-500"
+                className="w-[110px] h-[30px] rounded-full border border-[#FF3B3B] text-[#FF3B3B] bg-white hover:bg-red-50"
+                onClick={handleDeactivate}
+                disabled={isDeleting}
               >
-                غیرفعال کردن
+                {isDeleting ? "در حال غیرفعال کردن..." : "غیرفعال کردن"}
               </Button>
             </div>
           </div>
