@@ -147,7 +147,7 @@ export default function ServiceDetailPage() {
 
               <span className="font-semibold">هزینه پایه:</span>
               <span>
-                {service.price.base_price} 
+                {Number(service.price.base_price).toLocaleString("en-US")} تومان 
               </span>
             </div>
           </div>
