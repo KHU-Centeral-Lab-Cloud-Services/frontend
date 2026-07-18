@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import axiosClient from "@/src/lib/axiosClient";
 import { API_URLS, ROUTES } from "@/constants/config";
 import { Button } from "@/components/common/button";
-import EditFill from "@/public/icons/server/Edit_fill.svg";
+//import EditFill from "@/public/icons/server/Edit_fill.svg";
 
 interface ServiceDetail {
   code: string;
@@ -115,12 +115,12 @@ export default function ServiceDetailPage() {
                 <div className="w-28 h-28 rounded-xl bg-gradient-to-br from-slate-100 to-blue-100" />
               )}
 
-              <Button
+              {/* <Button
                 icon={<img src={EditFill.src} alt=""  className="w-4 h-4"/>}
                 className="w-[163px] h-[40px] rounded-full"
               >
                 ویرایش اطلاعات
-              </Button>
+              </Button> */}
             </div>
           </div>
         <div className="grid lg:grid-cols-[1fr_420px] gap-8">

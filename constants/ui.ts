@@ -291,7 +291,7 @@ export const SERVICE_PAGE_DATA_TABLE_COLUMNS = [
   { key: "creator", label: "ایجاد کننده", filterable: "search" as const },
   { key: "requestCount", label: "تعداد درخواست" },
   { key: "createdAt", label: "تاریخ ساخت" },
-  { key: "actions", label: "اقدامات" },
+  //{ key: "actions", label: "اقدامات" },
 ];
 
 export const SERVICE_CREATE_PAGE = {
