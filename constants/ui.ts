@@ -312,7 +312,7 @@ export const SERVICE_CREATE_PAGE = {
     { value: "DURATION_MINUTE", label: "دقیقه" },
     { value: "DURATION_HOUR", label: "ساعت" },
     { value: "DURATION_DAY", label: "روز" },
-    { value: "SAMPLE_UNIT", label: "تعداد نمونه" },
+    { value: "SAMPLE_COUNT", label: "تعداد نمونه" },
     
   ],
   UPLOAD_TEXT: "برای آپلود کلیک کنید و یا عکس خدمت بارگذاری کنید.",
