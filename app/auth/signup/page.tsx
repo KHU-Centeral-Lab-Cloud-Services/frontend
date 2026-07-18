@@ -80,7 +80,7 @@ function renderField(key: string, labelOverride?: string) {
                 type="text"
                 inputMode={f.numeric ? "numeric" : undefined}
                 dir={f.ltr ? "ltr" : undefined}
-                className={f.ltr ? "text-left" : undefined}
+                className={f.ltr ? "text-left pl-11" : undefined}
                 placeholder={f.placeholder}
                 label={labelOverride ?? f.label}
                 iconNode={f.iconNode}
@@ -192,7 +192,7 @@ export default function SignUpPage() {
                         <Input type="text" name="email" label={SIGNUP_COMPLETE_FORM.EMAIL} validation={emailValidator} iconNode={<EmailIcon />} placeholder="ایمیل خود را وارد کنید" />
                         <Input type="password" name="password" label={SIGNUP_COMPLETE_FORM.PASSWORD} validation={strongPasswordValidator} />
                         <Input type="password" name="confirmPassword" label={SIGNUP_COMPLETE_FORM.CONFIRM_PASSWORD} validation={passwordRepeatValidator} />
-                        <Input type="tel" name="phoneNumber" dir="ltr" className="text-left" placeholder="09123456789" label={SIGNUP_COMPLETE_FORM.PHONE_OPTIONAL} validation={optionalPhoneValidator} iconNode={<PhoneIcon />} />
+                        <Input type="tel" name="phoneNumber" dir="ltr" className="text-left pl-11" placeholder="09123456789" label={SIGNUP_COMPLETE_FORM.PHONE_OPTIONAL} validation={optionalPhoneValidator} iconNode={<PhoneIcon />} />
                     </Form>
                     <Button type="button" variant="link" className="m-0 p-0" onClick={() => setStep(1)}>
                         {SIGNUP_COMPLETE_FORM.BACK_BUTTON}
