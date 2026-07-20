@@ -481,7 +481,7 @@ export default function CreateServicePage() {
                             </Button>
                             <Button
                                 variant="outline"
-                                className="w-[104px] rounded-2xl"
+                                className="w-[104px] rounded-2xl !border-0 bg-oil-2 text-primary hover:bg-gray-200 hover:text-primary transition-colors"
                                 onClick={() => { handleRemoveItem(activeField.id); closeFieldModal(); }}
                             >
                                 {FIELD_MODAL.CANCEL_BUTTON}
