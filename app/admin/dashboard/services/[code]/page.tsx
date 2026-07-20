@@ -166,7 +166,7 @@ export default function ServiceDetailPage() {
 
               {service.is_deleted ? (
                 <span className="w-[110px] h-[30px] flex items-center justify-center rounded-full border border-gray-300 text-gray-500 bg-gray-50 text-sm">
-                  غیرفعال است
+                  حذف شده است
                 </span>
               ) : (
                 <Button
@@ -174,7 +174,7 @@ export default function ServiceDetailPage() {
                   onClick={handleDeactivate}
                   disabled={isDeleting}
                 >
-                  {isDeleting ? "در حال غیرفعال کردن..." : "غیرفعال کردن"}
+                  {isDeleting ? "در حال حذف کردن..." : "حذف کردن"}
                 </Button>
               )}
             </div>

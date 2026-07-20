@@ -84,7 +84,7 @@ export default function AdminServicesPage() {
 
     const tabs: { key: ServiceTab; label: string }[] = [
         { key: "active", label: "فعال" },
-        { key: "inactive", label: "غیرفعال" },
+        { key: "inactive", label: "حذف شده" },
     ];
 
     return (
@@ -131,7 +131,7 @@ export default function AdminServicesPage() {
                         onClick={handleDeleteSelected}
                         disabled={isDeleting}
                     >
-                        {isDeleting ? "در حال غیرفعال کردن..." : `غیرفعال کردن`}
+                        {isDeleting ? "در حال حذف کردن..." : `حذف کردن`}
                     </Button>
                 </div>
             )}
