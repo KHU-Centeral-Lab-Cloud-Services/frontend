@@ -463,10 +463,14 @@ export default function CreateServicePage() {
                             <span className="text-sm">{FIELD_MODAL.REQUIRED_LABEL}</span>
                             <span
                                 onClick={() => handleUpdateActiveField({ required: !activeField.required })}
-                                className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${activeField.required ? "bg-sky-06" : "bg-gray-300"}`}
+                                className={`relative inline-flex h-6 w-11 items-center rounded-full p-1 transition ${
+                                    activeField.required ? "bg-sky-06" : "bg-gray-300"
+                                }`}
                             >
                                 <span
-                                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${activeField.required ? "translate-x-1" : "translate-x-6"}`}
+                                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
+                                        activeField.required ? "-translate-x-5" : "translate-x-0"
+                                    }`}
                                 />
                             </span>
                         </label>
