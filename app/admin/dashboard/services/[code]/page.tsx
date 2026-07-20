@@ -163,13 +163,20 @@ export default function ServiceDetailPage() {
 
             <div className="bg-white rounded-2xl shadow-md p-6 flex items-center justify-between">
               <span className="font-semibold">تغییر وضعیت خدمت:</span>
-              <Button
-                className="w-[110px] h-[30px] rounded-full border border-[#FF3B3B] text-[#FF3B3B] bg-white hover:bg-red-50"
-                onClick={handleDeactivate}
-                disabled={isDeleting}
-              >
-                {isDeleting ? "در حال غیرفعال کردن..." : "غیرفعال کردن"}
-              </Button>
+
+              {service.is_deleted ? (
+                <span className="w-[110px] h-[30px] flex items-center justify-center rounded-full border border-gray-300 text-gray-500 bg-gray-50 text-sm">
+                  غیرفعال است
+                </span>
+              ) : (
+                <Button
+                  className="w-[110px] h-[30px] rounded-full border border-[#FF3B3B] text-[#FF3B3B] bg-white hover:bg-red-50"
+                  onClick={handleDeactivate}
+                  disabled={isDeleting}
+                >
+                  {isDeleting ? "در حال غیرفعال کردن..." : "غیرفعال کردن"}
+                </Button>
+              )}
             </div>
           </div>
         </div>

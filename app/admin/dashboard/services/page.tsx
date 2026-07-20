@@ -115,7 +115,7 @@ export default function AdminServicesPage() {
                 ))}
             </div>
 
-            {selectedKeys.size > 0 && (
+            {activeTab === "active" && selectedKeys.size > 0 && (
                 <div className="flex items-center justify-end gap-6">
                     <Button
                         variant="outline"
@@ -137,7 +137,7 @@ export default function AdminServicesPage() {
             )}
 
             <DataTable
-                selectionMode="multiple"
+                selectionMode={activeTab === "active" ? "multiple" : undefined}
                 selectedKeys={selectedKeys}
                 onToggleSelect={handleOnToggleSelect}
                 columns={SERVICE_PAGE_DATA_TABLE_COLUMNS}
