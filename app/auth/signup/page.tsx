@@ -20,7 +20,7 @@ import {
     customerTypeValidator,
     emailValidator,
     facultyOrStudentIdValidator,
-    fullNameValidator,
+    nameValidator,
     nationalIdValidator,
     normalizeIranPhone,
     toLatinDigits,
@@ -65,6 +65,11 @@ const DYNAMIC_FIELDS: Record<string, string[]> = {
 const API_CUSTOMER_TYPE: Record<string, string> = {
     [CustomerType.FACULTY]: "professor",
     [CustomerType.STUDENT]: "student",
+    [CustomerType.INDIVIDUAL]: "external",
+    [CustomerType.LEGAL]: "external",
+};
+
+const API_EXTERNAL_CUSTOMER_TYPE: Record<string, string> = {
     [CustomerType.INDIVIDUAL]: "real",
     [CustomerType.LEGAL]: "legal",
 };
@@ -110,10 +115,8 @@ export default function SignUpPage() {
     };
 
     const buildPayload = (s2: FieldValues): SignUpRequest => {
-        // Design uses a single "نام و نام خانوادگی" field — split into first/last.
-        const parts = String(s2.fullName ?? "").trim().split(/\s+/);
-        const firstName = parts[0] ?? "";
-        const lastName = parts.length > 1 ? parts.slice(1).join(" ") : parts[0] ?? "";
+        const firstName = s2.firstName;
+        const lastName = s2.lastName;
         // Normalise phones to +98XXXXXXXXXX before sending (tolerant of 09…, 9…,
         // +98…, Persian digits, etc.).
         const phone = normalizeIranPhone(s2.phoneNumber);
@@ -122,12 +125,17 @@ export default function SignUpPage() {
         const toLatin = (v: unknown) => (v ? toLatinDigits(String(v)) : v);
         const nationalId = String(toLatin(step1Data.nationalId) ?? "");
 
+
         const base: SignUpRequest = {
             customerType: API_CUSTOMER_TYPE[customerType] ?? customerType,
             email: s2.email,
             password: s2.password,
             nationalId,
         };
+
+        if (base.customerType === "external") {
+            base.externalCustomerType = API_EXTERNAL_CUSTOMER_TYPE[customerType];
+        }
 
         switch (customerType) {
             case CustomerType.FACULTY:
@@ -188,7 +196,8 @@ export default function SignUpPage() {
                         <h3 className="text-gray-500 text-sm text-center">{SIGNUP_COMPLETE_FORM.DESCRIPTION}</h3>
                     </div>
                     <Form className="space-y-6" onSubmit={handleStep2Submit} submitText={SIGNUP_COMPLETE_FORM.SUBMIT}>
-                        <Input type="text" name="fullName" label={SIGNUP_COMPLETE_FORM.FULLNAME} validation={fullNameValidator} iconNode={<UserIcon />} placeholder="نام و نام خانوادگی خود را وارد کنید" />
+                        <Input type="text" name="firstName" label={SIGNUP_COMPLETE_FORM.FIRST_NAME} validation={nameValidator} iconNode={<UserIcon />} placeholder="نام خود را وارد کنید" />
+                        <Input type="text" name="lastName" label={SIGNUP_COMPLETE_FORM.LAST_NAME} validation={nameValidator} iconNode={<UserIcon />} placeholder="نام خانوادگی خود را وارد کنید" />
                         <Input type="text" name="email" label={SIGNUP_COMPLETE_FORM.EMAIL} validation={emailValidator} iconNode={<EmailIcon />} placeholder="ایمیل خود را وارد کنید" />
                         <Input type="password" name="password" label={SIGNUP_COMPLETE_FORM.PASSWORD} validation={strongPasswordValidator} />
                         <Input type="password" name="confirmPassword" label={SIGNUP_COMPLETE_FORM.CONFIRM_PASSWORD} validation={passwordRepeatValidator} />

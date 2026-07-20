@@ -46,11 +46,11 @@ export const passwordValidator = yup
 // strength rules (the backend enforces whatever policy it wants).
 export const strongPasswordValidator = passwordValidator;
 
-// Whole "نام و نام خانوادگی" field (design collects name as one input).
-export const fullNameValidator = yup
+// Validation for first name and last name
+export const nameValidator = yup
   .string()
   .trim()
-  .min(3, ERROR_MESSAGES.FULL_NAME_SHORT)
+  .min(2, ERROR_MESSAGES.FULL_NAME_SHORT)
   .required(ERROR_MESSAGES.FULL_NAME_SHORT);
 
 export const customerTypeValidator = yup
