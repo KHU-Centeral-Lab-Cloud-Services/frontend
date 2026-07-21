@@ -171,31 +171,38 @@ export default function CreateServicePage() {
     const handleFinalSubmit = async () => {
         if (!draft) return;
         
-        const schema = canvasItems.map((item, index) => ({
+        
+    const schema = canvasItems.map((item, index) => ({
     order: index + 1,
-    fieldKey: item.fieldKey,
-    type: item.type,
-    label: item.label,
-    question: item.question,
+    id: item.fieldKey,
+    name: item.fieldKey,
+    label: item.question,
+    type: item.type === "radiobutton" ? "radio" : item.type,
     description: item.description,
     required: item.required,
-    ...(item.type === "range" ? { min: item.min, max: item.max } : {}),
-    ...(item.type === "text" || item.type === "textarea"
-        ? {
-            placeholder: item.placeholder ?? "",
-            min: item.min,   
-            max: item.max,    
-            regex: item.regex ?? "",
-        }
-        : {}),
-     ...(item.type === "number"
-        ? {
-            min: item.min,
-            max: item.max,
-        }
-        : {}),
+
+    validation:
+        item.type === "text" || item.type === "textarea"
+            ? {
+                  min_length: item.min ?? null,
+                  max_length: item.max ?? null,
+                  regex: item.regex || null,
+              }
+            : item.type === "number" || item.type === "range"
+            ? {
+                  min_value: item.min ?? null,
+                  max_value: item.max ?? null,
+                  regex: null,
+              }
+            : null,
+
     ...(item.type === "radiobutton"
-        ? { options: (item.options ?? []).filter(Boolean) }
+        ? {
+              options: (item.options ?? []).map((option) => ({
+                  label: option,
+                  value: option,
+              })),
+          }
         : {}),
 }));
 
@@ -210,7 +217,7 @@ export default function CreateServicePage() {
         formData.append("price.measurement_unit", draft.measurementUnit);
         if (draft.coverImage) formData.append("image", draft.coverImage);
 
-         await axiosClient.post(API_URLS.ADMIN.SERVICES.CREATE, formData);
+        await axiosClient.post(API_URLS.ADMIN.SERVICES.CREATE, formData);
 
         router.push(ROUTES.ADMIN_DASHBOARD.SERVICES);
     };
