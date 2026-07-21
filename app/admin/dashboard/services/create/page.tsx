@@ -14,6 +14,7 @@ import desktopLight from "@/public/icons/server/create/desktop_light.svg";
 import DeskDuotone from "@/public/icons/server/create/Desk_duotone.svg";
 import AlarmFill from "@/public/icons/server/create/Alarm_fill.svg";
 import { Input } from "@/components/common/input";
+import { useToast } from "@/components/common/toast";
 import {
     SERVICE_CREATE_PAGE,
     SERVICE_BUILDER_PAGE,
@@ -57,6 +58,7 @@ interface ServiceDraft {
 
 export default function CreateServicePage() {
     const router = useRouter();
+    const { showToast } = useToast();
     const [step, setStep] = useState<"details" | "builder">("details");
     const [draft, setDraft] = useState<ServiceDraft | null>(null);
 
@@ -69,6 +71,7 @@ export default function CreateServicePage() {
     const [canvasItems, setCanvasItems] = useState<CanvasItem[]>([]);
     const [isDraggingOver, setIsDraggingOver] = useState(false);
     const [activeFieldId, setActiveFieldId] = useState<string | null>(null);
+    const [serviceCodes, setServiceCodes] = useState<string[]>([]);
     const { Modal, open: openFieldModal, close: closeFieldModal } = useModal({
         contentClassName: "flex justify-center items-center px-4",
     });
@@ -77,7 +80,14 @@ export default function CreateServicePage() {
     const fetchLabs = async () => {
         const res = await axiosClient.get(API_URLS.ADMIN.LABS.GET_ALL);
         setLabs(res.data.results);
-    };
+
+        const codesRes = await axiosClient.get(API_URLS.ADMIN.SERVICES.GET_ALL);
+        setServiceCodes(
+            codesRes.data.results.map((item: any) =>
+            item.url.split("/").filter(Boolean).pop()
+            )
+        );
+    };    
     fetchLabs();
     }, []);
 
@@ -89,6 +99,16 @@ export default function CreateServicePage() {
                 };
 
     const handleGoToBuilder = (data: FieldValues) => {
+        if (
+            serviceCodes.some(
+                (code) => code.toUpperCase() === data.deviceCode.toUpperCase()
+            )
+        ) {
+            showToast(
+                "خدمت با این کد اختصاری از قبل موجود است.",
+            );
+            return;
+        }
         setDraft({
             name: data.name,
             baseCost: data.baseCost,
