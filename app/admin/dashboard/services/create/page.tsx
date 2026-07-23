@@ -67,6 +67,11 @@ export default function CreateServicePage() {
     const [preview, setPreview] = useState<string | null>(null);
     const [measurementUnit, setMeasurementUnit] = useState(MEASUREMENT_UNIT_DEFAULT);
     const [description, setDescription] = useState("");
+    const [fieldErrors, setFieldErrors] = useState<{
+    question?: string;
+    options?: string;
+    optionIndexes?: number[];
+    }>({});
 
     const [canvasItems, setCanvasItems] = useState<CanvasItem[]>([]);
     const [isDraggingOver, setIsDraggingOver] = useState(false);
@@ -90,6 +95,40 @@ export default function CreateServicePage() {
     };    
     fetchLabs();
     }, []);
+
+    const validateActiveField = (): boolean => {
+    if (!activeField) return false;
+    const newErrors: typeof fieldErrors = {};
+
+    if (!activeField.question.trim()) {
+        newErrors.question = "وارد کردن این فیلد الزامی است.";
+    }
+
+    if (activeField.type === "radiobutton") {
+        const options = activeField.options ?? [];
+        const emptyIndexes = options
+            .map((opt, i) => (opt.trim() === "" ? i : -1))
+            .filter((i) => i !== -1);
+
+        if (options.length < 2) {
+            newErrors.options = "حداقل باید دو گزینه اضافه کنید.";
+        } else if (emptyIndexes.length > 0) {
+            newErrors.options = "همه‌ی گزینه‌ها باید تکمیل شوند.";
+            newErrors.optionIndexes = emptyIndexes;
+        }
+    }
+
+        setFieldErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const handleSaveField = () => {
+        if (!validateActiveField()) return;
+        closeFieldModal();
+    };
+    const handleOptionsChange = () => {
+    setFieldErrors((prev) => ({ ...prev, options: undefined, optionIndexes: undefined }));
+    };
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -147,6 +186,7 @@ export default function CreateServicePage() {
     };
     setCanvasItems((prev) => [...prev, newField]);
     setActiveFieldId(newField.id);
+    setFieldErrors({});
     openFieldModal();
 };
 
@@ -156,6 +196,7 @@ export default function CreateServicePage() {
 
     const handleFieldClick = (id: string) => {
         setActiveFieldId(id);
+        setFieldErrors({});
         openFieldModal();
     };
 
@@ -452,71 +493,89 @@ export default function CreateServicePage() {
             </div>
 
             <Modal>
-                {activeField && (
-                    <div className="relative w-full max-w-[450px] bg-white rounded-lg px-8 py-6 flex flex-col gap-6">
-                        <h2 className="text-lg font-bold text-center pt-2">{activeField.label}</h2>
+    {activeField && (
+        <div className="relative w-full max-w-[450px] bg-white rounded-lg px-8 py-6 flex flex-col gap-6">
+            <h2 className="text-lg font-bold text-center pt-2">{activeField.label}</h2>
 
-                        <div className="flex flex-col gap-1">
-                            <label className="text-xs font-bold pr-1">{FIELD_MODAL.QUESTION_LABEL}</label>
-                            <textarea
-                                value={activeField.question}
-                                onChange={(e) => handleUpdateActiveField({ question: e.target.value })}
-                                placeholder={FIELD_MODAL.QUESTION_PLACEHOLDER}
-                                className="w-full h-20 border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
-                            />
-                        </div>
+            <div className="flex flex-col gap-1">
+                <label className="text-xs font-bold pr-1">{FIELD_MODAL.QUESTION_LABEL}</label>
+                <textarea
+                    value={activeField.question}
+                    onChange={(e) => {
+                        handleUpdateActiveField({ question: e.target.value });
+                        if (fieldErrors.question) {
+                            setFieldErrors((prev) => ({ ...prev, question: undefined }));
+                        }
+                    }}
+                    placeholder={FIELD_MODAL.QUESTION_PLACEHOLDER}
+                    className={`w-full h-20 border rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary ${
+                        fieldErrors.question ? "border-destructive" : "border-gray-300"
+                    }`}
+                />
+                {fieldErrors.question && (
+                    <span className="text-[10px] text-destructive pr-1">{fieldErrors.question}</span>
+                )}
+            </div>
 
-                        {activeField.type !== "checkbox" &&
-                            activeField.type !== "radiobutton" && (
-                                <div className="flex flex-col gap-1">
-                                    <label className="text-xs font-bold pr-1">
-                                        {FIELD_MODAL.DESCRIPTION_LABEL}
-                                    </label>
-
-                                    <textarea
-                                        value={activeField.description}
-                                        onChange={(e) =>
-                                            handleUpdateActiveField({ description: e.target.value })
-                                        }
-                                        placeholder={FIELD_MODAL.DESCRIPTION_PLACEHOLDER}
-                                        className="w-full h-20 border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
-                                    />
-                                </div>
-                            )}
-
-                        <FieldTypeSpecificSettings field={activeField} onUpdate={handleUpdateActiveField} />
-
-                        <label className="flex items-center justify-between cursor-pointer">
-                            <span className="text-sm">{FIELD_MODAL.REQUIRED_LABEL}</span>
-                            <span
-                                onClick={() => handleUpdateActiveField({ required: !activeField.required })}
-                                className={`relative inline-flex h-6 w-11 items-center rounded-full p-1 transition ${
-                                    activeField.required ? "bg-sky-06" : "bg-gray-300"
-                                }`}
-                            >
-                                <span
-                                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
-                                        activeField.required ? "-translate-x-5" : "translate-x-0"
-                                    }`}
-                                />
-                            </span>
+            {activeField.type !== "checkbox" &&
+                activeField.type !== "radiobutton" && (
+                    <div className="flex flex-col gap-1">
+                        <label className="text-xs font-bold pr-1">
+                            {FIELD_MODAL.DESCRIPTION_LABEL}
                         </label>
 
-                        <div className="flex flex-row-reverse items-center gap-4">
-                            <Button className="w-[104px] rounded-2xl" onClick={closeFieldModal}>
-                                {FIELD_MODAL.SAVE_BUTTON}
-                            </Button>
-                            <Button
-                                variant="outline"
-                                className="w-[104px] rounded-2xl !border-0 bg-oil-2 text-primary hover:bg-gray-200 hover:text-primary transition-colors"
-                                onClick={() => { handleRemoveItem(activeField.id); closeFieldModal(); }}
-                            >
-                                {FIELD_MODAL.CANCEL_BUTTON}
-                            </Button>
-                        </div>
+                        <textarea
+                            value={activeField.description}
+                            onChange={(e) =>
+                                handleUpdateActiveField({ description: e.target.value })
+                            }
+                            placeholder={FIELD_MODAL.DESCRIPTION_PLACEHOLDER}
+                            className="w-full h-20 border border-gray-300 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-secondary"
+                        />
                     </div>
                 )}
-            </Modal>
+
+            <FieldTypeSpecificSettings
+                field={activeField}
+                onUpdate={handleUpdateActiveField}
+                errorIndexes={fieldErrors.optionIndexes}
+                onOptionsChange={handleOptionsChange}
+            />
+            {fieldErrors.options && (
+                <span className="text-[10px] text-destructive pr-1 -mt-4">{fieldErrors.options}</span>
+            )}
+
+            <label className="flex items-center justify-between cursor-pointer">
+                <span className="text-sm">{FIELD_MODAL.REQUIRED_LABEL}</span>
+                <span
+                    onClick={() => handleUpdateActiveField({ required: !activeField.required })}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full p-1 transition ${
+                        activeField.required ? "bg-sky-06" : "bg-gray-300"
+                    }`}
+                >
+                    <span
+                        className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
+                            activeField.required ? "-translate-x-5" : "translate-x-0"
+                        }`}
+                    />
+                </span>
+            </label>
+
+            <div className="flex flex-row-reverse items-center gap-4">
+                <Button className="w-[104px] rounded-2xl" onClick={handleSaveField}>
+                    {FIELD_MODAL.SAVE_BUTTON}
+                </Button>
+                <Button
+                    variant="outline"
+                    className="w-[104px] rounded-2xl !border-0 bg-oil-2 text-primary hover:bg-gray-200 hover:text-primary transition-colors"
+                    onClick={() => { handleRemoveItem(activeField.id); closeFieldModal(); }}
+                >
+                    {FIELD_MODAL.CANCEL_BUTTON}
+                </Button>
+            </div>
+        </div>
+    )}
+</Modal>
         </div>
     );
 }
