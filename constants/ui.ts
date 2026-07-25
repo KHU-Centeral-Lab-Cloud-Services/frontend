@@ -287,8 +287,8 @@ export const SERVICE_PAGE = {
 export const SERVICE_PAGE_DATA_TABLE_COLUMNS = [
   { key: "select", label: "" },
   { key: "serviceName", label: "نام خدمت" },
-  { key: "lab", label: "آزمایشگاه", filterable: "search" as const },
-  { key: "creator", label: "ایجاد کننده", filterable: "search" as const },
+  { key: "lab", label: "آزمایشگاه", filterable: "search" },
+  { key: "creator", label: "ایجاد کننده", filterable: "search" },
   { key: "requestCount", label: "تعداد درخواست" },
   { key: "createdAt", label: "تاریخ ساخت" },
   //{ key: "actions", label: "اقدامات" },

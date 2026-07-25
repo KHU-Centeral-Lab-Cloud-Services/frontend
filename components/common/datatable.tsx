@@ -4,6 +4,7 @@ import React, { ReactNode, useState } from "react";
 import { convertToPersianNumbers } from "@/src/lib/utils";
 import  iconThinBack from "@/public/icons/dashboard/icon-Thin-Back.svg";
 import Image from "next/image";
+import Search from "@/public/icons/server/Search_duotone_line.svg";
 
 export interface Column {
     key: string;
@@ -131,7 +132,12 @@ export default function DataTable({
                                     className={`p-4 font-semibold ${getAlignClass(col.align)}`}
                                     style={getColumnStyle(col)}
                                 >
-                                    {col.label}
+                                    <div className="inline-flex items-center gap-2">
+                                        {col.filterable === "search" && (
+                                            <Image src={Search} alt="search" width={16} height={16} />
+                                        )}
+                                        <span>{col.label}</span>
+                                    </div>
                                 </th>
                             ))}
                         </tr>
