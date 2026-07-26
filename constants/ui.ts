@@ -284,11 +284,11 @@ export const SERVICE_PAGE = {
   MODAL_SUBMIT_BUTTON: "ثبت",
 };
 
-export const SERVICE_PAGE_DATA_TABLE_COLUMNS = [
+export const SERVICE_PAGE_DATA_TABLE_COLUMNS: Column[] = [
   { key: "select", label: "" },
   { key: "serviceName", label: "نام خدمت" },
-  { key: "lab", label: "آزمایشگاه", filterable: "search" },
-  { key: "creator", label: "ایجاد کننده", filterable: "search" },
+  { key: "lab", label: "آزمایشگاه", filterable: "search",  filterQueryParam: "lab", },
+  { key: "creator", label: "ایجاد کننده", filterable: "search",  filterQueryParam: "creator", },
   { key: "requestCount", label: "تعداد درخواست" },
   { key: "createdAt", label: "تاریخ ساخت" },
   //{ key: "actions", label: "اقدامات" },

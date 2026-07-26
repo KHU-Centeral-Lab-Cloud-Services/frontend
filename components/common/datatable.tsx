@@ -2,8 +2,6 @@
 
 import React, { ReactNode, useState } from "react";
 import { convertToPersianNumbers } from "@/src/lib/utils";
-//import  iconThinBack from "@/public/icons/dashboard/icon-Thin-Back.svg";
-//import Image from "next/image";
 //import Search from "@/public/icons/server/Search_duotone_line.svg";
 import IconThinBack from "@/public/icons/dashboard/icon-Thin-Back.svg";
 import SearchIcon from "@/public/icons/dashboard/Search.svg";
@@ -12,13 +10,20 @@ import FilterIcon from "@/public/icons/dashboard/Filter_alt.svg";
 import ActiveFilterIcon from "@/public/icons/dashboard/Filter_alt_fill.svg";
 import { Button } from "@/components/common/button";
 
+export type FilterOptionValue =
+    | string
+    | {
+        label: string;
+        value: string;
+    };
+
 export interface Column {
     key: string;
     label: string;
     align?: "left" | "center" | "right";
     width?: string;
     filterable?: "search" | "filter";
-    filterValues?: string[];
+    filterValues?: FilterOptionValue[];
     filterQueryParam?: string;
 }
 
@@ -39,6 +44,7 @@ interface DataTableProps {
     currentPage?: number;
     onPageChange?: (page: number) => void;
     filters?: Record<string, string>;
+    isLoading?: boolean;
     onFiltersChange?: (filters: Record<string, string>) => void;
 }
 
@@ -152,6 +158,8 @@ export default function DataTable({
         onFiltersChange?.(nextFilters);
         setOpenFilterKey(null);
     };
+    const normalizeFilterOption = (option: FilterOptionValue): { label: string; value: string } =>
+    typeof option === "string" ? { label: option, value: option } : option;
 
     return (
         <div className="w-full flex flex-col gap-4">
@@ -248,9 +256,9 @@ export default function DataTable({
                                                     autoFocus
                                                 >
                                                     <option value="">همه</option>
-                                                    {col.filterValues?.map((value) => (
-                                                        <option key={value} value={value}>
-                                                            {value}
+                                                    {col.filterValues?.map(normalizeFilterOption).map((option) => (
+                                                        <option key={option.value} value={option.value}>
+                                                            {option.label}
                                                         </option>
                                                     ))}
                                                 </select>
