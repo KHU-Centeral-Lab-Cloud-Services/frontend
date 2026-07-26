@@ -86,7 +86,7 @@ export default function Checkout({ plan, price }: CheckoutProps) {
             <div className="py-8">
                 <Button onClick={handlePay} className="px-20 py-6">{CHECKOUT_FORM.PAY_BUTTON}</Button>
             </div>
-            <Modal>
+            <Modal panelClassName="h-full max-h-none" bodyClassName="!p-0 h-full flex items-center justify-center">
                 <div className="h-full w-full flex justify-center items-center">
                     <div className="h-3/5 flex flex-col justify-between items-center bg-background rounded-lg p-8">
                         <div className="flex flex-col gap-4">

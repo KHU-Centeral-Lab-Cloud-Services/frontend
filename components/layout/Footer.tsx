@@ -10,8 +10,8 @@ import {
 } from "@/constants/ui";
 import logo from "@/public/images/landing/logo.png";
 import enamad from "@/public/images/landing/enamad.png";
-import mapIcon from "@/public/icons/landing/map.svg";
-import phoneIcon from "@/public/icons/landing/phone.svg";
+import MapIcon from "@/public/icons/landing/map.svg";
+import PhoneIcon from "@/public/icons/landing/phone.svg";
 
 export default function Footer() {
   return (
@@ -46,12 +46,12 @@ export default function Footer() {
           </div>
 
           <div className="col-start-1 row-start-2 flex items-center gap-2.5">
-            <Image src={mapIcon} alt="" width={24} height={24} className="shrink-0" aria-hidden />
+            <MapIcon className="h-6 w-6 shrink-0" aria-hidden />
             <p className="text-title3 font-bold">{HOME_FOOTER_ADDRESS}</p>
           </div>
 
           <div className="col-start-1 row-start-3 flex items-center gap-2.5">
-            <Image src={phoneIcon} alt="" width={24} height={24} className="shrink-0" aria-hidden />
+            <PhoneIcon className="h-6 w-6 shrink-0" aria-hidden />
             <p className="text-title3 font-bold">{HOME_FOOTER_TEL}</p>
           </div>
 

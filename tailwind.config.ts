@@ -44,7 +44,9 @@ export default {
         sky: {
           "01": "rgba(var(--sky-01))",
           "02": "rgba(var(--sky-02))",
+          "03": "rgba(var(--sky-03))",
           "04": "rgba(var(--sky-04))",
+          "05": "rgba(var(--sky-05))",
           "06": "rgba(var(--sky-06))",
           "08": "rgba(var(--sky-08))",
           "09": "rgba(var(--sky-09))",
@@ -58,6 +60,7 @@ export default {
         },
         leaf: {
           "02": "rgba(var(--leaf-02))",
+          "03": "rgba(var(--leaf-03))",
           "06": "rgba(var(--leaf-06))",
           "09": "rgba(var(--leaf-09))",
           "11": "rgba(var(--leaf-11))",
@@ -67,6 +70,9 @@ export default {
         },
         fire: {
           "05": "rgba(var(--fire-05))",
+        },
+        oil: {
+          "05": "rgba(var(--oil-05))",
         },
         neutral: {
           DEFAULT: "rgba(var(--neutral))",

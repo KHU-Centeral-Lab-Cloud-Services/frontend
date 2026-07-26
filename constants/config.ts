@@ -1,5 +1,9 @@
 export const isDev: boolean = true && process.env.NODE_ENV === "development";
 
+export const USE_MOCK_DATA =
+  process.env.NEXT_PUBLIC_USE_MOCK_DATA === "true" ||
+  process.env.USE_MOCK_DATA === "true";
+
 export const ROUTES = {
   HOME: "/",
   AUTH: {

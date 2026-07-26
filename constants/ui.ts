@@ -443,24 +443,54 @@ export const ABOUT_US = {
 };
 
 /* Data Tables Columns Dictionary */
-export const MY_VPS_PAGE_DATA_TABLE_COLUMNS = {
-  id: "پلن",
-  price: "مبلغ (تومان)",
-  deadline: "تاریخ اتمام اشتراک",
-  status: "وضعیت سرور",
-};
+export const MY_VPS_PAGE_DATA_TABLE_COLUMNS: Column[] = [
+  {
+    key: "id",
+    label: "پلن",
+    align: "right",
+    width: "200px",
+  },
+  {
+    key: "price",
+    label: "مبلغ (تومان)",
+    align: "center",
+    width: "200px",
+  },
+  {
+    key: "deadline",
+    label: "تاریخ اتمام اشتراک",
+    align: "center",
+    width: "220px",
+  },
+  {
+    key: "status",
+    label: "وضعیت سرور",
+    align: "center",
+    width: "180px",
+  },
+];
 
 export const LAB_PAGE = {
   TITLE: "مدیریت آزمایشگاه ها",
   ADD_BUTTON: "افزودن آزمایشگاه",
-  DEACTIVATE_BUTTON: "غیرفعال کردن",
+  EDIT_BUTTON: "ویرایش",
+  DELETE_BUTTON: "حذف",
+  DELETE_MODAL_TITLE: "حذف آزمایشگاه",
   MODAL_TITLE: "افزودن آزمایشگاه",
+  MODAL_EDIT_TITLE: "ویرایش آزمایشگاه",
   MODAL_NAME_LABEL: "نام",
   MODAL_NAME_PLACEHOLDER: "نام آزمایشگاه را وارد کنید",
   MODAL_ABBREVIATION_LABEL: "کد اختصاری",
   MODAL_ABBREVIATION_PLACEHOLDER: "کد اختصاری آزمایشگاه را وارد کنید",
   MODAL_SUBMIT_BUTTON: "افزودن",
+  MODAL_EDIT_SUBMIT_BUTTON: "ذخیره",
   MODAL_CANCEL_BUTTON: "انصراف",
+};
+
+export const CONFIRM_MODAL = {
+  DEFAULT_TITLE: "تایید",
+  SUBMIT_BUTTON: "تایید",
+  CANCEL_BUTTON: "انصراف",
 };
 
 export const LAB_PAGE_DATA_TABLE_COLUMNS: Column[] = [
@@ -468,21 +498,23 @@ export const LAB_PAGE_DATA_TABLE_COLUMNS: Column[] = [
     key: "name", 
     label: "نام آزمایشگاه", 
     align: "right", 
-    filterable: "search" ,
+    filterable: "search",
+    filterQueryParam: "name",
     width: "325px",
   },
   { 
     key: "manager", 
     label: "مسئول", 
     align: "center", 
-    filterable: "search" ,
+    filterable: "filter",
+    filterQueryParam: "experts__user__last_name",
+    filterValues: ["هاشمی", "محمدی", "علیی"],
     width: "160px",
   },
   { 
     key: "createdAt", 
     label: "تاریخ ساخت", 
     align: "center", 
-    filterable: "date",
     width: "158px",
   },
   { 
