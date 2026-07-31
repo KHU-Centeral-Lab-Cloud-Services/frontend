@@ -33,7 +33,7 @@ export default function SignInPage() {
             async ({ responseData }) => {
                 await login({ token: responseData.token });
                 showToast(TOAST_MESSAGES.LOGGED_IN_SUCCESS);
-                router.push(ROUTES.USER_DASHBOARD.ROOT);
+                router.push(ROUTES.ADMIN_DASHBOARD.ROOT);
             }
         )
     }
