@@ -6,13 +6,6 @@ import Image from "next/image";
 import { Icon } from "@/components/common/icon";
 import { Lab } from "@/types/lab";
 import { useModal } from "@/components/common/modal";
-import LoadList from "@/public/icons/server/create/Load_list.svg";
-import ServerLight from "@/public/icons/server/create/Server_light.svg";
-import FlaskLight from "@/public/icons/server/create/Flask_light.svg";
-import MoneyLight from "@/public/icons/server/create/Money_light.svg";
-import desktopLight from "@/public/icons/server/create/desktop_light.svg";
-import DeskDuotone from "@/public/icons/server/create/Desk_duotone.svg";
-import AlarmFill from "@/public/icons/server/create/Alarm_fill.svg";
 import { Input } from "@/components/common/input";
 import { useToast } from "@/components/common/toast";
 import {
@@ -30,6 +23,14 @@ import { useRouter } from "next/navigation";
 import { FieldTypeSpecificSettings } from "@/components/common/formBuilder/fieldTypeSettings";
 
 const MEASUREMENT_UNIT_DEFAULT = "DURATION_HOUR";
+
+const LoadList = "/icons/server/create/Load_list.svg";
+const ServerLight = "/icons/server/create/Server_light.svg";
+const FlaskLight = "/icons/server/create/Flask_light.svg";
+const MoneyLight = "/icons/server/create/Money_light.svg";
+const desktopLight = "/icons/server/create/desktop_light.svg";
+const DeskDuotone = "/icons/server/create/Desk_duotone.svg";
+const AlarmFill = "/icons/server/create/Alarm_fill.svg";
 
 interface CanvasItem {
     id: string;
@@ -303,7 +304,7 @@ export default function CreateServicePage() {
                                     <span className="text-xs text-sky-10 pb-3">
                                         {SERVICE_CREATE_PAGE.UPLOAD_TEXT}
                                     </span>
-                                    <Image src={LoadList} alt="" />
+                                    <Image src={LoadList} alt="" width={40} height={40}/>
                                 </>
                             )}
                         </div>

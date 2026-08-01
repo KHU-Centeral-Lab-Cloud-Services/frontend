@@ -3,12 +3,12 @@ import serviceVps from "@/public/images/landing/service-vps.png";
 import serviceBiology from "@/public/images/landing/service-biology.png";
 import servicePhysics from "@/public/images/landing/service-physics.png";
 import serviceChemistry from "@/public/images/landing/service-chemistry.png";
-import BubbleLight from "@/public/icons/server/create/Bubble_light.svg";
-import Chart from "@/public/icons/server/create/Chart.svg";
-import ChartAlt from "@/public/icons/server/create/Chart_alt.svg";
-import FileDockDuotone from "@/public/icons/server/create/File_dock_duotone.svg";
-import FileDuotone from "@/public/icons/server/create/File_duotone.svg";
-import darhboard from "@/public/icons/server/create/darhboard.svg";
+const BubbleLight = "/icons/server/create/Bubble_light.svg";
+const Chart = "/icons/server/create/Chart.svg";
+const ChartAlt = "/icons/server/create/Chart_alt.svg";
+const FileDockDuotone = "/icons/server/create/File_dock_duotone.svg";
+const FileDuotone = "/icons/server/create/File_duotone.svg";
+const darhboard = "/icons/server/create/darhboard.svg";
 import { StaticImageData } from "next/image";
 import { Column } from "@/components/common/datatable";
 

@@ -158,12 +158,14 @@ export const Input: React.FC<InputProps> = (props: InputProps) => {
               {iconElement}
             </span>
           ) : iconSrc ? (
-            <Image
-              src={iconSrc}
-              alt=""
-              className={`${backgroundColorToUse} absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none`}
-            />
-          ) : (
+    <Image
+      src={iconSrc}
+      alt=""
+      width={24}
+      height={24}
+      className={`${backgroundColorToUse} absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none`}
+    />
+  ) : (
             computedIcon && <Icon
               className={`${backgroundColorToUse} px-0.5 absolute left-2 top-0 translate-y-1/3 text-xl`}
               onMouseDown={handleOnIconMouseDownHandler}

@@ -181,7 +181,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
               {renderTitle()}
             </div>
 
-            <div className={cn('flex-1 overflow-y-auto px-8 pb-7', bodyClassName)}>
+            <div className={cn('flex-1 flex justify-center overflow-y-auto px-8 pb-7', bodyClassName)}>
               {children}
             </div>
           </div>
