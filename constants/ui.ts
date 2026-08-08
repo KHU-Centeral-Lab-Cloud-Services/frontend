@@ -425,7 +425,7 @@ export const LAB_PAGE_DATA_TABLE_COLUMNS: Column[] = [
     align: "right", 
     filterable: "search",
     filterQueryParam: "name",
-    width: "325px",
+    width: "240px",
   },
   { 
     key: "manager", 
@@ -433,7 +433,7 @@ export const LAB_PAGE_DATA_TABLE_COLUMNS: Column[] = [
     align: "center", 
     filterable: "filter",
     filterQueryParam: "experts__user__last_name",
-    filterValues: ["هاشمی", "محمدی", "علیی"],
+    filterValues: [],
     width: "160px",
   },
   { 
@@ -441,6 +441,15 @@ export const LAB_PAGE_DATA_TABLE_COLUMNS: Column[] = [
     label: "تاریخ ساخت", 
     align: "center", 
     width: "158px",
+  },
+  {
+    key: "is_deleted",
+    label: "وضعیت",
+    align: "center",
+    filterable: "filter",
+    filterQueryParam: "is_deleted",
+    filterValues: ["حذف شده", "فعال"],
+    width: "80px",
   },
   { 
     key: "actions", 
@@ -454,13 +463,15 @@ export const LAB_PAGE_MOCK_DATA: {
   id: number;
   name: string;
   manager: string;
+  is_deleted: boolean;
   time: string;
   date: string;
 }[] = Array.from({ length: 70 }, (_, i) => ({
   id: i + 1,
   key: `lab-${i + 1}`,
   name: "شیمی",
-  manager: "هاشمی",
+  manager: i % 2 === 0 ? "هاشمی" : "محمدی",
+  is_deleted: i % 2 === 0,
   time: "۱۴:۲۵",
   date: "۱۴۰۰/۰۵/۱۰",
 }));
