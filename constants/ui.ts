@@ -184,9 +184,10 @@ export const SIGNIN_FORM = {
   TITLE: "خوش آمدید!",
   DESCRIPTION: "لطفا اطلاعات خود را وارد کنید",
   SUBMIT_BUTTON: "ورود",
+  // Login per OpenAPI LoginDto: nationalId + email required, password optional.
+  NATIONAL_ID_LABEL: "کد ملی",
   EMAIL_LABEL: "ایمیل",
   PASSWORD_LABEL: "رمز عبور",
-  CAPTCHA_LABEL: "کد امنیتی",
   SWITCH_SIGN_UP_TEXT: "حساب کاربری ندارید؟",
   SWITCH_SIGNUP_LINK_TEXT: "ساخت حساب کاربری",
   FORGOT_PASSWORD_LINK_TEXT: "فراموشی رمز عبور",
@@ -196,11 +197,27 @@ export const SIGNIN_FORM = {
 export const SIGNUP_FORM = {
   TITLE: "ساخت حساب کاربری",
   DESCRIPTION: "",
-  SUBMIT_SEND_OTP_BUTTON: "ارسال کد یکبار مصرف",
-  SUBMIT_SIGNUP_BUTTON: "تایید",
+  NEXT_BUTTON: "ادامه",
+  // User (customer) type radios — values must match the CustomerType enum
+  USER_TYPE_OPTIONS: [
+    { label: "هیات علمی", value: "faculty" },
+    { label: "دانشجو", value: "student" },
+    { label: "حقیقی", value: "individual" },
+    { label: "حقوقی", value: "legal" },
+  ],
+  // Step-1 identifier fields (which ones show depends on the selected type)
+  NATIONAL_ID_LABEL: "کد ملی",
   EMAIL_LABEL: "ایمیل",
-  CAPTCHA_LABEL: "کد امنیتی",
-  OTP_LABEL: "کد ارسال شده",
+  FACULTY_ID_LABEL: "شناسه هیات علمی",
+  STUDENT_ID_LABEL: "شماره دانشجویی",
+  COMPANY_NATIONAL_ID_LABEL: "شناسه ملی شرکت",
+  COMPANY_NAME_LABEL: "نام شرکت",
+  COMPANY_PHONE_LABEL: "شماره تماس شرکت (اختیاری)",
+  REP_NATIONAL_ID_LABEL: "کد ملی نماینده",
+  FACULTY_ID_NOTE:
+    "این فیلد مخصوص هیات علمی دانشگاه خوارزمی میباشد؛ درصورتی که عضو هیات علمی سایر دانشگاه ها میباشید گزینه ی حقیقی را انتخاب کنید",
+  STUDENT_ID_NOTE:
+    "این فیلد مخصوص دانشجویان دانشگاه خوارزمی میباشد؛ درصورتی که دانشجوی سایر دانشگاه ها میباشید گزینه ی حقیقی را انتخاب کنید",
   SWITCH_SIGN_IN_TEXT: "حساب کاربری دارید؟",
   SWITCH_SIGNIN_LINK_TEXT: "ورود به حساب کاربری",
 };
@@ -208,9 +225,15 @@ export const SIGNUP_FORM = {
 export const SIGNUP_COMPLETE_FORM = {
   TITLE: "همین حالا شروع کن!",
   DESCRIPTION: "اطلاعات اولیه را پر کنید تا به حساب خود وارد شوید.",
+  FIRST_NAME: "نام",
+  LAST_NAME: "نام خانوادگی",
+  EMAIL: "ایمیل",
+  PHONE_OPTIONAL: "شماره موبایل (اختیاری)",
+  BACK_BUTTON: "بازگشت به مرحله قبل",
   FULLNAME: "نام و نام خانوادگی",
   PASSWORD: "رمز عبور",
   CONFIRM_PASSWORD: "تکرار رمز عبور",
+  SUBMIT: "ثبت نام",
 };
 
 export const SERVER_REQ_FORM = {
@@ -312,7 +335,13 @@ export const ERROR_MESSAGES = {
   EMAIL_REQUIRED: "وارد کردن ایمیل اجباری است",
   EMAIL_INVALID: "ایمیل وارد شده اشتباه است",
   PASSWORD_MIN_LENGTH: "حداقل طول رمز عبور 8 کاراکتر است",
+  PASSWORD_WEAK: "رمز باید شامل حروف بزرگ، کوچک، عدد و نماد باشد",
   PASSWORD_REQUIRED: "وارد کردن رمز اجباری است",
+  CUSTOMER_TYPE_REQUIRED: "انتخاب نوع کاربری اجباری است",
+  FULL_NAME_SHORT: "نام و نام خانوادگی وارد شده کوتاه است",
+  COMPANY_NATIONAL_ID_INVALID: "شناسه ملی شرکت باید ۱۱ رقم باشد",
+  COMPANY_NATIONAL_ID_REQUIRED: "وارد کردن شناسه ملی شرکت اجباری است",
+  COMPANY_NAME_REQUIRED: "وارد کردن نام شرکت اجباری است",
   PASSWORD_REPEAT_INVALID: "تکرار رمز اشتباه است",
   CAPTCHA_REQUIRED: "وارد کردن کد امنیتی اجباری است",
   FIRST_NAME_SHORT: "نام وارد شده کوتاه است",
@@ -323,6 +352,9 @@ export const ERROR_MESSAGES = {
   NATIONAL_ID_INVALID: "کد ملی اشتباه می باشد",
   UNI_ID_REQUIRED: "وارد کردن شماره دانشجویی / استادی اجباری است",
   UNI_ID_INVALID: "شماره دانشجویی / استادی اشتباه می باشد",
+  STUDENT_ID_REQUIRED: "وارد کردن شماره دانشجویی اجباری است",
+  STUDENT_ID_INVALID: "شماره دانشجویی باید ۱۰ رقم باشد",
+  PHONE_INTL_INVALID: "شماره موبایل معتبر نیست (مثال: 09123456789)",
   FIELD_CANT_BE_EMPTY: "مقدار وارد شده نمیتواند خالی باشد",
   LAB_ABBREVIATION_INVALID: "کد اختصاری باید دو حرف انگلیسی بزرگ باشد",
 };

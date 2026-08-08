@@ -50,10 +50,10 @@ export const AUTH_CONFIG = {
 export const API_URLS = {
   AUTH: {
     LOGIN: "/auth/login",
-    SIGNUP: "/auth/login",
-    VERIFY: "/auth/verify",
+    // Backend registration endpoint (no OTP). Provisional — confirm with API docs.
+    REGISTER: "/auth/register",
     NEXT_SIGNIN: "api/auth/signin",
-    NEXT_VERIFY_OTP: "api/auth/verify",
+    NEXT_SIGNUP: "api/auth/register",
     NEXT_LOGOUT: "api/auth/logout",
   },
   USER: {
