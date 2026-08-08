@@ -411,6 +411,14 @@ export const CONFIRM_MODAL = {
 };
 
 export const LAB_PAGE_DATA_TABLE_COLUMNS: Column[] = [
+  {
+    key: "code",
+    label: "کد آزمایشگاه",
+    align: "center",
+    filterable: "search",
+    filterQueryParam: "code",
+    width: "64px",
+  },
   { 
     key: "name", 
     label: "نام آزمایشگاه", 

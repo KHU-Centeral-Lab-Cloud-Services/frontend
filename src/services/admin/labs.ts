@@ -26,6 +26,7 @@ let mockLabs = buildMockLabs();
 export interface GetLabsParams {
   page?: number;
   page_size?: number;
+  code?: string;
   name?: string;
   "experts__user__last_name"?: string;
 }
@@ -35,12 +36,14 @@ export const labsService = {
     if (USE_MOCK_DATA) {
       const page = Math.max(params.page ?? 1, 1);
       const pageSize = Math.max(params.page_size ?? 10, 1);
+      const code = params.code?.trim();
       const name = params.name?.trim();
-      const manager = params["experts__user__last_name"]?.trim();
+      const expertLastName = params["experts__user__last_name"]?.trim();
       const filteredLabs = mockLabs.filter((lab) => {
+        const matchesCode = !code || lab.code === code;
         const matchesName = !name || lab.name.includes(name);
-        const matchesManager = !manager || lab.manager === manager;
-        return matchesName && matchesManager;
+        const matchesExpertLastName = !expertLastName || lab.manager === expertLastName;
+        return matchesCode && matchesName && matchesExpertLastName;
       });
       const start = (page - 1) * pageSize;
       const results = filteredLabs.slice(start, start + pageSize);

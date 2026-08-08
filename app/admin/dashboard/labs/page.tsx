@@ -67,6 +67,7 @@ export default function AdminLabPage() {
             const params: GetLabsParams = {
                 page: currentPage,
                 page_size: LABS_PAGE_SIZE,
+                code: filters.code,
                 name: filters.name,
                 "experts__user__last_name": filters["experts__user__last_name"],
             };
@@ -173,6 +174,7 @@ export default function AdminLabPage() {
 
                         return {
                             key: lab.code,
+                            code: lab.code,
                             name: lab.name,
                             manager: lab.manager ?? "—",
                             createdAt: (
