@@ -1,6 +1,6 @@
 "use client";
 
-import DataTable from "@/components/common/datatable";
+import DataTable, { Column } from "@/components/common/datatable";
 import { Button } from "@/components/common/button";
 import { Icon } from "@/components/common/icon";
 import { useToast } from "@/components/common/toast";
@@ -48,12 +48,25 @@ function getErrorMessage(error: unknown) {
     );
 }
 
+function getIsDeletedMappedValue(filterValue: string) {
+    switch (filterValue) {
+        case "حذف شده":
+            return true;
+        case "فعال":
+            return false;
+        default:
+            return undefined;
+    }
+}
+
 export default function AdminLabPage() {
     const { showToast } = useToast();
     const { LabModal, open: openLabModal, close: closeLabModal, isEditing, editingCode } = useLabModal();
     const { ConfirmModal, open: openConfirmModal, close: closeConfirmModal, isOpen: isConfirmModalOpen } = useConfirmModal();
 
     const [labs, setLabs] = useState<Lab[]>([]);
+    const [expertLastNames, setExpertLastNames] = useState<string[]>([]);
+    const [columnsData, setColumnsData] = useState<Column[]>(LAB_PAGE_DATA_TABLE_COLUMNS);
     const [isLoading, setIsLoading] = useState(true);
     const [deletingCode, setDeletingCode] = useState<string | null>(null);
     const [pendingDeleteCode, setPendingDeleteCode] = useState<string | null>(null);
@@ -67,11 +80,14 @@ export default function AdminLabPage() {
             const params: GetLabsParams = {
                 page: currentPage,
                 page_size: LABS_PAGE_SIZE,
+                code: filters.code,
                 name: filters.name,
                 "experts__user__last_name": filters["experts__user__last_name"],
+                is_deleted: getIsDeletedMappedValue(filters.is_deleted),
             };
             const data = await labsService.getLabs(params);
             setLabs(data.results);
+            setExpertLastNames(Array.from(new Set(data.results.map((lab) => lab.manager ?? "—"))));
             setTotalLabs(data.count);
         } catch (error) {
             showToast(getErrorMessage(error), "error");
@@ -150,6 +166,15 @@ export default function AdminLabPage() {
         }
     };
 
+    useEffect(() => {
+        setColumnsData(LAB_PAGE_DATA_TABLE_COLUMNS.map((column) => {
+            if (column.key === "manager") {
+                return { ...column, filterValues: expertLastNames };
+            }
+            return column;
+        }));
+    }, [expertLastNames]);
+
     return (
         <div className="flex flex-col gap-6 pr-40">
             <div className="relative flex items-center justify-center">
@@ -167,12 +192,13 @@ export default function AdminLabPage() {
                 <p className="text-center text-gray-500">در حال بارگذاری...</p>
             ) : (
                 <DataTable
-                    columns={LAB_PAGE_DATA_TABLE_COLUMNS}
+                    columns={columnsData}
                     data={labs.map((lab) => {
                         const { time, date } = formatCreatedAt(lab.createdAt);
 
                         return {
                             key: lab.code,
+                            code: lab.code,
                             name: lab.name,
                             manager: lab.manager ?? "—",
                             createdAt: (
@@ -181,36 +207,46 @@ export default function AdminLabPage() {
                                     <span>{date}</span>
                                 </div>
                             ),
-                            actions: (
-                                <div className="flex gap-2" >
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        className="rounded-3xl min-w-20"
-                                        onClick={() =>
-                                            openLabModal({
-                                                defaultValues: {
-                                                    name: lab.name,
-                                                    abbreviation: lab.code,
-                                                },
-                                                title: LAB_PAGE.MODAL_EDIT_TITLE,
-                                                submitText: LAB_PAGE.MODAL_EDIT_SUBMIT_BUTTON,
-                                            })
-                                        }
-                                    >
-                                        {LAB_PAGE.EDIT_BUTTON}
-                                    </Button>
-                                    <Button
-                                        variant="destructiveOutline"
-                                        size="sm"
-                                        className="rounded-3xl min-w-16"
-                                        disabled={deletingCode === lab.code}
-                                        onClick={() => openDeleteConfirm(lab)}
-                                    >
-                                        {LAB_PAGE.DELETE_BUTTON}
-                                    </Button>
-                                </div>
+                            is_deleted: lab.is_deleted ? (
+                                <span className="text-destructive">حذف شده</span>
+                            ) : (
+                                <span className="text-leaf-07">فعال</span>
                             ),
+                            actions: (
+                                !lab.is_deleted ? (
+                                    <div className="flex gap-2" >
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            className="rounded-3xl min-w-20"
+                                            onClick={() =>
+                                                openLabModal({
+                                                    defaultValues: {
+                                                        name: lab.name,
+                                                        abbreviation: lab.code,
+                                                    },
+                                                    title: LAB_PAGE.MODAL_EDIT_TITLE,
+                                                    submitText: LAB_PAGE.MODAL_EDIT_SUBMIT_BUTTON,
+                                                })
+                                            }
+                                        >
+                                            {LAB_PAGE.EDIT_BUTTON}
+                                        </Button>
+                                        <Button
+                                            variant="destructiveOutline"
+                                            size="sm"
+                                            className="rounded-3xl min-w-16"
+                                            disabled={deletingCode === lab.code}
+                                            onClick={() => openDeleteConfirm(lab)}
+                                        >
+                                            {LAB_PAGE.DELETE_BUTTON}
+                                        </Button>
+                                    </div>
+                                ) : (
+                                    <span className="text-destructive">حذف شده</span>
+                                )
+                            ),
+                            
                         };
                     })}
                     pagination={true}

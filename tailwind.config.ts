@@ -62,6 +62,7 @@ export default {
           "02": "rgba(var(--leaf-02))",
           "03": "rgba(var(--leaf-03))",
           "06": "rgba(var(--leaf-06))",
+          "07": "rgba(var(--leaf-07))",
           "09": "rgba(var(--leaf-09))",
           "11": "rgba(var(--leaf-11))",
         },
